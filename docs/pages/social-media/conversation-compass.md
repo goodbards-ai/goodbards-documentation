@@ -45,6 +45,19 @@ A chip with a dashed outline is a network without data: an amber dot means it is
 connected and waiting for its first nightly report, a grey dot means it is not
 connected. Clicking it opens that network's tab, where you can connect it.
 
+### Filter by tag
+
+Below the network chips, **Filter by tag** lists the tags of your posts, the most
+used in the period first, with their number of posts. Click one or more tags to
+look only at the posts carrying them: posts, impressions, engagements, **When to
+post**, formats, top posts and same content follow. Tags you used before the period
+are behind **+N more tags**. Choose **Clear** to see every post again.
+
+!!! note "What a tag does not change"
+    Followers and comments describe your whole account, so they always cover every
+    post. **Vs usual** still compares each post with all the posts of its network:
+    a tag at 1.5× does 50% better than your usual post.
+
 ### The headline numbers
 
 **Followers**, **Impressions**, **Engagement rate** and **Posts** add up your networks.
@@ -56,7 +69,9 @@ the one that posts the most.
 !!! note "One engagement rate for every network"
     Engagement rate is likes, comments, shares and saves divided by impressions, the
     same way for every network so you can compare them. On TikTok and YouTube,
-    impressions are views.
+    impressions are views. Clicks are not counted. Saves come from Instagram and X
+    (bookmarks): LinkedIn does not provide them for company pages. Hover over
+    **Engagement rate** to see this definition on screen.
 
 ### Across networks
 
@@ -139,9 +154,13 @@ does better than usual.
 
 ## What works
 
+**By tag** lists your tags with the number of posts of the period and their
+engagement rate, all networks together and on each network: which topic works, and
+where. Click a tag to filter the page by it.
+
 **Top posts across networks** shows your 5 best posts, ranked by **engagement rate**.
-Use **Sort by** to rank them by **Impressions**, **Engagements**, **Clicks**, **Likes**
-or **Shares** instead, or by **Vs usual**: each post compared with the usual
+Use **Sort by** to rank them by **Impressions**, **Engagements**, **Clicks**, **Likes**,
+**Shares** or **Saves** instead, or by **Vs usual**: each post compared with the usual
 engagement of its own network, so a strong LinkedIn post can rank above an Instagram
 post that simply has more likes. Click a post to open it on its network.
 
@@ -150,6 +169,10 @@ post that simply has more likes. Click a post to open it on its network.
 **Same content, different networks** finds posts with similar text published on
 several networks within 3 days, and shows how each network did against its own usual
 level. Bars to the right of **Usual** did better, to the left worse.
+
+To tag that content on every network at once, click **Tag** under it, choose or type
+the tags and click **Tag N posts**. The tags are added to the post on each network
+(tags already there are kept) and show in each network's tab too.
 
 ![Same content, different networks: the same workshop announcement did 2.1 times its usual on Instagram and 0.9 times on LinkedIn](../../img/screenshots/compass-same-content.png)
 

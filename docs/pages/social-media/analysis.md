@@ -45,6 +45,7 @@ Choose **Change** beside the organisation name to switch to a different page.
 | **Likes** | Straightforward approval. | Easy to earn, weak signal. |
 | **Comments** | People who wrote something. | Far stronger than a like: it costs effort. |
 | **Shares** | People who passed it on. | The strongest signal of all. |
+| **Saves** | People who kept the post to come back to it (Instagram saves, X bookmarks). | Content people find useful. Counted in the engagement rate; LinkedIn does not provide saves for company pages. |
 | **Clicks** | People who followed your link. | The one that matters when the post has a destination. |
 
 !!! tip "Judge posts on engagement rate"
@@ -84,9 +85,16 @@ impressions.
 
 Below the summary, your best-performing content is listed with its engagement
 figures, ranked by **engagement rate**. Use **Sort by** to rank them by
-**Impressions**, **Engagements**, **Clicks**, **Likes** or **Shares** instead.
+**Impressions**, **Engagements**, **Clicks**, **Likes** or **Shares** instead
+(and **Saves** on Instagram and X).
 This is the fastest route to understanding what your audience responds to: look
 for what the top posts have in common, such as format, topic, tone or time of day.
+
+!!! tip "Tag your posts by topic"
+    In the posts table, click the tag cell of a post to give it tags such as
+    *Alumni* or *Events*, then use **Filter by tag** to see those posts only. The
+    tag picker offers every tag your company has used, on any network and any
+    period. Tags not used in the period on screen are behind **+N more tags**.
 
 !!! warning "Post images are kept for one year"
     GoodBards keeps the picture of each Instagram, Facebook, LinkedIn and TikTok
