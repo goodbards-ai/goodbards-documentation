@@ -14,95 +14,134 @@ your data.
 You talk to your assistant in plain words; it picks the right GoodBards tool,
 shows you what it is about to do, and tells you the result.
 
+## How the connection works
+
+You paste one address into your assistant and sign in to GoodBards once. From
+then on the assistant works **as you**, in **one workspace**.
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant A as Your assistant<br/>(Claude, Codex…)
+    participant G as GoodBards
+
+    Note over You,G: Once, to connect
+    You->>A: Paste the GoodBards address
+    A->>G: Asks to connect
+    G-->>You: Opens the GoodBards sign-in page
+    You->>G: Sign in, pick your workspace, choose Authorize
+    G-->>A: Access as you, in that workspace
+
+    Note over You,G: Every time you ask something
+    You->>A: "How did last week's email do?"
+    A->>G: Calls the GoodBards tool it needs
+    G-->>A: The result, limited to what your role allows
+    A-->>You: The answer
+```
+
+!!! info "Your password stays with GoodBards"
+    You sign in on a GoodBards page. The assistant never sees your password,
+    and no key or secret is copied into it.
+
 ## What your assistant can do
 
-What it can do depends on the permissions you grant when you connect. Each
-permission unlocks a set of tools; a tool outside the permissions you granted
-is not even shown to the assistant.
+The assistant can do what **your role** allows in GoodBards, and nothing more:
+if you cannot see contacts in GoodBards, neither can it. When you connect,
+GoodBards lists the permissions the assistant asks for:
 
 | Permission | What the assistant can do |
 | --- | --- |
 | **agents:invoke** (always) | List your GoodBards agents and ask one to write, research or analyse; check a text, an email or a page against your brand guidelines. |
-| **reports:read** | Read your social and Google Analytics reports, campaigns and their results, sent emails and their engagement (spam complaints included), the A/B tests of your email tactics, the report of an automation flow, events and registrations, Organic Visibility (SEO) results and the Daily Pulse. |
+| **reports:read** | Read your social and Google Analytics reports, campaigns and their results, sent emails and their engagement, events and registrations, Organic Visibility (SEO) results and the Daily Pulse. |
 | **reports:write** | Start a new social report. |
-| **content:write** | Save a new piece of content, plan a campaign from a brief, schedule a post, create a tracked short link. |
-| **audience:read** | Find, count and rank your contacts and companies; read engagement; list who got which email of an automation flow and what they did. |
+| **content:write** | Create and change campaigns, tactics and content; start and stop a campaign; schedule a post; send a test email; create a tracked short link. |
+| **emails:send** | Send a campaign email to its audience, after showing you who receives it. |
+| **audience:read** | Find, count and rank your contacts and companies; read engagement. |
 | **audience:write** | Create a contact, or update one by email (fields, custom fields); add and remove tags; add a note. |
 | **automation:write** | List your marketing automations, and enroll contacts in one by email. |
 | **actions:write** | Mark items of your action queue as done. |
 
-!!! tip "Grant only what you need"
-    With **agents:invoke** alone, the assistant can talk to your agents but
-    cannot read reports, change contacts or start automations.
-
 ## Before you start
 
-- **An administrator.** Only a company administrator can create the API key
-  and the OAuth app in steps 1 and 2.
-- **An assistant that accepts custom connectors**, such as Claude (claude.ai or
-  the Claude apps).
+- **A GoodBards account** in the workspace you want to use. You do not need to
+  be an administrator.
+- **An assistant from the list below**: Claude (claude.ai or the Claude apps),
+  Claude Code or Codex. For another assistant, see
+  [Connect another assistant](#connect-another-assistant).
 
-The setup takes about five minutes and is done once per company.
+The setup takes about a minute. Each person connects their own assistant.
 
-## 1. Create an API key
+## 1. Copy the GoodBards address
 
-1. In GoodBards, open **Tenant Settings** from your account menu, then the
-   **Security** tab.
-2. Under **API Keys**, choose **Create API Key**.
-3. Give it a **Description** that says what it is for, for example
-   *Claude AI connector*, and keep the **Scope** on **FULL**.
-4. Choose **Generate Key**.
+1. In GoodBards, open **Personal Settings** from your account menu, then the
+   **AI assistants** tab.
+2. Under **GoodBards address to paste into your assistant**, choose **Copy**.
 
-![The Generate New API Key dialog: Description "Claude AI connector", Scope FULL, Language English, an expiry date five years ahead, and the Generate Key button](../../img/screenshots/mcp-api-key-create.png){ width="50%" }
+![Connect your AI assistant: the GoodBards address with its Copy button, the Claude, Claude Code, Codex and Other tabs, and the three steps for Claude](../../img/screenshots/mcp-connect-card.png)
 
-See [Use the GoodBards API](use-the-api.md) for more on API keys.
+The tabs under the address show the steps for each assistant.
 
-## 2. Create an OAuth app on that key
+## 2. Add GoodBards in your assistant
 
-1. In the list of API keys, choose the **OAuth** button on the row of the key
-   you just created.
+=== "Claude"
 
-    ![The API Keys list: each key with its scope, dates, and the Key, OAuth and Revoke buttons; the pointer is on the OAuth button of the Claude AI connector key](../../img/screenshots/mcp-api-keys-oauth.png)
+    1. In Claude, open **Settings**, then **Plugins**, choose **Browse
+       plugins**, then **Add connector**.
+    2. Paste the address. Leave the advanced settings empty.
+    3. Choose **Connect** on the new connector.
 
-2. Choose **Create OAuth App**, give it a name, for example
-   *Claude AI Connector*, and choose **Create**.
-3. Copy the **Client ID** and the **Client Secret** somewhere safe; you paste
-   them into your assistant in the next step.
+    !!! info "In a Claude team, each person connects once"
+        An owner adds the connector for the team; each person then chooses
+        **Connect** and signs in to GoodBards (step 3).
 
-![OAuth App Created: the Client ID and the Client Secret (hidden here) with a copy button each, and the warning that the secret is shown only once](../../img/screenshots/mcp-oauth-app-created.png){ width="50%" }
+=== "Claude Code"
 
-!!! warning "The secret is shown only once"
-    Copy the **Client Secret** before you choose **Done**. If you lose it,
-    create a new OAuth app on the same key.
+    1. Run this command in your terminal:
 
-## 3. Add the connector in your assistant
+        ```
+        claude mcp add --transport http goodbards https://mcp.goodbards.ai/mcp
+        ```
 
-In Claude: **Settings → Connectors → Add custom connector**. Fill in:
+    2. In Claude Code, type `/mcp` and choose **goodbards**.
 
-| Setting | Value |
-| --- | --- |
-| **Name** | GoodBards (any name you like) |
-| **Remote MCP server URL** | `https://mcp.goodbards.ai/mcp` |
-| **OAuth Client ID** (under **Advanced settings**) | The Client ID from step 2 |
-| **OAuth Client Secret** (under **Advanced settings**) | The Client Secret from step 2 |
+=== "Codex"
 
-Then choose **Add**, and **Connect** on the new connector.
+    1. Run this command in your terminal to add GoodBards:
 
-!!! info "Each person connects once"
-    In a Claude team or enterprise workspace, an owner adds the connector once;
-    each person then chooses **Connect** and authorizes it (step 4).
+        ```
+        codex mcp add goodbards --url https://mcp.goodbards.ai/mcp
+        ```
 
-## 4. Authorize the access
+    2. Then run:
 
-Your assistant opens a GoodBards page that lists everything it asks to do.
-Check the list, then choose **Authorize**.
+        ```
+        codex mcp login goodbards
+        ```
 
-![The GoodBards Authorize Access page: Claude AI Connector is requesting access to your GoodBards workspace, with the eight permissions listed and the Deny and Authorize buttons](../../img/screenshots/mcp-consent.png){ width="50%" }
+## 3. Sign in and authorize
+
+Your assistant opens a GoodBards page in your browser.
+
+1. Sign in with your GoodBards email and password. If your account uses a
+   verification code, GoodBards asks for it next.
+
+    ![Sign in to GoodBards: Claude asks to connect to your GoodBards workspace, with the Email and Password fields and the Cancel and Sign in buttons](../../img/screenshots/mcp-sign-in.png){ width="40%" }
+
+2. Under **Workspace**, pick the workspace the assistant will work in. With
+   only one workspace, there is nothing to pick.
+3. Read the list of what the assistant will be able to do, then choose
+   **Authorize**.
+
+    ![Authorize access: signed in as a demo user, the workspaces Tropika Home and Tropika Home Events to pick from, the list of what Claude will be able to do, and the Deny and Authorize buttons](../../img/screenshots/mcp-authorize.png){ width="40%" }
 
 The page closes and the GoodBards tools appear in your assistant. In Claude,
 they are listed under the connector, in the tools menu of the chat.
 
-## 5. Try it
+!!! note "One connection, one workspace"
+    To use another workspace, remove the GoodBards connector in your
+    assistant, add it again and pick the other workspace.
+
+## 4. Try it
 
 Ask in plain words, for example:
 
@@ -138,6 +177,23 @@ Good to know:
 To continue a conversation with the same agent, keep asking in the same chat:
 the assistant reuses the session.
 
+## See and disconnect your assistants
+
+On **Personal Settings → AI assistants**, **Your connected assistants** lists
+the assistants you connected to this workspace and when each was last active.
+
+![Your connected assistants: Claude and Claude Code, each with its last active time and a Disconnect button](../../img/screenshots/mcp-connected-assistants.png){ width="65%" }
+
+To stop one, choose **Disconnect**, then confirm.
+
+!!! note "It can take up to one hour"
+    A disconnected assistant loses access within one hour. To use it again,
+    connect it again and sign in.
+
+**Administrators** see the assistants of everybody in the company on
+**Tenant Settings → Security**, under **Connected AI assistants**, and can
+disconnect any of them.
+
 ## Connect only one module
 
 `https://mcp.goodbards.ai/mcp` gives every tool your permissions allow. To give
@@ -152,40 +208,76 @@ an assistant a shorter list, use one module instead:
 | `…/mcp/seo` | Organic Visibility |
 | `…/mcp/home` | Daily Pulse and the action queue |
 
-The same OAuth app works for every URL.
+You connect to a module the same way as to the main address.
+
+## Connect another assistant
+
+An assistant that is not in the list asks for a **client ID** and a **client
+secret** with the address. A company administrator creates them once; they work
+for that company only.
+
+1. In GoodBards, open **Tenant Settings** from your account menu, then the
+   **Security** tab.
+2. Under **API Keys**, choose **Create API Key**, give it a **Description**
+   that says what it is for, keep the **Scope** on **FULL** and choose
+   **Generate Key**.
+
+    ![The Generate New API Key dialog: Description "Claude AI connector", Scope FULL, Language English, an expiry date five years ahead, and the Generate Key button](../../img/screenshots/mcp-api-key-create.png){ width="50%" }
+
+3. In the list of API keys, choose the **OAuth** button on the row of that key.
+
+    ![The API Keys list: each key with its scope, dates, and the Key, OAuth and Revoke buttons; the pointer is on the OAuth button of the Claude AI connector key](../../img/screenshots/mcp-api-keys-oauth.png)
+
+4. Choose **Create OAuth App**, give it a name and choose **Create**.
+5. Copy the **Client ID** and the **Client Secret**.
+
+    ![OAuth App Created: the Client ID and the Client Secret (hidden here) with a copy button each, and the warning that the secret is shown only once](../../img/screenshots/mcp-oauth-app-created.png){ width="50%" }
+
+6. In your assistant, enter the address `https://mcp.goodbards.ai/mcp`, the
+   client ID and the client secret, then sign in and authorize as in
+   [step 3](#3-sign-in-and-authorize).
+
+!!! warning "The secret is shown only once"
+    Copy the **Client Secret** before you choose **Done**. If you lose it,
+    create a new OAuth app on the same key.
+
+See [Use the GoodBards API](use-the-api.md) for more on API keys.
 
 ## For developers: connect with the API key
 
-Instead of OAuth, an MCP client can send the API key itself, as
+Instead of signing in, an MCP client can send the API key itself, as
 `Authorization: Bearer <your API key>`. The assistant then gets the agent tools
 only. The list of tools and an example configuration are on
 [mcp.goodbards.ai](https://mcp.goodbards.ai).
 
 ## Stay in control
 
-!!! info "Everything happens in your company"
-    The connection belongs to one company and acts as the administrator who
-    created the OAuth app.
+!!! info "The assistant is you, in one workspace"
+    Everything it reads or changes is done with your account and your role,
+    in the workspace you picked.
 
 - **Check before anything is saved, scheduled or started.** Read what the
   assistant proposes before you say yes.
-- **Disconnect at any time:** delete the OAuth app, or revoke the API key, on
-  the **Security** tab. The assistant loses access straight away.
+- **Disconnect at any time** on **Personal Settings → AI assistants**.
+- **Leaving the company ends the access.** A person removed from the workspace
+  can no longer use it from their assistant.
 
 ## If something does not work
 
 | What you see | What to do |
 | --- | --- |
-| The assistant says it has no GoodBards tool for what you asked. | The permission was not granted. Disconnect the connector in your assistant and connect again, then check the list on the **Authorize Access** page. |
-| An error about the client when you connect. | Check the Client ID and Client Secret. If the secret was lost, create a new OAuth app and update the connector. |
-| The assistant asks you to connect again. | Access lasts 30 days; authorize again. Also check that the API key was not revoked or expired. |
+| Your assistant asks for a client ID and a client secret. | In Claude, leave the advanced settings empty. For an assistant that is not in the list, see [Connect another assistant](#connect-another-assistant). |
+| The sign-in page says the email or the password is not correct. | Use the email and password you use for GoodBards. After several wrong attempts, wait a minute and try again. |
+| You do not see the workspace you want on the **Authorize access** page. | Only the workspaces you are a member of are listed. Ask an administrator to add you. |
+| The assistant says it has no GoodBards tool for what you asked. | The permission was not granted, or your role does not allow it. Remove the connector in your assistant and connect again; if it still fails, ask an administrator to check your role. |
+| The assistant asks you to connect again. | Access lasts 30 days; sign in and authorize again. |
 | A contact is "not subscribed" when you enroll it. | Only contacts who agreed to marketing emails are enrolled. Update its status in GoodBards if they did. |
 | A custom field is "not a contact custom field of this workspace". | Use the field's key as listed in **Audience → Custom Fields**. |
 
 ## Good to know
 
-- **Access tokens last an hour** and renew on their own for up to 30 days; after
-  that, authorize again.
+- **Access renews on its own** for up to 30 days; after that, sign in and
+  authorize again.
 - **Your agents work as in GoodBards**, with your brand voice and knowledge, and
   their usage counts toward your plan.
 
