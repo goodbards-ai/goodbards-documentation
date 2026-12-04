@@ -46,8 +46,24 @@ sequenceDiagram
 ## What your assistant can do
 
 The assistant can do what **your role** allows in GoodBards, and nothing more:
-if you cannot see contacts in GoodBards, neither can it. When you connect,
-GoodBards lists the permissions the assistant asks for:
+if you cannot see contacts in GoodBards, neither can it. When you connect, you
+also choose how much this connection may do:
+
+| Level | What the assistant can do |
+| --- | --- |
+| **Read only** | Read your reports, contacts and companies, and ask your AI agents. It changes nothing. |
+| **Read and prepare** (preselected) | Also create and change campaigns, content and contacts, schedule posts and send test emails. It cannot send a campaign email or enroll contacts in an automation. |
+| **Everything my role allows** | Also send campaign emails to their audience, after showing you who receives them, and enroll contacts in automations. |
+
+!!! warning "Read and prepare still reaches people"
+    A post the assistant schedules is published on its date, and a tag it adds
+    can start one of your automations. Choose **Read only** if the assistant
+    must change nothing.
+
+To change the level of a connection, remove the connector in your assistant
+and connect again.
+
+Each level is a set of these permissions:
 
 | Permission | What the assistant can do |
 | --- | --- |
@@ -129,10 +145,11 @@ Your assistant opens a GoodBards page in your browser.
 
 2. Under **Workspace**, pick the workspace the assistant will work in. With
    only one workspace, there is nothing to pick.
-3. Read the list of what the assistant will be able to do, then choose
-   **Authorize**.
+3. Under **What it may do**, keep **Read and prepare** or pick another level
+   (see [What your assistant can do](#what-your-assistant-can-do)), then
+   choose **Authorize**.
 
-    ![Authorize access: signed in as a demo user, the workspaces Tropika Home and Tropika Home Events to pick from, the list of what Claude will be able to do, and the Deny and Authorize buttons](../../img/screenshots/mcp-authorize.png){ width="40%" }
+    ![Authorize access: signed in as a demo user, the workspaces Tropika Home and Tropika Home Events to pick from, the three levels Read only, Read and prepare (selected) and Everything my role allows, and the Deny and Authorize buttons](../../img/screenshots/mcp-authorize.png){ width="40%" }
 
 The page closes and the GoodBards tools appear in your assistant. In Claude,
 they are listed under the connector, in the tools menu of the chat.
@@ -269,7 +286,8 @@ only. The list of tools and an example configuration are on
 | Your assistant asks for a client ID and a client secret. | In Claude, leave the advanced settings empty. For an assistant that is not in the list, see [Connect another assistant](#connect-another-assistant). |
 | The sign-in page says the email or the password is not correct. | Use the email and password you use for GoodBards. After several wrong attempts, wait a minute and try again. |
 | You do not see the workspace you want on the **Authorize access** page. | Only the workspaces you are a member of are listed. Ask an administrator to add you. |
-| The assistant says it has no GoodBards tool for what you asked. | The permission was not granted, or your role does not allow it. Remove the connector in your assistant and connect again; if it still fails, ask an administrator to check your role. |
+| Claude says it could not detect the sign-in method. | Check that the address ends with `/mcp`: `https://mcp.goodbards.ai/mcp`. |
+| The assistant says it has no GoodBards tool for what you asked. | The level you chose does not include it, or your role does not allow it. Remove the connector in your assistant, connect again and pick a wider level; if it still fails, ask an administrator to check your role. |
 | The assistant asks you to connect again. | Access lasts 30 days; sign in and authorize again. |
 | A contact is "not subscribed" when you enroll it. | Only contacts who agreed to marketing emails are enrolled. Update its status in GoodBards if they did. |
 | A custom field is "not a contact custom field of this workspace". | Use the field's key as listed in **Audience → Custom Fields**. |
