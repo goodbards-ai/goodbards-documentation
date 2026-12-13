@@ -82,6 +82,34 @@ Choose a company's code in the **Details List** to open its page.
 
 Choose **Edit Company** to change the details.
 
+## Groups and subsidiaries
+
+A company can belong to another one: a hotel to its group, a branch to its head
+office.
+
+1. Choose **Edit Company**.
+2. Under **Parent company**, search and pick the group. Use the **×** to remove
+   it.
+3. Choose **Save Company**.
+
+The company's page then shows **Part of:** with a link to the group, and the
+group's page lists its **Subsidiaries**. A group can hold up to ten levels; a
+company cannot be the parent of its own parent. Deleting a group keeps its
+subsidiaries, with no parent.
+
+## The company code
+
+Each company code is unique in your workspace. Use it to hold the id the
+company has in another system, such as your CRM, so the two can be matched.
+Saving a code another company already uses is refused.
+
+## How to export your companies
+
+On the **Details List** tab, choose **Export**. You get a CSV file that opens in
+Excel: code, name, parent company, the details, owners, the number of contacts,
+and your custom fields. If you only see your own companies, the file holds only
+those.
+
 ## The other tabs
 
 | Tab | What it holds |

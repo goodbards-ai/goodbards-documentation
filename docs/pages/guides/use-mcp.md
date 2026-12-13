@@ -220,7 +220,8 @@ an assistant a shorter list, use one module instead:
 | --- | --- |
 | `…/mcp/ai` | Your agents and the brand check |
 | `…/mcp/social` | Social and Google Analytics reports |
-| `…/mcp/campaign` | Campaigns, content, short links, email engagement, events |
+| `…/mcp/campaign` | Campaigns, content, short links, email engagement |
+| `…/mcp/events` | Events: registrations, outcome, settings, publication, ticket types |
 | `…/mcp/audience` | Contacts, companies, engagement, tags, notes and automations |
 | `…/mcp/seo` | Organic Visibility |
 | `…/mcp/home` | Daily Pulse and the action queue |
@@ -245,7 +246,12 @@ for that company only.
 
     ![The API Keys list: each key with its scope, dates, and the Key, OAuth and Revoke buttons; the pointer is on the OAuth button of the Claude AI connector key](../../img/screenshots/mcp-api-keys-oauth.png)
 
-4. Choose **Create OAuth App**, give it a name and choose **Create**.
+4. Choose **Create OAuth App** and give it a name. In **Callback address**,
+   enter the address your assistant gives for the return after sign-in (its
+   documentation calls it the *redirect URI* or *callback URL*), then choose
+   **Create**. The app accepts a sign-in from that address only. It starts
+   with `https://`, or with `http://localhost` for an assistant that runs on
+   your computer.
 5. Copy the **Client ID** and the **Client Secret**.
 
     ![OAuth App Created: the Client ID and the Client Secret (hidden here) with a copy button each, and the warning that the secret is shown only once](../../img/screenshots/mcp-oauth-app-created.png){ width="50%" }

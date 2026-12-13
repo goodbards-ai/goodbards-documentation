@@ -8,7 +8,8 @@ else needs the **Settings** access.
 
 Every settings screen opens from your account menu (your picture, top right):
 **Personal Settings**, **Brand & Context**, **Tenant Settings**, **AI Settings**,
-**Connections** and **Tenant Usage**.
+**Connections**, **Tenant Usage** and, for the owners of a parent workspace,
+**Organization**.
 
 ## The screens
 
@@ -79,6 +80,13 @@ See [Sub-Workspaces](users-access.md).
 What your team has used against your plan, and how close you are to each limit.
 
 See [Usage & Billing](tenant-usage.md).
+
+### Organization
+
+Every workspace of your organization, what each one has, what the organization
+pays for and how it pays. For the owners of the parent workspace.
+
+See [Organization](organization.md).
 
 ## Setting up for the first time
 

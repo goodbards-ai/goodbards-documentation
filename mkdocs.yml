@@ -39,6 +39,7 @@ nav:
       - Adding contacts: pages/audience/adding-contacts.md
       - Lead scoring: pages/audience/lead-scoring.md
       - Companies: pages/audience/companies.md
+      - Activity log: pages/audience/activity-log.md
   - Marketing:
       - Campaigns:
           - pages/marketing/index.md
@@ -148,6 +149,7 @@ nav:
       - Users, roles & permissions: pages/settings/users-roles.md
       - Sub-Workspaces: pages/settings/users-access.md
       - Usage & Billing: pages/settings/tenant-usage.md
+      - Organization: pages/settings/organization.md
 
 # ------------------------------------------------------
 # Settings
