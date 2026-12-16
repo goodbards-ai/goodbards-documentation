@@ -3,6 +3,8 @@
 See who is in a flow, where each contact is, the path they took, and how many
 reached each card, opened, clicked and converted.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#automation/flowrules){ .md-button }
+
 ## What it's for
 
 A flow runs for weeks. These screens answer the questions that come up along

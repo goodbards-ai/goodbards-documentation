@@ -3,6 +3,8 @@
 Give a helper at the door access to one event, and nothing else in your
 GoodBards account.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#event/hosts){ .md-button }
+
 ## What it's for
 
 On the day, you often need extra hands at the entrance: a colleague from

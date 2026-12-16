@@ -3,6 +3,8 @@
 Every service GoodBards can connect to, what each one gives you, and how to set
 it up.
 
+[:material-play-circle-outline: See it in 30 seconds](../../../concepts/index.html#foundation/connectors){ .md-button }
+
 To connect any of them, open your account menu (your picture, top right), then
 choose **Connections**. Only an **administrator** or the **owner** of your
 company account can connect or disconnect a service. See

@@ -3,6 +3,8 @@
 All your social networks on one page: how big your audience is, how it reacts,
 and when and what to post. Mostly charts, short on text.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#social/compass){ .md-button }
+
 ## What it's for
 
 Each network has its own report. The Compass puts them side by side so you can

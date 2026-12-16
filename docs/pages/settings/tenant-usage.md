@@ -3,6 +3,8 @@
 Track what your team has used against your plan, so nothing stops working
 unexpectedly.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#foundation/credits){ .md-button }
+
 ## What it's for
 
 AI features consume **credits**. Generating copy, creating an image, running an

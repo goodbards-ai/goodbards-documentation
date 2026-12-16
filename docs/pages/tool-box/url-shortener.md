@@ -2,6 +2,8 @@
 
 Turn long links into short ones, and see how often each is clicked.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#campaigns/links){ .md-button }
+
 ## What it's for
 
 Two reasons to shorten a link. It looks tidier in a social post, an SMS or on

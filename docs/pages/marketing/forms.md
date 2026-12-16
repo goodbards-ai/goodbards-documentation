@@ -3,6 +3,8 @@
 Collect sign-ups, registrations and feedback, and have the responses flow into
 your audience automatically.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#forms){ .md-button }
+
 ## What it's for
 
 A form is how people tell you something: registering for an event, asking to be

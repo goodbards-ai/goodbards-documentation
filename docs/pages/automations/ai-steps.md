@@ -3,6 +3,8 @@
 Let an AI agent write or judge, and let a colleague approve, call or decide,
 without leaving the flow.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#automation/aisteps){ .md-button }
+
 ## What it's for
 
 Some follow-ups need a personal touch: an email written for this one contact, a

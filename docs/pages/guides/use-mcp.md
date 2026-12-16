@@ -4,6 +4,8 @@ Work with GoodBards from the AI assistant you already use, such as Claude: ask
 your GoodBards agents to write or research, read your reports, keep your
 contacts up to date and start your automations, without opening GoodBards.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#agents/assistant){ .md-button }
+
 ## What MCP is
 
 MCP (Model Context Protocol) is a standard way for an AI assistant to use outside

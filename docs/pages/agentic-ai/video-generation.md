@@ -2,6 +2,8 @@
 
 Create short video clips from a written description.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#agents/studio){ .md-button }
+
 ## What it's for
 
 Short video performs well on social, and producing it normally means a camera, an

@@ -3,6 +3,8 @@
 AI assistants that do marketing work for you: writing, researching, generating
 images and audio.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#agents){ .md-button }
+
 **Who sees it:** everyone your administrator gives the **AI studio** access to.
 
 ## Before you start

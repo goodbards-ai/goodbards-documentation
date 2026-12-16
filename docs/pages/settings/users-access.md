@@ -3,6 +3,8 @@
 Run separate workspaces underneath your own: one per client, brand or business
 unit.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#foundation/organization){ .md-button }
+
 !!! note "The app calls these sub tenants"
     You will see the word **tenant** on this screen. A *tenant* is simply a
     workspace: a self-contained account with its own data. This page says

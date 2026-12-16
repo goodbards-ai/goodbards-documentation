@@ -3,6 +3,8 @@
 Run a flow on a segment: every day for newcomers to the segment, or on a
 schedule for a recurring touchpoint.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#audience/segments){ .md-button }
+
 ## What it's for
 
 A [segment](../audience/contacts.md) describes a group by rules ("subscribed,

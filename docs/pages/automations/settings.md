@@ -3,6 +3,8 @@
 What applies to the whole flow: who may come back, what success looks like,
 and when a contact should stop early.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#automation/flowrules){ .md-button }
+
 ## What it's for
 
 Steps describe the path; settings describe its rules. Set a goal to measure

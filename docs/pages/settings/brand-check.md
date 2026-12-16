@@ -4,6 +4,8 @@ Check any piece of content against your brand guidelines before it goes out:
 every place that goes against a rule is listed with the exact words, the rule it
 breaks and a suggested fix.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#email/onbrand){ .md-button }
+
 ## What it's for
 
 A second pair of eyes on your brand rules, before a post or an email goes out.

@@ -3,6 +3,8 @@
 What to write next, ranked from your own data: what your market searches for,
 the questions people ask AI assistants, and the gaps against your competitors.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#seo/whatwrite){ .md-button }
+
 ## What it's for
 
 Content that nobody searches for brings nobody. Research & Plan looks at your

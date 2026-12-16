@@ -2,6 +2,8 @@
 
 The trigger is the first card of every flow. It decides who enters, and when.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#automation/triggers){ .md-button }
+
 ## What it's for
 
 Pick the trigger that matches how your contacts reach you: a sign-up form, a

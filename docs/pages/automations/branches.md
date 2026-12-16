@@ -3,6 +3,8 @@
 Send different contacts down different lanes: those who clicked and those who
 did not, retail and education, hot and cold leads.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#automation/branches){ .md-button }
+
 ## What it's for
 
 A branch checks something about the contact and splits the flow into lanes,

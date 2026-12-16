@@ -3,6 +3,8 @@
 On the day: check guests in with their QR code, at the door or at a self-service
 kiosk, and print name badges.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#event/checkin){ .md-button }
+
 ## What it's for
 
 A paper list at the door is slow and tells you nothing afterwards. Every

@@ -3,6 +3,8 @@
 Group related marketing activity under one plan, with a shared objective and a
 start and end date.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#campaigns/campaigns){ .md-button }
+
 ## What it's for
 
 A campaign is a container for everything you are doing towards one goal: a

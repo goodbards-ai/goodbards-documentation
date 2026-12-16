@@ -3,6 +3,8 @@
 See every workspace of your organization in one place: what each one has, and
 what the organization pays for.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#foundation/organization){ .md-button }
+
 **Who sees it:** the **owners** of the parent workspace, and its members who were
 given the **Organization, billing** permission. Nobody else has the menu entry.
 

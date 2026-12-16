@@ -4,6 +4,8 @@ From the first invitation to the thank-you email: everything an in-person,
 online or hybrid event needs, in the order you will do it. Allow about an hour
 to set up your first event; later ones go faster because you can duplicate them.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#event/events){ .md-button }
+
 ## What it's for
 
 An event touches every part of your marketing: your audience, a landing page, a

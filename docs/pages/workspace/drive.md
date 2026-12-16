@@ -3,6 +3,8 @@
 Where the images, documents and files your marketing uses are stored. It used to
 be called **Drive**.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#foundation/files){ .md-button }
+
 ## What it's for
 
 Marketing runs on files: logos, product photography, brochures, the PDF you

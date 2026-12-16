@@ -3,6 +3,8 @@
 Your to-do list: what is worth doing next, ranked, with the evidence behind
 each item.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#crm/nextactions){ .md-button }
+
 ## What it's for
 
 Reports tell you what happened; Actions tells you what to do about it. Each

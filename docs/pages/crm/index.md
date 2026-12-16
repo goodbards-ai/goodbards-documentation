@@ -4,6 +4,8 @@ CRM is a Good Bards product of its own, beside Marketing OS. It works on the
 same contacts and companies as your marketing, so sales and marketing see one
 audience.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#crm/oneaudience){ .md-button }
+
 **Who sees it:** workspaces where CRM is switched on, and in them everyone who
 was given the **CRM** access. A colleague with the **CRM: Sales** role sees CRM
 only.

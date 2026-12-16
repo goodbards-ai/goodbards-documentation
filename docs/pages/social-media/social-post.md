@@ -3,6 +3,8 @@
 Write social posts with AI or from your articles, attach them to a campaign, then
 publish or schedule them to your connected accounts.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#social/postwrite){ .md-button }
+
 ## What it's for
 
 A social post usually starts from something you already have, a blog article or a

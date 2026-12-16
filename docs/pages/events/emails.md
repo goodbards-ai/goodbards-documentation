@@ -4,6 +4,8 @@ The invitation, the reminders, the confirmation and the follow-up: which emails
 an event sends, how to make them look like your brand, and how to write your
 own.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#event/eventemails){ .md-button }
+
 ## What it's for
 
 An event sends a dozen different emails, each to the right people at the right

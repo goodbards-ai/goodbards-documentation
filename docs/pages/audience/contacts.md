@@ -3,6 +3,8 @@
 The people you market to: how to add them, keep their details current, and group
 them into segments.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#audience/contacts){ .md-button }
+
 ## What it's for
 
 Every email you send and every form someone fills in comes back to a contact.

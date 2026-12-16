@@ -3,6 +3,8 @@
 A score per contact, from what they actually did: opened, clicked, registered,
 came to your event. Use it to see who is ready for a conversation.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#audience/scoring){ .md-button }
+
 ## What it's for
 
 A list of 3,000 contacts does not tell you who to call first. The score does.

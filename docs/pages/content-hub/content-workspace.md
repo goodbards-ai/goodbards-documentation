@@ -4,6 +4,8 @@ Write articles and posts with an AI writer and an AI reviewer: you give a short
 brief, the writer drafts in your brand voice, the reviewer scores it, and you
 revise until it is ready.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#seo/writer){ .md-button }
+
 ## What it's for
 
 A blank page is slow, and a first AI draft is rarely publishable. The workspace

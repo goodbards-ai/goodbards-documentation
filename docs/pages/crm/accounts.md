@@ -5,6 +5,8 @@ last talk to them, who did, and what came out of it". It is the same company
 as in Marketing OS, not a copy: a change made on the account shows on the
 company, and the other way round.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#crm/accounts){ .md-button }
+
 **Who sees it:** workspaces with CRM, and in them everyone with the **CRM**
 access. Editing an account needs the right to edit the audience.
 

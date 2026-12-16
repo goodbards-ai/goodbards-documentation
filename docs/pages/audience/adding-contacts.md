@@ -3,6 +3,8 @@
 Bring people into your audience: one at a time, from a spreadsheet, or from a
 business card.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#audience/import){ .md-button }
+
 ## What it's for
 
 Most contacts arrive on their own, from your forms, events and chatbot. The rest

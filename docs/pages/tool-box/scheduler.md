@@ -3,6 +3,8 @@
 Run recurring work on a schedule: an AI agent's report every Monday, a social
 report every month, a web page checked every morning.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#agents/routine){ .md-button }
+
 ## What it's for
 
 Some work is the same every week: summarise last week's results, check a

@@ -2,6 +2,8 @@
 
 Everything you have planned, across every channel, on one timeline.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#campaigns/calendar){ .md-button }
+
 ## What it's for
 
 Marketing goes wrong in the gaps: two emails on the same morning, a campaign that

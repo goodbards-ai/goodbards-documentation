@@ -4,6 +4,8 @@ The frame around your emails: the header with your logo, the footer with your
 address and unsubscribe link, and your colours and fonts. Make it once, and every
 email you write sits inside it.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#email/onbrand){ .md-button }
+
 ## What it's for
 
 Every email needs the same header, footer and legal lines. A design holds them,

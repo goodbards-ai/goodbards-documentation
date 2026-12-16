@@ -3,6 +3,8 @@
 Multi-step jobs that run themselves: research, analysis and planning that would
 take you an afternoon.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#agents/agents){ .md-button }
+
 ## What it's for
 
 A [chat agent](chat-agents.md) answers a question. A **workflow agent** carries

@@ -3,6 +3,8 @@
 Everyone you market to: the people, the organisations they work for, and how
 they engage with you.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#audience){ .md-button }
+
 **Who sees it:** everyone your administrator gives the **Audience** access to.
 Depending on their role, a colleague may see only the contacts they own.
 

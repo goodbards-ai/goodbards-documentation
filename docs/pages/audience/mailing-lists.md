@@ -3,6 +3,8 @@
 Lists people subscribe to, such as your newsletter or a members' club, with
 their consent kept for each list.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#audience/segments){ .md-button }
+
 ## What it's for
 
 A segment is a rule; a mailing list is a commitment. When someone joins a list,

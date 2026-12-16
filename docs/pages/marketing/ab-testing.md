@@ -4,6 +4,8 @@ Send two to four versions of a campaign email and let the results pick the
 best one. You can test a subject, a heading, an image, an offer: anything that
 differs between the versions.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#email/testing){ .md-button }
+
 ## What it's for
 
 - **Test, then send the winner:** a small test group gets the versions. After

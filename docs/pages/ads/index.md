@@ -3,6 +3,8 @@
 Plan paid search and follow what your ads bring. In the app, **Digital Ads**
 sits under **Marketing** in the sidebar.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#ads){ .md-button }
+
 **Who sees it:** everyone your administrator gives the **Digital ads** access
 to.
 

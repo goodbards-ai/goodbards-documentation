@@ -3,6 +3,8 @@
 Put out a single piece of marketing, one post or one email, without setting up
 a whole campaign first.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#campaigns/campaigns){ .md-button }
+
 ## What it's for
 
 A **tactic** is one piece of marketing activity on one channel: a LinkedIn post, a

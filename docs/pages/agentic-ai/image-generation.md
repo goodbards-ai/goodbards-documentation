@@ -2,6 +2,8 @@
 
 Create images for campaigns, posts and emails by describing what you want.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#agents/studio){ .md-button }
+
 ## What it's for
 
 Marketing needs images constantly, and stock photography rarely fits. Describe

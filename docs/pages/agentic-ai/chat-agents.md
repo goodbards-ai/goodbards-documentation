@@ -3,6 +3,8 @@
 Assistants you can hold a conversation with, each one set up for a particular
 kind of marketing work.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#agents/agents){ .md-button } [:material-play-circle-outline: Create your own agent](../../concepts/index.html#agents/ownagent){ .md-button }
+
 ## What it's for
 
 A chat agent is an AI assistant you talk to in plain language. Rather than one

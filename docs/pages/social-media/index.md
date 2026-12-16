@@ -2,6 +2,8 @@
 
 Publish to your social channels and see how those posts performed.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#social){ .md-button }
+
 **Who sees it:** everyone your administrator gives the **Social media** access
 to.
 

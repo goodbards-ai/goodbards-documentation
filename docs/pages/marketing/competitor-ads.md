@@ -4,6 +4,8 @@ See the ads a competitor is running on Google right now (Search, YouTube,
 Display, Shopping and Maps), straight from Google's Ads Transparency Center. In
 the app: **Marketing → Digital Ads → Competitor ads**.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#ads/rivals){ .md-button }
+
 ## What it's for
 
 Before you write an ad, it helps to know what your competitors are saying, which

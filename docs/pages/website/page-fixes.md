@@ -3,6 +3,8 @@
 The pages worth fixing first, ranked by the clicks the fix could bring, each
 with what to change.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#seo/pagefixes){ .md-button }
+
 ## What it's for
 
 Most sites have a few pages that already rank but lose the click, or that are

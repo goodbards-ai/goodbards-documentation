@@ -3,6 +3,8 @@
 Get found by people searching for what you do, in Google and in AI assistants,
 and see the effect of your work in clicks.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#seo){ .md-button }
+
 This guide follows one loop: see where you stand, fix the pages that matter,
 write what your market searches for, and measure. Count about an hour to set up,
 then a regular hour a week.

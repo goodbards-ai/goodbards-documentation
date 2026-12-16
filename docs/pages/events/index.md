@@ -4,6 +4,8 @@ Run an event from the invitation to the follow-up: registration page, emails,
 waitlist, check-in and results. In the app, **Event Management** sits under
 **Marketing** in the sidebar.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#event){ .md-button }
+
 **Who sees it:** everyone your administrator gives the **Events** access to.
 
 ## The screens

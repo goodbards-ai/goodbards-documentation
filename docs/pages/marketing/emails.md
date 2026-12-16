@@ -3,6 +3,8 @@
 Design, send and track the emails you send to your contacts — from a one-off
 announcement to a regular newsletter.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#email/design){ .md-button }
+
 ## What it's for
 
 Email is where most marketing plans still start. GoodBards keeps the whole job in

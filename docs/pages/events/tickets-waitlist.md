@@ -3,6 +3,8 @@
 Offer several ticket types or time slots, each with its own number of seats, and
 decide what happens when the event is full.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#event/tickets){ .md-button }
+
 ## What it's for
 
 Many events are not one block of seats: a workshop has paid seats and free

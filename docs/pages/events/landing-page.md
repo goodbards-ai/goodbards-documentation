@@ -3,6 +3,8 @@
 The page your guests land on when they follow your invitation: what the event
 is, when and where, and the form to register.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#event/eventpage){ .md-button }
+
 ## What it's for
 
 Every event gets a page without any work from you. Use it as it is, or make a

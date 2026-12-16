@@ -3,6 +3,8 @@
 Choose who to reach, write the email, send it from a campaign, and read what
 happened.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#email){ .md-button }
+
 ## What it's for
 
 A newsletter or a promotion is more than one email: it has an audience, a goal,

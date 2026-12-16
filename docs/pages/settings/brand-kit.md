@@ -3,6 +3,8 @@
 Your colours, fonts and logos, in one place, so everything GoodBards produces
 looks like it came from you.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#email/onbrand){ .md-button }
+
 ## What it's for
 
 A brand kit is the visual half of your identity. Once set up, emails, social

@@ -3,6 +3,8 @@
 Build a three-step flow, switch it on and run it on yourself. It takes about ten
 minutes, and you will have used every screen you need for bigger flows.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#automation/flow){ .md-button }
+
 ## What it's for
 
 Hello world is the smallest flow that does something you can check: it sends

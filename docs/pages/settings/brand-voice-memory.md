@@ -4,6 +4,8 @@ Three things shape everything the AI writes for you: your **Brand Context**, the
 **Brand Voice** you pick, and what it has **learned** from working with you. This
 page explains what each one does and how to keep them right.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#foundation/brandai){ .md-button }
+
 ## What it's for
 
 Without them, an agent writes generic copy and you re-explain your business in

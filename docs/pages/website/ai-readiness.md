@@ -3,6 +3,8 @@
 Whether AI assistants such as ChatGPT, Gemini or Perplexity can read, trust and
 quote your pages, and how often they mention you.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#seo/aiready){ .md-button }
+
 ## What it's for
 
 More and more people ask an AI assistant instead of searching. The assistant

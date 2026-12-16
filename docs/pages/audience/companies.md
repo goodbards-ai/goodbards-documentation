@@ -3,6 +3,8 @@
 The organisations your contacts work for, and how complete your picture of them
 is.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#audience/contacts){ .md-button }
+
 ## What it's for
 
 In B2B marketing the company matters as much as the person. Several contacts may

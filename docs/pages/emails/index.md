@@ -3,6 +3,8 @@
 Design, send and measure email, and collect sign-ups with forms. In the app,
 both sit under **Marketing** in the sidebar.
 
+[:material-play-circle-outline: See the email concepts](../../concepts/index.html#email){ .md-button } [:material-play-circle-outline: See the form concepts](../../concepts/index.html#forms){ .md-button }
+
 **Who sees it:** everyone your administrator gives the **Emails and forms**
 access to.
 

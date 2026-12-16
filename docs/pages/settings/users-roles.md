@@ -3,6 +3,8 @@
 Invite your colleagues and decide, module by module, what each one can see and
 change.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#foundation/roles){ .md-button }
+
 ## What it's for
 
 Not everyone in your company needs everything. A sales colleague needs the

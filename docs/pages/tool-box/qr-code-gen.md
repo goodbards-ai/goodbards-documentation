@@ -2,6 +2,8 @@
 
 Create QR codes for print, packaging and events, styled to match your brand.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#campaigns/links){ .md-button }
+
 ## What it's for
 
 A QR code turns a printed thing into a link: a poster into a sign-up page, a

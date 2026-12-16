@@ -3,6 +3,8 @@
 Take each contact through emails, waits, branches, AI steps and tasks for your
 team, on their own, at their own pace.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#automation/flow){ .md-button }
+
 ## What it's for
 
 A flow is a path one contact walks through: a welcome email, a wait of three

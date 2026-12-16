@@ -3,6 +3,8 @@
 How your site does in Google search: clicks, impressions, position and click
 rate, the trend, and a one-page report to share.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#seo/found){ .md-button }
+
 ## What it's for
 
 Search traffic moves slowly and in waves, so a single day says little. This

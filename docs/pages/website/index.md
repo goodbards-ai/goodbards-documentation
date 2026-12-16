@@ -3,6 +3,8 @@
 How your website is found, in search engines and in AI assistants, and what to
 fix first.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#seo){ .md-button }
+
 **Who sees it:** everyone your administrator gives the **Website and SEO**
 access to.
 

@@ -3,6 +3,8 @@
 Run an event end to end: the registration page, the emails your guests receive,
 the waitlist, check-in on the day, and the follow-up afterwards.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#event/events){ .md-button }
+
 ## What it's for
 
 Events usually mean juggling a registration page, a spreadsheet of attendees, a

@@ -3,6 +3,8 @@
 Configure your account, your company, your brand and the services GoodBards
 connects to.
 
+[:material-play-circle-outline: See the concepts](../../concepts/index.html#foundation){ .md-button }
+
 **Who sees it:** your own **Personal Settings** are open to everyone. Everything
 else needs the **Settings** access.
 

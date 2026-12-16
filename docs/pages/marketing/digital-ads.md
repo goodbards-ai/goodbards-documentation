@@ -3,6 +3,8 @@
 Manage your paid advertising (campaigns, keywords, conversion tracking and
 reporting) without leaving GoodBards.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#ads/adslive){ .md-button }
+
 ## What it's for
 
 Paid advertising is where marketing budget turns into traffic, and where it

@@ -3,6 +3,8 @@
 Link GoodBards to the outside services your marketing depends on: social
 accounts, messaging, analytics, ads, storage and more.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#foundation/connectors){ .md-button }
+
 ## What it's for
 
 GoodBards can only publish to a social channel, or report on your website
