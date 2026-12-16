@@ -42,6 +42,7 @@ nav:
       - Activity log: pages/audience/activity-log.md
   - CRM:
       - pages/crm/index.md
+      - Account Dashboard: pages/crm/dashboard.md
       - Accounts: pages/crm/accounts.md
   - Marketing:
       - Campaigns:

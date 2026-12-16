@@ -10,7 +10,7 @@ audience.
 was given the **CRM** access. A colleague with the **CRM: Sales** role sees CRM
 only.
 
-![The CRM home: a welcome, three shortcuts (Accounts, Contacts, Add a contact) and what comes next (deals and pipelines, dashboards)](../../img/screenshots/crm-home.png)
+![The CRM home, the Account Dashboard: the period, three figures and the list of engaged accounts](../../img/screenshots/crm-home.png)
 
 ## Opening CRM
 
@@ -35,7 +35,7 @@ shares with Marketing OS.
 
 | Screen | What you do there |
 | --- | --- |
-| **Home** | Shortcuts to your accounts and contacts, and what is coming next. |
+| **Home** | Who engages with you, who is going quiet and what is coming up. See [Account Dashboard](dashboard.md). |
 | **Accounts** | Your companies, each with the full history of everything its contacts did. See [Accounts](accounts.md). |
 | **Contacts** | The people you sell to, with the card scanner and the import history. The same contacts as in Marketing OS. See [Contacts](../audience/contacts.md). |
 | **Actions** | What needs your attention today. See [Actions](../workspace/actions.md). |
@@ -45,7 +45,7 @@ shares with Marketing OS.
 Segments, mailing lists and custom fields stay in Marketing OS, under
 **Audience**.
 
-Coming next: **deals and pipelines**, and **dashboards**.
+Coming next: **deals and pipelines**.
 
 ## Who can use CRM
 
