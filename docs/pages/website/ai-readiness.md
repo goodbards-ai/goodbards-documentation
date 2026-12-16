@@ -1,6 +1,6 @@
 # AI Readiness & Authority
 
-Whether AI assistants such as ChatGPT, Gemini or Perplexity can read, trust and
+Whether AI assistants such as ChatGPT, Claude or Gemini can read, trust and
 quote your pages, and how often they mention you.
 
 [:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#seo/aiready){ .md-button }
