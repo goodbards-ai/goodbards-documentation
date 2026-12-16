@@ -30,6 +30,7 @@
     <radialGradient id="light-mint" cx="0" cy="0" r="1" gradientTransform="translate(1 1.05) scale(0.42 0.8)"><stop offset="0" stop-color="#48D2C2" stop-opacity="0.36"/><stop offset="0.5" stop-color="#48D2C2" stop-opacity="0.151"/><stop offset="1" stop-color="#48D2C2" stop-opacity="0"/></radialGradient>
     <linearGradient id="g-cobalt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3467DB"/><stop offset="1" stop-color="#17347C"/></linearGradient>
     <linearGradient id="g-iris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7459E6"/><stop offset="1" stop-color="#3C2A96"/></linearGradient>
+    <linearGradient id="g-iris-deep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4B34B8"/><stop offset="1" stop-color="#22175F"/></linearGradient>
     <linearGradient id="g-base" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E4F5E"/><stop offset="0.45" stop-color="#16306E"/><stop offset="1" stop-color="#33277F"/></linearGradient>
     <linearGradient id="g-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="1" stop-color="#fff" stop-opacity="0.1"/></linearGradient>
     <linearGradient id="g-os" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16306E"/><stop offset="0.6" stop-color="#1B1D5A"/><stop offset="1" stop-color="#0F2B4D"/></linearGradient>
@@ -244,8 +245,9 @@ const createPlayer = (c) => {
     },
     back() { this.show(Math.max(-1, scene - 1)); },
     advance(dt) { if (scene >= 0) t = Math.min(end(), t + dt); },
-    // How dark the picture is, from 1 (title) to 0: the page colours its logo with it.
-    get dark() { return scene < 0 ? 1 : opening && scene === 0 ? 1 - p(t, 0, 0.45) : 0; },
+    // How dark the picture is, from 1 (title) to 0: the page colours its logo with it. A clip that ends on a dark
+    // picture says so with its own dark(t).
+    get dark() { return scene < 0 ? 1 : Math.max(opening && scene === 0 ? 1 - p(t, 0, 0.45) : 0, c.dark?.(t) ?? 0); },
     draw(drift) {
       const dots = (off, done) => c.scenes.map((_, i) => `<circle cx="${62 + i * 26}" cy="1020" r="6" fill="${i <= scene ? done : off}"/>`).join("");
       return (scene < 0 ? "" : drawClip(c, t, drift) + dots("#C6CDDB", C.blue)) + alpha(this.dark, night(drift) +
@@ -2847,6 +2849,172 @@ clip("triggers", {
 });
 })();
 (() => {
+// The vision: the problem, then the marketing loop around your brand, then the nine modules of the map.
+// Facts: Cedrick's pitch deck ("The Problem": pressure to deliver, inexperience and inconsistency, fragmented stack; need
+// automation, guidance, integration; its figures are left out on purpose: they would be published without a source),
+// his "big picture" slide (Collect, Analyze, Decide, Act around Your brand: contacts, context, voice; "Agents run the loop,
+// You stay in control") and the 2026-12 site section "One Marketing OS, from goal to campaign".
+// The last picture is the Marketing OS block of map.js, at the same place: keep MODULES and the slots in step with map.js.
+const O = 13.2; // the two scenes of the problem come first
+const S = [0, 6.8, 14.0, 19.8, 24.8, 30.0, 35.6, 40.8, 46.2, 52.0].map((s) => s + O);
+// The four steps around the brand, and the four arcs between them (clockwise, from the end of one card to the next).
+const NODES = [
+  { x: 960, y: 270, ic: "database", title: "Collect", note: "All data, one place", fill: C.sky, from: S[2] + 0.3 },
+  { x: 1520, y: 600, ic: "chart", title: "Analyze", note: "Know what works", fill: C.violet, from: S[3] + 0.9 },
+  { x: 960, y: 930, ic: "target", title: "Decide", note: "Next best action", fill: C.mint, from: S[4] + 0.9 },
+  { x: 400, y: 600, ic: "megaphone", title: "Act", note: "In your brand voice", fill: C.blue, from: S[5] + 0.8 },
+];
+const ARCS = [
+  [[1160, 270], [1450, 270], [1520, 330], [1520, 535]],
+  [[1520, 665], [1520, 870], [1450, 930], [1160, 930]],
+  [[760, 930], [480, 930], [400, 870], [400, 665]],
+  [[400, 535], [400, 330], [480, 270], [760, 270]],
+];
+const ARC_AT = [S[3] + 0.2, S[4] + 0.2, S[5] + 0.2, S[6] + 0.2];
+const bez = (a, u) => [0, 1].map((k) => (1 - u) ** 3 * a[0][k] + 3 * (1 - u) ** 2 * u * a[1][k] + 3 * (1 - u) * u * u * a[2][k] + u ** 3 * a[3][k]);
+const curve = (a) => `M${a[0]} C${a[1]} ${a[2]} ${a[3]}`;
+// The arrow at the end of an arc, pointing the way its last segment goes.
+const tip = (a, v) => {
+  if (v < 0.95) return "";
+  const [x, y] = a[3], dx = Math.sign(a[3][0] - a[2][0]), dy = Math.sign(a[3][1] - a[2][1]);
+  const bx = x - dx * 18, by = y - dy * 18;
+  return `<path d="M${x} ${y} L${bx - dy * 10} ${by + dx * 10} L${bx + dy * 10} ${by - dx * 10} Z" fill="${C.sky}"/>`;
+};
+// A light that runs once around the loop.
+const lap = (t, from) => ARCS.map((a, k) => { const u = p(t, from + k * 0.55, 0.5); return u > 0 && u < 1 ? at(...bez(a, inOut(u)), 1, spark) : ""; }).join("");
+
+// ---------- the problem
+const PAINS = [
+  ["clock", "Pressure to deliver", "More results, less budget", "Need automation", C.blue],
+  ["users", "Little experience", "And uneven quality", "Need guidance", C.mint],
+  ["plug", "Too many tools", "Data spread everywhere", "Need integration", C.navy],
+];
+const pains = (t) => during(t, 0, O, () => PAINS.map(([ic, title, note, need, fill], i) =>
+  tall(420 + i * 540, 560, 470, 520, enter(t, 0.4 + i * 0.35), { ic, title, note, fill: C.soft, size: 40 }) +
+  at(420 + i * 540, 762, enter(t, 7.8 + i * 0.4), chip(0, 0, 330, need, { fill, color: on(fill), size: 28, h: 62 }))).join(""));
+
+// ---------- the loop
+const ghost = (t) => NODES.map((n, i) => fade(t, S[0] + 1.2 + i * 0.2, `<rect x="${n.x - 200}" y="${n.y - 65}" width="400" height="130" rx="24" fill="none" stroke="${C.silver}" stroke-width="2.5" stroke-dasharray="10 10"/>`)).join("");
+const goal = (t) => alpha(1 - p(t, S[1] + 0.1, 0.3), at(960, 600, enter(t, S[0] + 0.4), box(-300, -115, 600, 230, 32, C.navy) + at(-205, 0, 1, badge("target", 50, C.mint)) +
+  start(-130, -8, "Business goal", 46, "#fff") + start(-130, 48, "More bookings this spring", 32, C.silver, 500)));
+const ROWS = [["users", "Contacts and companies"], ["doc", "What you know"], ["chat", "Voice and style"]];
+const brand = (t) => at(960, 600, enter(t, S[1] + 0.5), box(-240, -150, 480, 300, 32, C.navy) + display(0, -68, "Your brand", 46, "#fff")) +
+  ROWS.map(([ic, text], i) => fade(t, S[1] + 1.1 + i * 0.4, icon(ic, 780, 590 + i * 55, 34, "#7FE2D6", 2) + start(815, 600 + i * 55, text, 30, "#fff", 500))).join("") +
+  at(960, 450, enter(t, S[1] + 0.4), chip(0, 0, 380, "Goal: more bookings", { fill: C.mint, size: 26, h: 56 }));
+const spokes = (t) => [["M960 422V335"], ["M1200 600H1320"], ["M960 750V865"], ["M720 600H600"]].map(([d], i) => draw(t, S[1] + 2.0 + i * 0.1, d, 0.4)).join("") +
+  // The brand's voice goes into every campaign.
+  stroke("M720 600H600", inOut(p(t, S[5] + 1.4, 0.4)), C.mint, 6) + travel(t, S[5] + 1.6, [720, 600], [600, 600], spark, 0.5);
+const steps = (t) => NODES.map((n) => wide(n.x, n.y, 400, 130, enter(t, n.from), { ic: n.ic, title: n.title, note: n.note, fill: n.fill, size: 36 })).join("");
+const loop = (t) => ARCS.map((a, k) => { const v = inOut(p(t, ARC_AT[k], 0.6)); return stroke(curve(a), v, C.sky, 5) + tip(a, v); }).join("");
+
+const SOURCES = ["globe", "mail", "share", "target", "calendar", "form"];
+const sources = (t) => SOURCES.map((ic, i) => {
+  const x = i < 3 ? 470 + i * 90 : 1270 + (i - 3) * 90, leave = S[2] + 2.0 + i * 0.1;
+  return (t < leave ? at(x, 270, enter(t, S[2] + 0.8 + i * 0.12), badge(ic, 34, C.soft)) : "") + travel(t, leave, [x, 270], [960, 270], badge(ic, 30, C.soft), 0.6);
+}).join("") + at(1100, 207, enter(t, S[2] + 2.9), chip(0, 0, 150, "6 sources", { fill: C.mint, size: 22, h: 40 }));
+// What the analysis brings out: four insights that leave the Analyze card, gone when the next step starts.
+const g = (body) => `<g fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${body}</g>`;
+const INSIGHTS = [
+  ["Trends", 1640, 440, icon("chart", 0, 0, 36, C.ink, 2.2)],
+  ["Over time", 1800, 440, g(`<path d="M-17 9 L-6 -2 L5 4 L17 -11"/>`) + [[-17, 9], [-6, -2], [5, 4], [17, -11]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${C.ink}"/>`).join("")],
+  ["Gaps", 1640, 750, `<rect x="-17" y="-4" width="8" height="18" rx="2" fill="${C.ink}"/><rect x="-4" y="-14" width="8" height="28" rx="2" fill="none" stroke="${C.ink}" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="9" y="-10" width="8" height="24" rx="2" fill="${C.ink}"/>`],
+  ["Sentiment", 1800, 750, g(`<circle r="15"/><path d="M-7 4 Q0 11 7 4"/>`) + `<circle cx="-5" cy="-4" r="2.2" fill="${C.ink}"/><circle cx="5" cy="-4" r="2.2" fill="${C.ink}"/>`],
+];
+const insights = (t) => during(t, S[3] + 1.2, S[4], () => INSIGHTS.map(([name, x, y, art], i) => {
+  const from = S[3] + 1.4 + i * 0.15, there = from + 0.5;
+  return travel(t, from, [1520, 600], [x, y], `<circle r="34" fill="${C.soft}" stroke="${C.edge}" stroke-width="2"/>${art}`, 0.5) +
+    (t >= there ? `<circle cx="${x}" cy="${y}" r="34" fill="${C.soft}" stroke="${C.edge}" stroke-width="2"/><g transform="translate(${x} ${y})">${art}</g>` + fade(t, there, label(x, y + 62, name, 24, C.slate, { weight: 500 })) : "");
+}).join(""));
+
+// Campaigns at play: one campaign rises from the Act card and its tactics go live, gone when the next step starts.
+const TACTICS = [["mail", "Email", C.sky], ["share", "Social posts", C.violet], ["target", "Search ad", C.mint]];
+const campaign = (t) => during(t, S[5] + 1.9, S[6], () => at(400, 405, enter(t, S[5] + 2.0),
+  box(-240, -118, 480, 236, 24, "#fff") + header(480, 236, 60, C.blue, 24) + start(-212, -78, "Campaign: Spring launch", 26, "#fff") +
+  TACTICS.map(([ic, name, fill], i) => {
+    const y = -22 + i * 56, from = S[5] + 2.4 + i * 0.25;
+    return fade(t, from, icon(ic, -205, y, 30, C.blue, 2) + start(-178, y + 9, name, 26, C.ink, 500) + `<rect x="15" y="${y - 6}" width="130" height="12" rx="6" fill="${C.line}"/>`) +
+      grow(t, from + 0.2, 15, y - 6, 130, 12, fill) + at(196, y, enter(t, from + 0.9), chip(0, 0, 70, "Live", { fill: C.mint, size: 20, h: 34 }));
+  }).join("")));
+
+const helpers = (t) => at(1449, 326, enter(t, S[3] + 0.6), badge("sparkles", 32, C.violet)) + at(1449, 874, enter(t, S[4] + 0.6), badge("sparkles", 32, C.violet)) +
+  at(475, 874, enter(t, S[4] + 2.0), `<g transform="scale(1.35)">${person(C.blue)}</g>`) + ok(503, 846, enter(t, S[4] + 2.4), 16) +
+  fade(t, S[4] + 2.2, label(475, 798, "You approve", 28, C.ink)) +
+  at(475, 326, enter(t, S[6] + 0.7), chip(0, 0, 150, "Results", { fill: "#fff", size: 24, h: 46 })) +
+  at(760, 207, enter(t, S[6] + 3.2), chip(0, 0, 130, "Cycle 2", { fill: C.mint, size: 22, h: 40 }));
+
+// The result for the business, over the loop for a moment.
+const payoff = (t) => during(t, S[7] + 0.3, S[8], () =>
+  wide(960, 490, 940, 180, enter(t, S[7] + 0.4), { ic: "users", title: "Your audience", note: "Engages more", fill: C.mint, size: 44 }) +
+  [50, 80, 115].map((h, i) => rise(t, S[7] + 1.0 + i * 0.2, 1250 + i * 55, 545, 36, h, C.mint)).join("") +
+  wide(960, 710, 940, 180, enter(t, S[7] + 1.6), { ic: "handshake", title: "Your sales team", note: "Gets warmer leads", fill: C.blue, size: 44 }) +
+  [0, 1, 2].map((i) => at(1210 + i * 72, 710, enter(t, S[7] + 1.9), `<g transform="scale(1.1)">${person(C.silver)}</g>`) +
+    fade(t, S[7] + 2.2 + i * 0.15, at(1210 + i * 72, 710, 1, `<g transform="scale(1.1)">${person(C.mint)}</g>`))).join(""));
+
+// Agents run the loop, you stay in control: the AI helpers become agents, and the light waits for your yes.
+const control = (t) => {
+  const from = S[8] + 0.5, you = bez(ARCS[2], 0.5);
+  const legs = [[0, 0, 1, from, 0.5], [1, 0, 1, from + 0.55, 0.5], [2, 0, 0.5, from + 1.1, 0.3], [2, 0.5, 1, from + 2.1, 0.3], [3, 0, 1, from + 2.45, 0.5]];
+  return fade(t, S[8] + 0.3, at(1449, 326, 1, badge("bot", 32, C.violet)) + at(1449, 874, 1, badge("bot", 32, C.violet))) +
+    fade(t, from + 1.4, `<circle cx="${you[0]}" cy="${you[1]}" r="52" fill="none" stroke="${C.mint}" stroke-width="7"/>`, 0.2) +
+    legs.map(([k, u0, u1, start, length]) => { const u = p(t, start, length); return u > 0 && u < 1 ? at(...bez(ARCS[k], mix(u0, u1, inOut(u))), 1, spark) : ""; }).join("");
+};
+const dim = (t) => (1 - 0.9 * inOut(p(t, S[7] + 0.1, 0.4)) + 0.9 * inOut(p(t, S[8] + 0.1, 0.4))) * (1 - p(t, S[9] + 0.3, 0.5));
+
+// ---------- the nine modules, each from its step of the loop to its place on the map (map.js: OS and tile())
+const MODULES = [ // name, icon, the step it comes from (index in NODES), in the order of the map
+  ["Audience", "database", 0], ["Email Marketing", "mail", 3], ["Form Management", "form", 0],
+  ["Event Management", "calendar", 0], ["Social Media", "share", 3], ["Digital Advertising", "target", 3],
+  ["SEO &amp; GEO", "search", 1], ["Campaigns &amp; Tactics", "megaphone", 2], ["Marketing Automation", "workflow", 3],
+];
+const OS_BOX = [60, 48, 1275, 772];
+const slot = (i) => [88 + (i % 3) * 412, 182 + Math.floor(i / 3) * 206, 395, 190];
+const iconTile = (name, x, y, size) => `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${size * 0.25}" fill="url(#g-tile)" stroke="${C.edge}" stroke-width="1.5"/>${icon(name, x + size / 2, y + size / 2, size * 0.54, C.ink, 1.7)}`;
+const shade = ([x, y, w, h], r, k) => [-14, -7, 0, 7, 14, 21].map((g) => `<rect x="${x - g * k}" y="${y + (20 - g) * k}" width="${w + 2 * g * k}" height="${h + 2 * g * k}" rx="${r + g * k}" fill="#02051a" opacity="0.075"/>`).join("");
+const osPanel = () => {
+  const [x, y, w, h] = OS_BOX;
+  return shade(OS_BOX, 32, 1) + ["g-os", "g-os-mint", "g-os-violet"].map((g) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="32" fill="url(#${g})"/>`).join("") +
+    `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" rx="31" fill="none" stroke="url(#g-rim)" stroke-width="2"/>` + iconTile("layers", x + 28, y + 28, 76) + display(x + 128, y + 82, "Marketing OS", 46, "#fff", "start");
+};
+// A tile of the map, drawn around its centre.
+const tile = (name, ic) => {
+  const w = 395, h = 190, x = -w / 2, y = -h / 2;
+  return shade([x, y, w, h], 20, 0.55) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="${C.ink}"/>` +
+    ["violet", "blue", "mint"].map((c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="url(#light-${c})"/>`).join("") +
+    `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" rx="19" fill="none" stroke="rgba(171,181,201,0.34)" stroke-width="2"/>` +
+    `<rect x="${x + 24}" y="${y + 24}" width="68" height="68" rx="17" fill="#fff" fill-opacity="0.1" stroke="#fff" stroke-opacity="0.22" stroke-width="1.5"/>` +
+    icon(ic, x + 58, y + 58, 38, "#7FE2D6", 1.8) + display(x + 24, y + h - 30, name, 30, "#fff", "start");
+};
+const modules = (t) => {
+  const order = [0, 1, 2, 3].flatMap((step) => MODULES.map((m, i) => [m, i]).filter(([m]) => m[2] === step));
+  return fade(t, S[9] + 0.3, night(0), 0.7) + fade(t, S[9] + 0.5, osPanel(), 0.6) + order.map(([[name, ic, step], i], k) => {
+    const v = inOut(p(t, S[9] + 0.9 + k * 0.22, 0.7)), [x, y, w, h] = slot(i), from = NODES[step];
+    return v ? at(mix(from.x, x + w / 2, v), mix(from.y, y + h / 2, v), mix(0.35, 1, v), tile(name, ic)) : "";
+  }).join("");
+};
+
+clip("vision", {
+  title: "The big picture: one marketing loop",
+  duration: S[9] + 6.4,
+  dark: (t) => p(t, S[9] + 0.3, 0.7), // the map's night at the end: the logo turns white
+  scenes: [
+    { at: 0, end: 1.8, head: "Marketing teams are stretched", say: "Marketing teams must deliver more with less, often with little experience, and too many tools." },
+    { at: 7.2, end: 9.2, head: "What they need", say: "They need automation, guidance, and one place where everything works together." },
+    { at: S[0], end: S[0] + 2.6, head: "One loop, from goal to campaign", say: "Good Bards gives you everything you need for your marketing, from a goal to a campaign." },
+    { at: S[1], end: S[1] + 2.8, head: "Your brand in the middle", say: "In the middle sits your brand: your contacts and companies, what you know, and how you speak." },
+    { at: S[2], end: S[2] + 3.4, head: "Collect", say: "First, collect all your marketing data, from every source, in one place." },
+    { at: S[3], end: S[3] + 2.7, head: "Analyze", say: "Then analyze: trends, gaps and sentiment. AI shows you what works." },
+    { at: S[4], end: S[4] + 2.9, head: "Decide, with you", say: "AI proposes the next best action. You approve it, or change it." },
+    { at: S[5], end: S[5] + 4.3, head: "Act: campaigns at play", say: "Then act: your campaigns go live, in your brand voice, on every channel." },
+    { at: S[6], end: S[6] + 3.7, head: "Every cycle learns", say: "The results come back, and every cycle learns from the last one." },
+    { at: S[7], end: S[7] + 3.0, head: "More engagement, warmer leads", say: "Your audience engages more, and your sales team gets warmer leads." },
+    { at: S[8], end: S[8] + 3.5, head: "Agents run the loop, you stay in control", say: "Agents run the loop, and you approve what matters. You stay in control." },
+    // No headline: the last picture is the Marketing OS block of the map, with its own title.
+    { at: S[9], end: S[9] + 3.4, head: "", say: "Nine modules do the work around this loop. Let us open them, one by one." },
+  ],
+  draw: (t) => pains(t) + alpha(dim(t), ghost(t) + goal(t) + spokes(t) + loop(t) + brand(t) + steps(t) + sources(t) + insights(t) + campaign(t) + helpers(t) + lap(t, S[6] + 1.2) + control(t)) + payoff(t) + modules(t),
+});
+})();
+(() => {
 // What to write next. Facts: docs content-hub/research-plan.md, website/momentum.md (follow-up articles).
 const S = [0, 5.2, 11.2, 17, 23];
 const FROM = [["search", "What people search", "And cannot find with you", C.sky], ["chat", "What people ask", "Their real questions", C.violet], ["building", "What competitors cover", "And you do not", C.mint]];
@@ -2919,8 +3087,11 @@ const BLOCKS = [
 ].map((b, i) => ({ ...b, kind: "tile", rect: tile(i), color: C.ink })).concat([ // a block without clips only holds the next ones
   { id: "crm", kind: "product", name: "CRM", icon: "users", text: "Mutualized audience", rect: [1365, 48, 495, 371], color: "url(#g-cobalt)", hill: "#86A4E6", clips: ["oneaudience", "accounts", "nextactions", { soon: "Deals" }] },
   { id: "ai", kind: "holder", name: "AI Automation", icon: "sparkles", rect: [1365, 449, 495, 371], color: "url(#g-iris)", hill: "#D3CAF9", clips: [] },
-  { id: "agents", kind: "tile", name: "AI Agents & Chatbots", icon: "bot", text: "Put AI to work: ready-made and custom agents, plus a website chatbot", rect: [1393, 583, 439, 209], color: C.ink,
+  // Inside AI Automation: a deeper purple of its block, as the Marketing OS tiles are a deeper navy of theirs.
+  { id: "agents", kind: "tile", name: "AI Agents & Chatbots", icon: "bot", text: "Put AI to work: ready-made and custom agents, plus a website chatbot", rect: [1393, 583, 439, 209], color: "url(#g-iris-deep)", lights: ["violet", "mint"],
     clips: ["agents", "ownagent", "chatbot", "studio", "routine", "assistant"] },
+  // The big picture: a button in the Marketing OS header that plays its one clip at once.
+  { id: "vision", kind: "button", name: "The big picture", icon: "workflow", text: "One loop, from goal to campaign", rect: [1015, 84, 290, 60], color: C.mint, clips: ["vision"] },
   { id: "foundation", kind: "strip", name: "Foundation", icon: "layers", text: "What every product relies on", rect: [60, 850, 1800, 112], color: "url(#g-base)",
     parts: [["building", "Organization", 225], ["users", "Team and roles", 235], ["sparkles", "Brand", 145], ["plug", "Connectors", 205], ["doc", "Files", 130], ["wallet", "Plan and credits", 0]],
     clips: ["organization", "roles", "brandai", "connectors", "files", "credits"] },
@@ -2956,9 +3127,10 @@ const runMap = ({ videos = {}, docs } = {}) => {
 
   // The address follows the page: #block or #block/clip, to link to either from anywhere.
   const address = () => history.replaceState(null, "", toClip ? `#${block.id}/${opened.c}` : toBlock ? `#${block.id}` : location.pathname + location.search);
-  const open = (b) => { block = b; toBlock = 1; address(); };
+  const open = (b) => { block = b; toBlock = 1; if (b.kind === "button") start(cards(b)[0]); address(); };
   const start = (card) => { if (typeof card.c !== "string") return; opened = card; player = createPlayer(CLIPS[card.c]); player.embedded = true; player.play(0); toClip = 1; address(); };
-  const up = () => { if (toClip) toClip = 0; else toBlock = 0; address(); };
+  // A block of one clip (the button) has no list to go back to: up goes to the map.
+  const up = () => { if (toClip) { toClip = 0; if (block.kind === "button") toBlock = 0; } else toBlock = 0; address(); };
   const goTo = (hash) => {
     const [b, c] = hash.slice(1).split("/"), found = BLOCKS.find((x) => x.id === b && clipsOf(x).length);
     const card = found && cards(found).find((x) => x.c === c);
@@ -3003,14 +3175,17 @@ const runMap = ({ videos = {}, docs } = {}) => {
     const hills = b.hill ? `<clipPath id="cut-${b.id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/></clipPath><g clip-path="url(#cut-${b.id})" fill="${b.hill}" stroke="#fff">` +
       `<circle cx="${x + w + 10}" cy="${y + h + 50}" r="300" fill-opacity="0.16" stroke-opacity="0.25" stroke-width="1.5"/><circle cx="${x + w * 0.62}" cy="${y + h + 190}" r="290" fill-opacity="0.14" stroke-opacity="0.25" stroke-width="1.5"/></g>` : "";
     // The small cards: three blurred lights on navy, like the "Memory Levels" card of the site.
-    const lights = small ? ["violet", "blue", "mint"].map((c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#light-${c})"/>`).join("") : "";
+    const lights = small ? (b.lights ?? ["violet", "blue", "mint"]).map((c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#light-${c})"/>`).join("") : "";
     const text = {
       tile: () => `<rect x="${x + 24}" y="${y + 24}" width="68" height="68" rx="17" fill="#fff" fill-opacity="0.1" stroke="#fff" stroke-opacity="0.22" stroke-width="1.5"/>` + icon(b.icon, x + 58, y + 58, 38, "#7FE2D6", 1.8) + display(x + 24, y + h - 30, b.name, 30, "#fff", "start") + pill(x + w - 22, y + 46),
       product: () => iconTile(b.icon, x + 32, y + 32, 76) + display(x + 32, y + h - 78, b.name, 46, "#fff", "start") + label(x + 32, y + h - 36, b.text, 24, "#fff", { anchor: "start", weight: 400 }) + pill(x + w - 28, y + 58),
       strip: () => iconTile(b.icon, x + 28, y + 20, 72) + display(x + 128, y + 70, b.name, 42, "#fff", "start") + pill(x + w - 28, y + 56) +
         b.parts.map(([ic, name], i) => { const px = x + 425 + b.parts.slice(0, i).reduce((sum, c) => sum + c[2], 0); return icon(ic, px, y + 56, 32, "#7FE2D6", 1.8) + label(px + 28, y + 65, name, 25, "#fff", { anchor: "start", weight: 500 }); }).join(""),
       holder: () => iconTile(b.icon, x + 28, y + 28, 76) + display(x + 128, y + 82, b.name, 46, "#fff", "start"),
+      button: () => `<circle cx="${x + 32}" cy="${y + h / 2}" r="19" fill="${C.ink}"/><path d="M${x + 26} ${y + h / 2 - 9} L${x + 40} ${y + h / 2} L${x + 26} ${y + h / 2 + 9} Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>` +
+        display(x + 64, y + h / 2 + 10, b.name, 28, C.ink, "start"),
     }[b.kind]();
+    if (b.kind === "button") return `<g transform="translate(0 ${hover ? -4 : 0})">${glow(b.rect, h / 2, hover ? 0.5 : 0.35)}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${hover ? "#fff" : b.color}"/>${text}</g>`;
     return `<g transform="translate(0 ${hover ? -6 : 0})">${glow(b.rect, r, (small ? 0.55 : 1) * (hover ? 1.3 : 1))}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${b.color}"/>${hills}${lights}` +
       `${hover ? rim(b.rect, r, C.mint, 5) : rim(b.rect, r, { strip: "url(#g-text)", tile: "rgba(171,181,201,0.34)" }[b.kind])}${text}</g>`;
   }
@@ -3018,7 +3193,7 @@ const runMap = ({ videos = {}, docs } = {}) => {
   const marketingOS = () => {
     const [x, y, w, h] = OS;
     return glow(OS, 32) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="32" fill="url(#g-os)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="32" fill="url(#g-os-mint)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="32" fill="url(#g-os-violet)"/>` + rim(OS, 32) +
-      iconTile("layers", x + 28, y + 28, 76) + display(x + 128, y + 82, "Marketing OS", 46, "#fff", "start") + label(x + w - 32, y + 78, "Connected capabilities", 25, "#CDD4E3", { anchor: "end", weight: 400 });
+      iconTile("layers", x + 28, y + 28, 76) + display(x + 128, y + 82, "Marketing OS", 46, "#fff", "start");
   };
 
   function drawPanel(v, mouse) {
@@ -3088,12 +3263,14 @@ const runMap = ({ videos = {}, docs } = {}) => {
       inClip = step(inClip, toClip);
       if (inClip === 1) player.advance(dt);
       if (inClip === 1) return player.draw(drift) + backButton(inside(mouse, BACK)) + watchButton(inside(mouse, WATCH));
-      const v = inOut(inBlock), z = inOut(inClip);
+      // The big picture ends on the map itself: it fades in and out over the map instead of zooming from its button.
+      const still = block?.kind === "button", v = still ? 0 : inOut(inBlock), z = inOut(inClip);
       let body = night(drift);
       if (v < 1) body += alpha(1 - p(v, 0, 0.5), marketingOS() +
         BLOCKS.filter((b) => b !== block || v === 0).map((b) => drawBlock(b, !moving() && clipsOf(b).length && inside(mouse, b.rect))).join("") + docsLink(inside(mouse, DOCS)));
       if (v > 0) body += drawPanel(v, mouse) + alpha(v, backButton(inside(mouse, BACK)));
-      if (z > 0) {
+      if (z > 0 && still) body += alpha(z, player.draw(drift));
+      else if (z > 0) {
         const full = [0, 0, 1920, 1080];
         body += framed(opened.picture.map((from, i) => mix(from, full[i], z)), player.draw(drift) + alpha(1 - z, thumbnail(opened.c)));
       }
@@ -3102,7 +3279,7 @@ const runMap = ({ videos = {}, docs } = {}) => {
   });
 };
 
-runMap({"videos":{"accounts":"videos/accounts.mp4","adslive":"videos/adslive.mp4","adsread":"videos/adsread.mp4","agents":"videos/agents.mp4","aiready":"videos/aiready.mp4","aisteps":"videos/aisteps.mp4","assistant":"videos/assistant.mp4","besttime":"videos/besttime.mp4","branches":"videos/branches.mp4","brandai":"videos/brandai.mp4","calendar":"videos/calendar.mp4","campaigns":"videos/campaigns.mp4","channels":"videos/channels.mp4","chatbot":"videos/chatbot.mp4","checkin":"videos/checkin.mp4","clicks":"videos/clicks.mp4","compass":"videos/compass.mp4","connectors":"videos/connectors.mp4","consent":"videos/consent.mp4","contacts":"videos/contacts.mp4","credits":"videos/credits.mp4","design":"videos/design.mp4","eventemails":"videos/eventemails.mp4","eventpage":"videos/eventpage.mp4","events":"videos/events.mp4","fields":"videos/fields.mp4","files":"videos/files.mp4","flow":"videos/flow.mp4","flowrules":"videos/flowrules.mp4","formbuild":"videos/formbuild.mp4","formcontact":"videos/formcontact.mp4","formnext":"videos/formnext.mp4","formshare":"videos/formshare.mp4","found":"videos/found.mp4","hosts":"videos/hosts.mp4","import":"videos/import.mp4","keywords":"videos/keywords.mp4","links":"videos/links.mp4","nextactions":"videos/nextactions.mp4","onbrand":"videos/onbrand.mp4","oneaudience":"videos/oneaudience.mp4","organization":"videos/organization.mp4","ownagent":"videos/ownagent.mp4","pagefixes":"videos/pagefixes.mp4","personalise":"videos/personalise.mp4","planai":"videos/planai.mp4","postwrite":"videos/postwrite.mp4","results":"videos/results.mp4","rivals":"videos/rivals.mp4","roles":"videos/roles.mp4","routine":"videos/routine.mp4","scoring":"videos/scoring.mp4","segments":"videos/segments.mp4","series":"videos/series.mp4","studio":"videos/studio.mp4","testing":"videos/testing.mp4","tickets":"videos/tickets.mp4","triggers":"videos/triggers.mp4","whatwrite":"videos/whatwrite.mp4","writer":"videos/writer.mp4"},"docs":"../index.html"});
+runMap({"videos":{"accounts":"videos/accounts.mp4","adslive":"videos/adslive.mp4","adsread":"videos/adsread.mp4","agents":"videos/agents.mp4","aiready":"videos/aiready.mp4","aisteps":"videos/aisteps.mp4","assistant":"videos/assistant.mp4","besttime":"videos/besttime.mp4","branches":"videos/branches.mp4","brandai":"videos/brandai.mp4","calendar":"videos/calendar.mp4","campaigns":"videos/campaigns.mp4","channels":"videos/channels.mp4","chatbot":"videos/chatbot.mp4","checkin":"videos/checkin.mp4","clicks":"videos/clicks.mp4","compass":"videos/compass.mp4","connectors":"videos/connectors.mp4","consent":"videos/consent.mp4","contacts":"videos/contacts.mp4","credits":"videos/credits.mp4","design":"videos/design.mp4","eventemails":"videos/eventemails.mp4","eventpage":"videos/eventpage.mp4","events":"videos/events.mp4","fields":"videos/fields.mp4","files":"videos/files.mp4","flow":"videos/flow.mp4","flowrules":"videos/flowrules.mp4","formbuild":"videos/formbuild.mp4","formcontact":"videos/formcontact.mp4","formnext":"videos/formnext.mp4","formshare":"videos/formshare.mp4","found":"videos/found.mp4","hosts":"videos/hosts.mp4","import":"videos/import.mp4","keywords":"videos/keywords.mp4","links":"videos/links.mp4","nextactions":"videos/nextactions.mp4","onbrand":"videos/onbrand.mp4","oneaudience":"videos/oneaudience.mp4","organization":"videos/organization.mp4","ownagent":"videos/ownagent.mp4","pagefixes":"videos/pagefixes.mp4","personalise":"videos/personalise.mp4","planai":"videos/planai.mp4","postwrite":"videos/postwrite.mp4","results":"videos/results.mp4","rivals":"videos/rivals.mp4","roles":"videos/roles.mp4","routine":"videos/routine.mp4","scoring":"videos/scoring.mp4","segments":"videos/segments.mp4","series":"videos/series.mp4","studio":"videos/studio.mp4","testing":"videos/testing.mp4","tickets":"videos/tickets.mp4","triggers":"videos/triggers.mp4","vision":"videos/vision.mp4","whatwrite":"videos/whatwrite.mp4","writer":"videos/writer.mp4"},"docs":"../index.html"});
 </script>
 </body>
 </html>
