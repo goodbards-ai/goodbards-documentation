@@ -1,0 +1,75 @@
+<!DOCTYPE html><!-- API reference (#1433): a full-width page, outside the Material layout, so the
+     reference gets the whole screen. Scalar renders api/openapi.json, the filtered public
+     spec that scripts/export_public_openapi.py writes. Scalar is pinned: bump it on purpose. --><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API reference - GoodBards Documentation</title>
+  <meta name="description" content="Every endpoint your GoodBards API key can call, with ready-to-copy requests.">
+  <link rel="icon" href="../../img/favicon.ico">
+  <style>
+    html, body { margin: 0; }
+    .gb-bar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: 20px;
+      height: 48px; padding: 0 20px;
+      background: #1D3869; color: #fff;
+      font: 500 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .gb-bar a { color: #fff; text-decoration: none; opacity: .85; }
+    .gb-bar a:hover { opacity: 1; text-decoration: underline; }
+    .gb-bar strong { font-weight: 700; }
+    .gb-bar .gb-spacer { flex: 1; }
+    /* Scalar's own sticky header and sidebar start below the bar. */
+    #app { --scalar-custom-header-height: 48px; }
+  </style>
+<link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+<body>
+  <nav class="gb-bar" aria-label="Documentation">
+    <a href="../../index.html"><strong>GoodBards</strong> Documentation</a>
+    <span aria-hidden="true">/</span>
+    <span>API reference</span>
+    <span class="gb-spacer"></span>
+    <a href="use-the-api.html">Use the API guide</a>
+    <a href="../../api/openapi.json" download="">Download openapi.json</a>
+  </nav>
+  <div id="app"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.88.2"></script>
+  <script>
+    Scalar.createApiReference("#app", {
+      url: "../../api/openapi.json",
+      metaData: { title: "API reference - GoodBards Documentation" },
+      // Nothing goes to Scalar's servers: no hosted proxy (it would see customers' API keys),
+      // no telemetry (on by default), no "Ask AI" agent or MCP button (they send the spec and
+      // questions to Scalar), no developer tools bar (Deploy on Scalar, Generate SDK).
+      telemetry: false,
+      agent: { disabled: true },
+      mcp: { disabled: true },
+      showDeveloperTools: "never",
+      // "Try it" calls api.goodbards.ai from this page, which the API's CORS list does not
+      // allow yet: hide the button rather than show one that fails. Code samples stay.
+      hideTestRequestButton: true,
+      hideClientButton: true,
+      hideDarkModeToggle: false,
+      defaultHttpClient: { targetKey: "shell", clientKey: "curl" },
+      authentication: { preferredSecurityScheme: "SecurityScheme" },
+      customCss: `
+        .light-mode { --scalar-color-accent: #177E89; }
+        .dark-mode  { --scalar-color-accent: #1f9aa7; }
+      `,
+    });
+  </script>
+
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

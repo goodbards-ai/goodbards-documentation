@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- API reference (#1433): a full-width page, outside the Material layout, so the
+     reference gets the whole screen. Scalar renders api/openapi.json, the filtered public
+     spec that scripts/export_public_openapi.py writes. Scalar is pinned: bump it on purpose. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API reference - GoodBards Documentation</title>
+  <meta name="description" content="Every endpoint your GoodBards API key can call, with ready-to-copy requests.">
+  <link rel="icon" href="{{ 'img/favicon.ico' | url }}">
+  <style>
+    html, body { margin: 0; }
+    .gb-bar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; gap: 20px;
+      height: 48px; padding: 0 20px;
+      background: #1D3869; color: #fff;
+      font: 500 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .gb-bar a { color: #fff; text-decoration: none; opacity: .85; }
+    .gb-bar a:hover { opacity: 1; text-decoration: underline; }
+    .gb-bar strong { font-weight: 700; }
+    .gb-bar .gb-spacer { flex: 1; }
+    /* Scalar's own sticky header and sidebar start below the bar. */
+    #app { --scalar-custom-header-height: 48px; }
+  </style>
+</head>
+<body>
+  <nav class="gb-bar" aria-label="Documentation">
+    <a href="{{ 'index.html' | url }}"><strong>GoodBards</strong> Documentation</a>
+    <span aria-hidden="true">/</span>
+    <span>API reference</span>
+    <span class="gb-spacer"></span>
+    <a href="{{ 'pages/guides/use-the-api.html' | url }}">Use the API guide</a>
+    <a href="{{ 'api/openapi.json' | url }}" download>Download openapi.json</a>
+  </nav>
+  <div id="app"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.88.2"></script>
+  <script>
+    Scalar.createApiReference("#app", {
+      url: "{{ 'api/openapi.json' | url }}",
+      metaData: { title: "API reference - GoodBards Documentation" },
+      // Nothing goes to Scalar's servers: no hosted proxy (it would see customers' API keys),
+      // no telemetry (on by default), no "Ask AI" agent or MCP button (they send the spec and
+      // questions to Scalar), no developer tools bar (Deploy on Scalar, Generate SDK).
+      telemetry: false,
+      agent: { disabled: true },
+      mcp: { disabled: true },
+      showDeveloperTools: "never",
+      // "Try it" calls api.goodbards.ai from this page, which the API's CORS list does not
+      // allow yet: hide the button rather than show one that fails. Code samples stay.
+      hideTestRequestButton: true,
+      hideClientButton: true,
+      hideDarkModeToggle: false,
+      defaultHttpClient: { targetKey: "shell", clientKey: "curl" },
+      authentication: { preferredSecurityScheme: "SecurityScheme" },
+      customCss: `
+        .light-mode { --scalar-color-accent: #177E89; }
+        .dark-mode  { --scalar-color-accent: #1f9aa7; }
+      `,
+    });
+  </script>
+</body>
+</html>
