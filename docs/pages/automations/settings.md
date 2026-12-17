@@ -72,10 +72,10 @@ onboarding** straight away.
 - **Checked before every step, not during a wait.** A contact on a three-day
   wait who books a demo on day one leaves when the wait ends, before the next
   email goes out.
-- **Unsubscribe always stops.** Whatever the rules, a contact who is no longer
-  subscribed leaves within a minute. One exception: a **Regular** contact
-  stays in a flow that has a [transactional email](steps.md#transactional-email),
-  until its first marketing email.
+- **Unsubscribe always stops.** Whatever the rules, a contact who unsubscribes,
+  bounces or becomes Do not contact leaves within a minute. A **Regular**
+  contact (no marketing consent) stays in the flow until its first marketing
+  email, and leaves there without receiving it.
 - **The trigger card shows it.** A flow with stop rules says **Stops early
   when: N rules** on its trigger card.
 

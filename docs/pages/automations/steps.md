@@ -37,8 +37,10 @@ with the contact's details filled in, tracking and the unsubscribe link.
 - **Email limit:** a contact who already had the workspace's maximum of
   marketing emails waits on this step until there is room again. See
   [Email limit per contact](settings.md#email-limit-per-contact).
-- **Who gets it:** only **Subscribed** contacts. A contact with another status
-  leaves the flow here, unless the email is transactional (below).
+- **Who gets it:** only **Subscribed** contacts. A **Regular** contact (no
+  marketing consent) leaves the flow here without receiving it, unless the
+  email is transactional (below). Steps before it, such as waits and tags, do
+  apply to Regular contacts.
 
 ### Transactional email
 
@@ -55,9 +57,9 @@ A transactional email:
 - never reaches **Unsubscribed**, **Bounced** or **Do not contact** contacts;
 - keeps tracking and the unsubscribe link.
 
-A Regular contact stays in the flow for its transactional emails. Tags, notes
-and field updates keep running. The contact leaves the flow at the first
-marketing email: "the result, and nothing after it".
+A Regular contact gets the transactional emails, and tags, notes and field
+updates keep running. The contact leaves the flow at the first marketing
+email: "the result, and nothing after it".
 
 - **Admins only.** Only a workspace admin can switch it on, or change the email
   of a transactional step. Other users see the switch greyed out; they can
