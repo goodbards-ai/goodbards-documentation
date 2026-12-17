@@ -37,8 +37,9 @@ AI-assisted follow-up that a colleague approves before it goes out.
 - **The emails themselves.** Each email in a flow is one of your
   [Emails](emails.md). Create them first, or add the steps and pick the emails
   afterwards.
-- **Subscribed contacts.** Only contacts whose status is **Subscribed** stay in
-  a flow (see [Good to know](#good-to-know)).
+- **Contacts who may be in a flow.** **Subscribed** and **Regular** contacts
+  stay in a flow; only Subscribed contacts get its marketing emails (see
+  [Good to know](#good-to-know)).
 
 ## The guide, page by page
 
@@ -97,11 +98,16 @@ Each flow in the list has a menu with **Open designer**, **Contacts & report**,
 
 ## Good to know
 
-!!! info "Only subscribed contacts stay in a flow"
-    A contact who is not **Subscribed** (regular, unsubscribed, bounced, do not
-    contact) leaves every flow within a minute, wherever they are, even if the
-    flow sends no email. An unsubscribe from any email therefore ends their
-    flows.
+!!! info "Who stays in a flow"
+    - **Subscribed** contacts go through the whole flow.
+    - **Regular** contacts (no marketing consent, a prospect for instance) stay
+      in the flow: waits, tags, notes, field updates and
+      [transactional emails](../automations/steps.md#transactional-email) apply
+      to them. They leave the flow at its first marketing email, which they
+      never receive.
+    - **Unsubscribed**, **Bounced** and **Do not contact** contacts leave every
+      flow within a minute, wherever they are. An unsubscribe from any email
+      therefore ends their flows.
 
 - **Several flows at once.** A contact can be in a nurture flow and an alert
   flow at the same time. They are never twice in the *same* flow at once: that
