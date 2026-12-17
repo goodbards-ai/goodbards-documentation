@@ -31,6 +31,7 @@ nav:
       - Improve your SEO: pages/guides/improve-seo.md
       - For developers:
           - Use the API: pages/guides/use-the-api.md
+          - API reference: pages/guides/api-reference.md
           - Use GoodBards from your AI assistant (MCP): pages/guides/use-mcp.md
   - Audience:
       - pages/audience/index.md

@@ -132,6 +132,26 @@ mkdocs build --strict # fails on broken links
 `--strict` is what CI should eventually enforce. Do not add a page to `nav:` in
 `mkdocs.yml` until the file exists, or the build breaks.
 
+## API reference
+
+`docs/api/openapi.json` is the public copy of the backend's OpenAPI spec: the
+workspace endpoints a USER may call, nothing from platform administration. The
+backend does not serve its spec on LIVE. Regenerate the file after a backend
+release that adds or changes endpoints:
+
+```bash
+# in the backend checkout, on the released commit
+mvn -o -pl web-api -am package -DskipTests \
+    -Dquarkus.smallrye-openapi.store-schema-directory=/tmp/gb-openapi
+# here
+python3 scripts/export_public_openapi.py /tmp/gb-openapi/openapi.json docs/api/openapi.json --version <release>
+python3 -m unittest discover -s scripts   # tests of the filter
+```
+
+The script refuses to write the file if an administration path gets through,
+or if the spec would break generated clients. The page itself is
+`docs/overrides/api-reference.html` (Scalar, pinned version).
+
 ## Publishing
 
 Pushing to `main` builds and publishes to <https://docs.goodbards.ai/>
