@@ -3,7 +3,7 @@
 Put a GoodBards agent on your own website, to answer visitors' questions around
 the clock.
 
-[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#agents/chatbot){ .md-button }
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#chatbot/chatbot){ .md-button }
 
 ## What it's for
 

@@ -28,7 +28,7 @@ switch.
 
 ## What CRM has today
 
-CRM starts with your accounts and contacts. More arrives step by step.
+CRM has your accounts, contacts, deals and pipelines. More arrives step by step.
 
 The menu shows CRM's own screens first, then, under a line, the screens it
 shares with Marketing OS.
@@ -37,7 +37,9 @@ shares with Marketing OS.
 | --- | --- |
 | **Home** | Who engages with you, who is going quiet and what is coming up. See [Account Dashboard](dashboard.md). |
 | **Accounts** | Your companies, each with the full history of everything its contacts did. See [Accounts](accounts.md). |
-| **Contacts** | The people you sell to, with the card scanner and the import history. The same contacts as in Marketing OS. See [Contacts](../audience/contacts.md). |
+| **Contacts** | The people you sell to, with the card scanner and the import history. The same contacts as in Marketing OS. See [Contacts](contacts.md). |
+| **Deals** | The business you are working on, on a board by stage or in a list. See [Deals](deals.md). |
+| **Pipelines** | The stages your deals move through. See [Pipelines](pipelines.md). |
 | **Actions** | What needs your attention today. See [Actions](../workspace/actions.md). |
 | **Calendar** | The marketing calendar, to see what is going out. See [Calendar](../workspace/calendar.md). |
 | **Content Repository** | Your shared files. See [Content Repository](../workspace/drive.md). |
@@ -45,7 +47,45 @@ shares with Marketing OS.
 Segments, mailing lists and custom fields stay in Marketing OS, under
 **Audience**.
 
-Coming next: **deals and pipelines**.
+## How it fits together
+
+Four things, and how they relate:
+
+- An **account** is a company. It is the same company as in your audience.
+- A **contact** is a person, usually linked to an account.
+- A **deal** is business with one account: an amount, owners, and the contacts
+  involved, each with a role.
+- A **pipeline** is the list of stages a deal moves through.
+
+```mermaid
+flowchart LR
+    A[Account<br/>Straits Hotels] -->|has| C[Contacts<br/>Hafiz, Ethan]
+    A -->|has| D[Deal<br/>Annual sponsorship 2027]
+    D -->|involves, with a role| C
+    D -->|sits in a stage of| P[Pipeline<br/>Sales]
+```
+
+A deal's life:
+
+```mermaid
+flowchart LR
+    N[Open stages<br/>Lead → Qualified → Proposal → Negotiation] --> W[Won]
+    N --> L[Lost<br/>with a reason]
+    W --> T[Active, then Renewal due<br/>from its dates]
+    T -->|Renew| R[Next term<br/>a new deal, back in Lead]
+    T -->|not renewed| E[Expired]
+```
+
+1. **Create the deal** on the account, in the first stage.
+2. **Move it** through the stages as the sale progresses: drag it on the board,
+   or click the stage on its page.
+3. **Close it**: won, or lost with the reason.
+4. **For an agreement with a term**, its status follows its dates once won:
+   **Upcoming**, **Active**, **Renewal due**, then **Renewed** or **Expired**.
+   **Renew** starts the next term as a new deal.
+
+Everything the contacts do, emails clicked, events, purchases, calls logged,
+shows on the account. See [Accounts](accounts.md).
 
 ## Who can use CRM
 
@@ -53,12 +93,13 @@ Access is given per person, in **Tenant Settings**, **Users**.
 
 | Role | What they get |
 | --- | --- |
-| **CRM: Sales** | CRM, the audience and Home. They see the contacts they own. |
-| **Marketing OS: Marketer** | Marketing OS. Add the **CRM** permission to give them CRM too. |
+| **CRM: Sales** | CRM, the audience and Home, deal amounts included. They see the contacts and deals they own. |
+| **Marketing OS: Marketer** | Marketing OS, and CRM without the deal amounts. They can change the pipelines. |
 | **Administrator**, **Owner** | Everything in the workspace. |
 
 To give or remove CRM for one person, open **Edit permissions** on their row
-and tick **CRM** under the **CRM** group.
+and tick **CRM** under the **CRM** group. Deal amounts need the permission
+**CRM — deal amounts**, in a role.
 See [Users, roles & permissions](../settings/users-roles.md).
 
 ## Getting CRM

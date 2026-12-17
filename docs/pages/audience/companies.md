@@ -127,6 +127,10 @@ those.
   not filled in.
 - **Nominate a main contact.** It is who the platform treats as your route into
   that organisation.
+- **A company with deals cannot be deleted.** In a workspace with CRM, deleting
+  a company that has deals, open, won or lost, is refused with the number of
+  deals. Delete them, or move them to another company, first. See
+  [Deals](../crm/deals.md).
 
 !!! note "Unlinked contacts do not count"
     A contact who is not linked to a company cannot be counted towards the

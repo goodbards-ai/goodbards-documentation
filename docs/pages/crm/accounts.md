@@ -47,6 +47,11 @@ The page has four tabs.
 
   ![The account history: a purchase, then email clicks, each with the contact who made it and the date](../../img/screenshots/crm-account-history.png)
 
+- **Deals:** the deals of the company, with stage, amount and status, and
+  **New deal** to add one on this company. See [Deals](deals.md).
+
+  ![The Deals card of an account: two deals, the won 2027 sponsorship reading Renewal in progress, and its renewal, Open](../../img/screenshots/crm-account-deals.png)
+
 - **Events:** each event its contacts registered for, with how many came and
   who.
 - **Tasks:** the open tasks of the account.

@@ -45,6 +45,9 @@ nav:
       - pages/crm/index.md
       - Account Dashboard: pages/crm/dashboard.md
       - Accounts: pages/crm/accounts.md
+      - Contacts: pages/crm/contacts.md
+      - Deals: pages/crm/deals.md
+      - Pipelines: pages/crm/pipelines.md
   - Marketing:
       - Campaigns:
           - pages/marketing/index.md

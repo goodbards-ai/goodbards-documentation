@@ -1,0 +1,189 @@
+# Deals
+
+A deal is a piece of business you are working on with a company: a sale, a
+sponsorship, a retainer, a licence. It has an amount, owners, the contacts
+involved, and a stage that moves through a [pipeline](pipelines.md) until it is
+won or lost.
+
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#deals/deals){ .md-button }
+
+**Who sees it:** workspaces with CRM, and in them everyone with the **CRM**
+access. Amounts are shown only to people allowed to see them: see
+[Who sees the amounts](#who-sees-the-amounts).
+
+## Before you start
+
+- **A deal is always on a company.** The company must exist in your audience
+  first. Add it from **Accounts** if needed.
+- **Check your pipeline.** A workspace starts with one pipeline, **Sales**:
+  Lead, Qualified, Proposal, Negotiation, Won, Lost. To change the stages or
+  add another pipeline, see [Pipelines](pipelines.md).
+
+## The board
+
+In CRM, open **Deals** in the menu. The board shows one pipeline, chosen top
+left, with one column per stage.
+
+![The deals board: one column per stage, Lead to Lost, each with its count and total, and the deal cards with company, amount, close date and owners](../../img/screenshots/crm-deals-board.png)
+
+- **Each column** shows how many deals it holds and their total, per currency.
+- **Each card** shows the deal, its company, its amount, its expected close
+  date and its owners. Won deals also show their status, such as
+  **Renewal due**.
+- **Drag a card** to another column to move the deal to that stage.
+- **Won** and **Lost** show only the deals closed in the last 30 days. The
+  older ones are in the list.
+- A column loads 50 deals; **Show more** loads the next ones.
+
+## The list
+
+Click **List**, next to **Board**, to see every deal of the pipeline, closed or
+not.
+
+![The deals list: search, stage, status, owner and close-date filters above a table of deals with company, stage, status, amount, close date and owners](../../img/screenshots/crm-deals-list.png)
+
+- **Search** by deal name, company or external id.
+- **Filter** by stage, status, owner or close dates.
+- **Columns** adds or removes columns, such as the end date or the last update.
+- Click a column title to sort. The list shows 25 deals a page.
+
+## Create a deal
+
+1. Click **New deal**, top right of the board or the list.
+2. Give the deal a **Name** and choose its **Company**.
+3. Check the **Pipeline** and the **Stage**. A deal can start in any stage,
+   **Won** or **Lost** included, for a deal you are recording after the fact.
+4. Optional: the **Amount** and its **Currency**, the **Expected close date**,
+   the **Main contact** and the **Owners**.
+5. For an agreement with a term (a sponsorship, a licence, a retainer), add its
+   **Start date** and **End date**.
+6. Click **Create deal**.
+
+![The New deal dialog: name, company, pipeline and stage, amount and currency, expected close date, start and end dates, main contact](../../img/screenshots/crm-deal-new.png)
+
+You become an owner of the deals you create. An administrator can choose other
+owners.
+
+!!! tip "New deal from the account"
+    The **Deals** card of an account page has its own **New deal** button: the
+    company is filled in for you.
+
+## The deal page
+
+Click a deal to open its page.
+
+![A deal page: the stage steps, the status, amount, company, close date, term and owners, the Add task and Delete buttons, and the terms of the agreement](../../img/screenshots/crm-deal-page.png)
+
+- **The stage steps**, at the top: click a stage to move the deal there.
+- **The header**: the status, the amount, the company, the expected close date
+  (or the date it closed), the term and the owners.
+- **Add task** creates a task on the deal. It shows in [Actions](../workspace/actions.md)
+  and on the deal's **Tasks** tab.
+- **Terms of the agreement** lists each term of a renewed agreement. See
+  [Renewals](#renewals).
+
+The page has five tabs.
+
+| Tab | What it holds |
+| --- | --- |
+| **Details** | Name, company, amount, currency, dates and the **External id**: the deal's id in another system, if any. Change a value, then **Save**. |
+| **Contacts** | The people involved, from the deal's company. Star one as the **main contact**, give each a role such as *Decision maker*. |
+| **Activities** | Calls, meetings, emails and notes logged on the deal. They also show on the company and its contacts. |
+| **Tasks** | The tasks of the deal. |
+| **History** | Who changed what, and when: stages, amounts, dates, contacts. |
+
+![The deal's Contacts tab: Hafiz Kumar, starred as main contact, Finance director, and Ethan Mendoza, Decision maker](../../img/screenshots/crm-deal-contacts.png)
+
+## Win or lose a deal
+
+- **To win**, move the deal to the **Won** stage, on the board or on its page.
+- **To lose**, move it to **Lost**. Good Bards asks why: the reason is
+  optional, and shows on the deal page under **Lost because**.
+
+![The Mark as lost dialog, with the reason "Chose a local supplier, 12% cheaper"](../../img/screenshots/crm-deal-lost.png)
+
+The close date becomes today, unless you had already set it.
+
+![A lost deal's History tab: created by Ada Admin, then moved from Proposal to Lost, with the reason and the close date](../../img/screenshots/crm-deal-history.png)
+
+## Statuses
+
+The stage says where the sale is. The **status** also says where a won
+agreement stands, from its dates. Good Bards works it out each time you look:
+there is nothing to update by hand.
+
+| Status | When |
+| --- | --- |
+| **Open** | The deal is in an open stage. |
+| **Lost** | The deal is in a lost stage. |
+| **Won** | The deal is won and has no start date. |
+| **Upcoming** | Won, and its start date is still to come. |
+| **Active** | Won, and its term is running. |
+| **Renewal due** | Won, and its end date is near: within the pipeline's **renewal notice** (90 days unless changed). |
+| **Renewal in progress** | Won, and its renewal deal is open. |
+| **Renewed** | Won, and its renewal deal is won too. |
+| **Expired** | Won, its end date has passed and it was not renewed. |
+
+Dates are your workspace's dates: a status changes at midnight in your
+workspace's time zone.
+
+## Renewals
+
+A renewal is a new deal, for the next term. Each term keeps its own amount,
+contacts and history.
+
+1. Open a won deal that has a start and an end date.
+2. Click **Renew**.
+
+Good Bards creates the next deal on the same company, with the same contacts,
+owners, amount and currency, in the first stage of the pipeline. The next term
+starts the day after this one ends and lasts as long. A term in whole months,
+such as Feb 1 to Jan 31, renews for the same months.
+
+Work the renewal like any deal. While it is open, the first term reads
+**Renewal in progress**; once won, **Renewed**. The **Terms of the agreement**
+card, on both deals, lists every term with its dates and status.
+
+!!! note "One renewal per deal"
+    **Renew** is offered once per term. To renew again next year, renew the
+    new term.
+
+## Deals on accounts and contacts
+
+The page of an [account](accounts.md) and the CRM page of a
+[contact](contacts.md) both have a **Deals** card: their deals, newest first,
+with stage, amount and status. It shows up to 50 deals.
+
+![The Deals card of the Straits Hotels account: the 2027 sponsorship, Renewal in progress, and its renewal, Open](../../img/screenshots/crm-account-deals.png)
+
+## Delete a deal
+
+Click **Delete** on the deal page. The deal goes with its contacts, its stage
+history, its change history and its tasks. Its activities stay on the company
+and its contacts. This cannot be undone.
+
+- An **open** deal can be deleted by anyone who can edit deals.
+- A **won** or **lost** deal can be deleted by an administrator only.
+
+## Who sees the amounts
+
+Amounts need the permission **CRM — deal amounts**. Without it, a colleague
+sees the deals, but no amount, no total and no currency.
+
+| Role | Deals | Amounts |
+| --- | --- | --- |
+| **Sales** | ✓ | ✓ |
+| **Marketer** | ✓ | – |
+| **Administrator**, **Owner** | ✓ | ✓ |
+
+To show amounts to a Marketer, give them a role that has **CRM — deal amounts**.
+See [Users, roles & permissions](../settings/users-roles.md).
+
+## Good to know
+
+- **Contact ownership applies.** If your workspace limits contacts to their
+  owner, a Sales colleague sees only the deals they own. Seeing a company does
+  not show its deals.
+- **A company with deals cannot be deleted.** Delete or move its deals first.
+- **Amounts are per deal currency.** Totals are shown per currency, never
+  converted.
