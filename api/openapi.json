@@ -4955,6 +4955,17 @@
     "tags": [
      "AI Generation"
     ],
+    "parameters": [
+     {
+      "description": "UUID of the tenant",
+      "required": true,
+      "name": "tenant-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "List of cultural profiles",
@@ -4997,16 +5008,6 @@
      {
       "SecurityScheme": []
      }
-    ],
-    "parameters": [
-     {
-      "name": "tenant-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
     ]
    }
   },
@@ -5020,20 +5021,21 @@
     ],
     "parameters": [
      {
-      "description": "UUID of the cultural profile",
+      "description": "UUID of the tenant",
       "required": true,
-      "name": "uid",
+      "name": "tenant-id",
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
       }
      },
      {
-      "name": "tenant-id",
-      "in": "path",
+      "description": "UUID of the cultural profile",
       "required": true,
+      "name": "uid",
+      "in": "path",
       "schema": {
-       "type": "string"
+       "$ref": "#/components/schemas/UUID"
       }
      }
     ],
@@ -5097,6 +5099,17 @@
     "tags": [
      "AI Generation"
     ],
+    "parameters": [
+     {
+      "description": "UUID of the tenant",
+      "required": true,
+      "name": "tenant-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "List of OCR configurations",
@@ -5138,16 +5151,6 @@
     "security": [
      {
       "SecurityScheme": []
-     }
-    ],
-    "parameters": [
-     {
-      "name": "tenant-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
      }
     ]
    }
@@ -5250,20 +5253,21 @@
     ],
     "parameters": [
      {
-      "description": "UUID of the OCR configuration",
+      "description": "UUID of the tenant",
       "required": true,
-      "name": "uid",
+      "name": "tenant-id",
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
       }
      },
      {
-      "name": "tenant-id",
-      "in": "path",
+      "description": "UUID of the OCR configuration",
       "required": true,
+      "name": "uid",
+      "in": "path",
       "schema": {
-       "type": "string"
+       "$ref": "#/components/schemas/UUID"
       }
      }
     ],
@@ -11368,6 +11372,17 @@
     "tags": [
      "AI Generation"
     ],
+    "parameters": [
+     {
+      "description": "UUID of the tenant",
+      "required": true,
+      "name": "tenant-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "List of supported translation languages",
@@ -11402,16 +11417,6 @@
     "security": [
      {
       "SecurityScheme": []
-     }
-    ],
-    "parameters": [
-     {
-      "name": "tenant-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
      }
     ]
    }
@@ -17570,6 +17575,15 @@
     ],
     "parameters": [
      {
+      "description": "Campaign (case) identifier",
+      "required": true,
+      "name": "case-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     },
+     {
       "description": "Tactic identifier",
       "required": true,
       "name": "tactic-id",
@@ -17585,14 +17599,6 @@
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
-      }
-     },
-     {
-      "name": "case-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
       }
      }
     ],
@@ -17848,6 +17854,15 @@
       }
      },
      {
+      "description": "Campaign (case) identifier",
+      "required": true,
+      "name": "case-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     },
+     {
       "description": "Tactic identifier",
       "required": true,
       "name": "tactic-id",
@@ -17863,14 +17878,6 @@
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
-      }
-     },
-     {
-      "name": "case-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
       }
      }
     ],
@@ -18000,6 +18007,15 @@
       }
      },
      {
+      "description": "Campaign (case) identifier",
+      "required": true,
+      "name": "case-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     },
+     {
       "description": "Tactic identifier",
       "required": true,
       "name": "tactic-id",
@@ -18015,14 +18031,6 @@
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
-      }
-     },
-     {
-      "name": "case-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
       }
      }
     ],
@@ -18086,6 +18094,15 @@
       }
      },
      {
+      "description": "Campaign (case) identifier",
+      "required": true,
+      "name": "case-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     },
+     {
       "description": "Tactic identifier",
       "required": true,
       "name": "tactic-id",
@@ -18101,14 +18118,6 @@
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
-      }
-     },
-     {
-      "name": "case-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
       }
      }
     ],
@@ -18884,6 +18893,15 @@
     ],
     "parameters": [
      {
+      "description": "Campaign (case) identifier",
+      "required": true,
+      "name": "case-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     },
+     {
       "description": "Email asset identifier to link",
       "required": true,
       "name": "email-id",
@@ -18908,14 +18926,6 @@
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
-      }
-     },
-     {
-      "name": "case-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
       }
      }
     ],
@@ -19582,6 +19592,15 @@
     ],
     "parameters": [
      {
+      "description": "Campaign (case) identifier",
+      "required": true,
+      "name": "case-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     },
+     {
       "description": "Email asset identifier to schedule",
       "required": true,
       "name": "email-id",
@@ -19606,14 +19625,6 @@
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
-      }
-     },
-     {
-      "name": "case-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
       }
      }
     ],
@@ -19927,6 +19938,15 @@
     ],
     "parameters": [
      {
+      "description": "Campaign (case) identifier",
+      "required": true,
+      "name": "case-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     },
+     {
       "description": "Email asset identifier to unlink",
       "required": true,
       "name": "email-id",
@@ -19951,14 +19971,6 @@
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
-      }
-     },
-     {
-      "name": "case-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
       }
      }
     ],
@@ -42394,20 +42406,21 @@
       }
      },
      {
-      "description": "UUID of the tenant",
+      "description": "UUID of the form template",
       "required": true,
-      "name": "tenant-id",
+      "name": "template-id",
       "in": "path",
       "schema": {
        "$ref": "#/components/schemas/UUID"
       }
      },
      {
-      "name": "template-id",
-      "in": "path",
+      "description": "UUID of the tenant",
       "required": true,
+      "name": "tenant-id",
+      "in": "path",
       "schema": {
-       "type": "string"
+       "$ref": "#/components/schemas/UUID"
       }
      }
     ],
@@ -54736,6 +54749,18 @@
     "tags": [
      "Integrations"
     ],
+    "parameters": [
+     {
+      "description": "Unique identifier of the tenant",
+      "example": "550e8400-e29b-41d4-a716-446655440000",
+      "required": true,
+      "name": "tenant-id",
+      "in": "path",
+      "schema": {
+       "$ref": "#/components/schemas/UUID"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "description": "List of available country codes and names",
@@ -54775,16 +54800,6 @@
      {
       "SecurityScheme": []
      }
-    ],
-    "parameters": [
-     {
-      "name": "tenant-id",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
     ]
    }
   },
@@ -54808,11 +54823,13 @@
       }
      },
      {
+      "description": "Unique identifier of the tenant",
+      "example": "550e8400-e29b-41d4-a716-446655440000",
+      "required": true,
       "name": "tenant-id",
       "in": "path",
-      "required": true,
       "schema": {
-       "type": "string"
+       "$ref": "#/components/schemas/UUID"
       }
      }
     ],
