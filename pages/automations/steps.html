@@ -5930,8 +5930,10 @@ with the contact's details filled in, tracking and the unsubscribe link.</p>
 <li><strong>Email limit:</strong> a contact who already had the workspace's maximum of
   marketing emails waits on this step until there is room again. See
   <a href="settings.html#email-limit-per-contact">Email limit per contact</a>.</li>
-<li><strong>Who gets it:</strong> only <strong>Subscribed</strong> contacts. A contact with another status
-  leaves the flow here, unless the email is transactional (below).</li>
+<li><strong>Who gets it:</strong> only <strong>Subscribed</strong> contacts. A <strong>Regular</strong> contact (no
+  marketing consent) leaves the flow here without receiving it, unless the
+  email is transactional (below). Steps before it, such as waits and tags, do
+  apply to Regular contacts.</li>
 </ul>
 <h3 id="transactional-email">Transactional email<a class="headerlink" href="#transactional-email" title="Permanent link">¶</a></h3>
 <p>For an email the person asked for: a quiz result, a confirmation, a download
@@ -5946,9 +5948,9 @@ shows a <strong>Transactional</strong> tag.</p>
 <li>never reaches <strong>Unsubscribed</strong>, <strong>Bounced</strong> or <strong>Do not contact</strong> contacts;</li>
 <li>keeps tracking and the unsubscribe link.</li>
 </ul>
-<p>A Regular contact stays in the flow for its transactional emails. Tags, notes
-and field updates keep running. The contact leaves the flow at the first
-marketing email: "the result, and nothing after it".</p>
+<p>A Regular contact gets the transactional emails, and tags, notes and field
+updates keep running. The contact leaves the flow at the first marketing
+email: "the result, and nothing after it".</p>
 <ul>
 <li><strong>Admins only.</strong> Only a workspace admin can switch it on, or change the email
   of a transactional step. Other users see the switch greyed out; they can
