@@ -1602,6 +1602,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1702,6 +1708,90 @@
     
   
     Accounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="contacts.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deals.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pipelines.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipelines
   
 
     
@@ -5382,6 +5472,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-it-fits-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it fits together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#who-can-use-crm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5452,7 +5553,7 @@ to come back. Good Bards remembers the product you used last.</p>
 <p>A workspace with CRM only (no Marketing OS) opens on CRM directly, and has no
 switch.</p>
 <h2 id="what-crm-has-today">What CRM has today<a class="headerlink" href="#what-crm-has-today" title="Permanent link">¶</a></h2>
-<p>CRM starts with your accounts and contacts. More arrives step by step.</p>
+<p>CRM has your accounts, contacts, deals and pipelines. More arrives step by step.</p>
 <p>The menu shows CRM's own screens first, then, under a line, the screens it
 shares with Marketing OS.</p>
 <table>
@@ -5473,7 +5574,15 @@ shares with Marketing OS.</p>
 </tr>
 <tr>
 <td><strong>Contacts</strong></td>
-<td>The people you sell to, with the card scanner and the import history. The same contacts as in Marketing OS. See <a href="../audience/contacts.html">Contacts</a>.</td>
+<td>The people you sell to, with the card scanner and the import history. The same contacts as in Marketing OS. See <a href="contacts.html">Contacts</a>.</td>
+</tr>
+<tr>
+<td><strong>Deals</strong></td>
+<td>The business you are working on, on a board by stage or in a list. See <a href="deals.html">Deals</a>.</td>
+</tr>
+<tr>
+<td><strong>Pipelines</strong></td>
+<td>The stages your deals move through. See <a href="pipelines.html">Pipelines</a>.</td>
 </tr>
 <tr>
 <td><strong>Actions</strong></td>
@@ -5491,7 +5600,38 @@ shares with Marketing OS.</p>
 </table>
 <p>Segments, mailing lists and custom fields stay in Marketing OS, under
 <strong>Audience</strong>.</p>
-<p>Coming next: <strong>deals and pipelines</strong>.</p>
+<h2 id="how-it-fits-together">How it fits together<a class="headerlink" href="#how-it-fits-together" title="Permanent link">¶</a></h2>
+<p>Four things, and how they relate:</p>
+<ul>
+<li>An <strong>account</strong> is a company. It is the same company as in your audience.</li>
+<li>A <strong>contact</strong> is a person, usually linked to an account.</li>
+<li>A <strong>deal</strong> is business with one account: an amount, owners, and the contacts
+  involved, each with a role.</li>
+<li>A <strong>pipeline</strong> is the list of stages a deal moves through.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    A[Account&lt;br/&gt;Straits Hotels] --&gt;|has| C[Contacts&lt;br/&gt;Hafiz, Ethan]
+    A --&gt;|has| D[Deal&lt;br/&gt;Annual sponsorship 2027]
+    D --&gt;|involves, with a role| C
+    D --&gt;|sits in a stage of| P[Pipeline&lt;br/&gt;Sales]</code></pre>
+<p>A deal's life:</p>
+<pre class="mermaid"><code>flowchart LR
+    N[Open stages&lt;br/&gt;Lead → Qualified → Proposal → Negotiation] --&gt; W[Won]
+    N --&gt; L[Lost&lt;br/&gt;with a reason]
+    W --&gt; T[Active, then Renewal due&lt;br/&gt;from its dates]
+    T --&gt;|Renew| R[Next term&lt;br/&gt;a new deal, back in Lead]
+    T --&gt;|not renewed| E[Expired]</code></pre>
+<ol>
+<li><strong>Create the deal</strong> on the account, in the first stage.</li>
+<li><strong>Move it</strong> through the stages as the sale progresses: drag it on the board,
+   or click the stage on its page.</li>
+<li><strong>Close it</strong>: won, or lost with the reason.</li>
+<li><strong>For an agreement with a term</strong>, its status follows its dates once won:
+   <strong>Upcoming</strong>, <strong>Active</strong>, <strong>Renewal due</strong>, then <strong>Renewed</strong> or <strong>Expired</strong>.
+   <strong>Renew</strong> starts the next term as a new deal.</li>
+</ol>
+<p>Everything the contacts do, emails clicked, events, purchases, calls logged,
+shows on the account. See <a href="accounts.html">Accounts</a>.</p>
 <h2 id="who-can-use-crm">Who can use CRM<a class="headerlink" href="#who-can-use-crm" title="Permanent link">¶</a></h2>
 <p>Access is given per person, in <strong>Tenant Settings</strong>, <strong>Users</strong>.</p>
 <table>
@@ -5504,11 +5644,11 @@ shares with Marketing OS.</p>
 <tbody>
 <tr>
 <td><strong>CRM: Sales</strong></td>
-<td>CRM, the audience and Home. They see the contacts they own.</td>
+<td>CRM, the audience and Home, deal amounts included. They see the contacts and deals they own.</td>
 </tr>
 <tr>
 <td><strong>Marketing OS: Marketer</strong></td>
-<td>Marketing OS. Add the <strong>CRM</strong> permission to give them CRM too.</td>
+<td>Marketing OS, and CRM without the deal amounts. They can change the pipelines.</td>
 </tr>
 <tr>
 <td><strong>Administrator</strong>, <strong>Owner</strong></td>
@@ -5517,7 +5657,8 @@ shares with Marketing OS.</p>
 </tbody>
 </table>
 <p>To give or remove CRM for one person, open <strong>Edit permissions</strong> on their row
-and tick <strong>CRM</strong> under the <strong>CRM</strong> group.
+and tick <strong>CRM</strong> under the <strong>CRM</strong> group. Deal amounts need the permission
+<strong>CRM — deal amounts</strong>, in a role.
 See <a href="../settings/users-roles.html">Users, roles &amp; permissions</a>.</p>
 <h2 id="getting-crm">Getting CRM<a class="headerlink" href="#getting-crm" title="Permanent link">¶</a></h2>
 <p>CRM is added per workspace, on any paid plan.</p>
