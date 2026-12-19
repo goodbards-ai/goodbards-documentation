@@ -98,6 +98,10 @@ Custom fields appear in the window when they are a list or a yes/no.
 At the top of the page, choose **Deals** instead of **Engagement**. The view is
 part of the page's address, like the period.
 
+![The Deals view of the dashboard: the Engagement and Deals tabs, the Open deals by stage card with a bar per stage, and the Renewals due card with two agreements](../../img/screenshots/crm-dashboard-deals.png)
+
+![The Renewal rate card, 100%, 1 of 1 agreements renewed, and the Payments card with one line in SGD: received, still due, and late in red](../../img/screenshots/crm-dashboard-deals-rate-payments.png)
+
 - **Open deals by stage** shows how many deals are in progress at each stage of
   a pipeline, and their total per currency if you see amounts. With several
   pipelines, choose one at the top right of the card. **Open the board** takes

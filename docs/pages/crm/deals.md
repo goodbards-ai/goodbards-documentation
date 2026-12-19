@@ -50,6 +50,8 @@ not.
 - Click a column title to sort. The list shows 25 deals a page.
 - **Export** downloads the deals of the list as a CSV file. See below.
 
+![The deals list filtered on a yes/no field, Tax receipt sent: the close-date and end-date filters, Clear, Export and Columns, and one deal with the Endowment and Tax receipt sent columns](../../img/screenshots/crm-deals-list-fields.png)
+
 ### Export the list
 
 1. Set the filters and the order you want.
@@ -241,6 +243,9 @@ then show on every deal of the workspace.
 ### Add a field
 
 1. In CRM, open **Pipelines** in the menu, then the **Deal fields** tab.
+
+    ![The Deal fields tab: two fields, Endowment, a number marked Amount, and Tax receipt sent, a yes/no field, with the Add Field button](../../img/screenshots/crm-deal-fields.png)
+
 2. Click **Add Field**.
 3. Give it a **name** and choose its **type**:
 
@@ -263,6 +268,9 @@ with the CRM access fills them in on the deals they can edit.
 
 - **On a deal**: the **Details** tab, and the **New deal** dialog, show the
   fields under **More details**. Fill them in, then **Save**.
+
+    ![More details on a deal: Endowment (SGD) with 250, and Tax receipt sent switched to Yes](../../img/screenshots/crm-deal-more-details.png)
+
 - **In the list**: **Columns** offers every field as a column. Each list field
   and each yes/no field also has its own filter: tick one or more values to
   keep the deals that have one of them.
