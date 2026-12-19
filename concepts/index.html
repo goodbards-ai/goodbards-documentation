@@ -2318,7 +2318,7 @@ const actions = (t) => during(t, S[4] + 0.3, Infinity, () => panel(960, 520, 136
   at(790, 900, enter(t, S[4] + 1.8), envelope(C.mint)) + fade(t, S[4] + 1.9, start(850, 915, "Email at 08:00", 42)));
 
 clip("payments", {
-  title: "Paid in instalments, never forgotten",
+  title: "Instalments, never forgotten",
   duration: 29.4,
   scenes: [
     { at: S[0], end: 2.4, head: "A deal paid in instalments", say: "Some deals are paid in instalments. Add each one, with its due date." },
@@ -3295,6 +3295,7 @@ const BLOCKS = [
   { id: "crm", kind: "tile", name: "Accounts", icon: "building", text: "One audience for sales and marketing: companies, contacts and what to do next", rect: half(0, 48), color: "url(#g-cobalt-deep)", lights: ["blue", "mint"], accent: SKY,
     clips: ["oneaudience", "accounts", "nextactions"] },
   { id: "deals", kind: "tile", name: "Deals", icon: "handshake", text: "Pipelines, deals from first talk to won, and renewals", rect: half(1, 48), color: "url(#g-cobalt-deep)", lights: ["violet", "mint"], accent: SKY,
+    rows: 2, // the sale on the first row; payments start the second, with more to come (dashboards)
     clips: ["pipelines", "deals", "renewals", "payments"] },
   { id: "ai", kind: "holder", name: "AI Automation", icon: "sparkles", rect: [SIDE, 449, 714, 371], color: "url(#g-iris)", hill: "#D3CAF9", accent: IRIS, clips: [] },
   // Inside AI Automation: a deeper purple of its block, as the Marketing OS tiles are a deeper navy of theirs. AI Workflows will come next.
@@ -3327,7 +3328,7 @@ const runMap = ({ videos = {}, docs } = {}) => {
   const ready = (b) => b.clips.filter((c) => typeof c === "string").length;
   const inside = (m, [x, y, w, h]) => m && m.x >= x && m.x <= x + w && m.y >= y && m.y <= y + h;
   const cards = (b) => {
-    const list = clipsOf(b), two = list.length > 4; // then two rows of three
+    const list = clipsOf(b), two = list.length > 4 || (b.rows === 2 && list.length > 3); // then two rows of three; `rows: 2` asks for it from the fourth clip
     const columns = two ? 3 : list.length, w = two ? 415 : Math.min(510, (1600 - 34 * (columns - 1)) / columns), h = (w * 9) / 16;
     const gap = two ? (1580 - w * 3) / 2 : 34, top = two ? 315 : (300 + 965 - h - 110) / 2; // centred under the panel's band
     return list.map((c, i) => {
