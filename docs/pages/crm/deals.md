@@ -43,11 +43,30 @@ not.
 ![The deals list: search, stage, status, owner and close-date filters above a table of deals with company, stage, status, amount, close date and owners](../../img/screenshots/crm-deals-list.png)
 
 - **Search** by deal name, company or external id.
-- **Filter** by stage, status, owner or close dates, and by each of your own
-  list and yes/no fields. See [Custom fields](#custom-fields).
+- **Filter** by stage, status, owner, close dates or end dates, and by each of
+  your own list and yes/no fields. See [Custom fields](#custom-fields).
 - **Columns** adds or removes columns, such as the end date, the last update or
   any of your own fields.
 - Click a column title to sort. The list shows 25 deals a page.
+- **Export** downloads the deals of the list as a CSV file. See below.
+
+### Export the list
+
+1. Set the filters and the order you want.
+2. Click **Export**.
+
+The file holds every deal that matches, not only the page on the screen, up to
+10,000 deals. It opens in Excel or Google Sheets.
+
+- The columns are the name, company, pipeline, stage, status, amount, currency,
+  close date, start date, end date, owners and external id, then one column for
+  each of your own fields.
+- The column of one of your own fields is headed by the field's key, and a list
+  field holds the code of the entry, not its label.
+- If you do not see amounts, the file has no amount, no currency and none of
+  your amount fields.
+- If your workspace limits records to their owner, the file holds the deals you
+  own.
 
 ## Create a deal
 

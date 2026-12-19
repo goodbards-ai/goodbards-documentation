@@ -4,7 +4,8 @@
 
 The Account Dashboard is the home page of CRM. It answers four questions: which
 accounts engaged with you, which ones are new, which ones are going quiet, and
-what is coming up.
+what is coming up. A second view, **Deals**, shows where your deals stand: see
+[How to follow your deals](#how-to-follow-your-deals).
 
 ![The Account Dashboard: the period at the top right, three figures (engaged accounts, newly engaged, going quiet) and the list of engaged accounts](../../img/screenshots/crm-home.png)
 
@@ -92,6 +93,43 @@ field: by industry, by country, or by one of your own lists.
 
 Custom fields appear in the window when they are a list or a yes/no.
 
+## How to follow your deals
+
+At the top of the page, choose **Deals** instead of **Engagement**. The view is
+part of the page's address, like the period.
+
+- **Open deals by stage** shows how many deals are in progress at each stage of
+  a pipeline, and their total per currency if you see amounts. With several
+  pipelines, choose one at the top right of the card. **Open the board** takes
+  you to the deals.
+- **Renewals due** lists the agreements that end soon or are being renewed, the
+  soonest first. Click a deal to open it.
+- **Renewal rate** looks at the agreements that ended in the period: how many
+  were renewed, how many are being renewed, and how many were not.
+- **Payments** shows, per currency, what you received in the period, what is
+  still due on won deals and what is late.
+
+!!! note "What the period changes"
+    **Renewal rate** and the **Received** column follow the period. **Open deals
+    by stage**, **Renewals due**, **Still due** and **Late** are always as of
+    today.
+
+How the figures are counted:
+
+- An agreement is a won deal with a start date and an end date. It counts in
+  the renewal rate once its end date is past. **Renewed** means its renewal was
+  won; **Renewal in progress** means the renewal is still open; anything else is
+  **Not renewed**. See [Renewals](deals.md#renewals).
+- **Still due** adds the payment lines not yet received on won deals. **Late**
+  is the part whose due date is past. See
+  [Payments and reminders](deals.md#payments-and-reminders).
+- Amounts are never converted: each currency has its own line.
+- The **Payments** card shows only if you see amounts. See
+  [Who sees the amounts](deals.md#who-sees-the-amounts).
+
+To get the deals themselves in a file, use **Export** on the
+[deals list](deals.md#the-list).
+
 ## How to download a list
 
 Click **CSV** on a card. The file holds every line, not only those on the
@@ -102,7 +140,8 @@ opens in Excel or Google Sheets.
 
 - **Contact ownership applies.** If your workspace limits contacts to their
   owner, the figures cover only the accounts and contacts you can see. A line at
-  the top of the page says so.
+  the top of the page says so. In the **Deals** view, the figures then cover the
+  deals you own.
 - **An activity counts once**, even when several contacts of the account took
   part.
 - **Figures are live.** They are counted when you open the page.
