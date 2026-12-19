@@ -236,8 +236,9 @@ then show on every deal of the workspace.
 4. Tick **Allow multiple values** if a deal can hold several values.
 5. Save.
 
-Adding, changing or deleting a field needs the right to change the
-**Audience**, as for the custom fields of contacts and companies.
+Only an **administrator** or the **owner** of the workspace adds, changes or
+deletes a field, as for the custom fields of contacts and companies. Everyone
+with the CRM access fills them in on the deals they can edit.
 
 ### Use the fields
 
