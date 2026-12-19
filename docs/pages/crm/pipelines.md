@@ -37,9 +37,13 @@ board. Each pipeline has a tab.
 | --- | --- |
 | **Name** | Leave it empty to keep the default name, shown in each user's language. |
 | **Default currency** | New deals of this pipeline start in it. Each deal can still use another currency. |
-| **Renewal notice (days)** | How long before a won deal ends it reads **Renewal due**. 90 unless you change it; 0 to 730. |
+| **Renewal notice (days)** | How long before a won deal ends it reads **Renewal due**. 90 unless you change it; 0 to 730. On that day the deal's owner also gets a reminder task. |
+| **Second reminder (days before the end)** | Optional. A second reminder task for the owner, closer to the end than the renewal notice: 45 for a notice of 90, for example. **None** removes it. |
 
 Change a value, then click **Save**.
+
+The reminders are tasks on the deal. See
+[Payments and reminders](deals.md#payments-and-reminders).
 
 !!! warning "Choose the currency first"
     Until the pipeline has a default currency, the page shows a reminder, and

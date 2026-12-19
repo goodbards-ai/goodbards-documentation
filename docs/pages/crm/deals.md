@@ -82,15 +82,16 @@ Click a deal to open its page.
 - **Terms of the agreement** lists each term of a renewed agreement. See
   [Renewals](#renewals).
 
-The page has five tabs.
+The page has six tabs.
 
 | Tab | What it holds |
 | --- | --- |
 | **Details** | Name, company, amount, currency, dates and the **External id**: the deal's id in another system, if any. Change a value, then **Save**. |
+| **Payments** | The instalments the customer pays, with their due dates. See [Payments and reminders](#payments-and-reminders). |
 | **Contacts** | The people involved, from the deal's company. Star one as the **main contact**, give each a role such as *Decision maker*. |
 | **Activities** | Calls, meetings, emails and notes logged on the deal. They also show on the company and its contacts. |
 | **Tasks** | The tasks of the deal. |
-| **History** | Who changed what, and when: stages, amounts, dates, contacts. |
+| **History** | Who changed what, and when: stages, amounts, dates, contacts, payments. |
 
 ![The deal's Contacts tab: Hafiz Kumar, starred as main contact, Finance director, and Ethan Mendoza, Decision maker](../../img/screenshots/crm-deal-contacts.png)
 
@@ -147,6 +148,64 @@ card, on both deals, lists every term with its dates and status.
 !!! note "One renewal per deal"
     **Renew** is offered once per term. To renew again next year, renew the
     new term.
+
+## Payments and reminders
+
+A deal paid in several instalments, such as a sponsorship in three tranches,
+keeps its schedule on the **Payments** tab.
+
+### Record the schedule
+
+1. Open the deal, then its **Payments** tab.
+2. Click **Add line**, then give the **Due date** and the **Amount**. The
+   amount is in the deal's currency. A **Note**, such as *Tranche 2 of 3*, is
+   optional.
+3. Repeat for each instalment. A deal holds up to 24 lines.
+4. Click **Save**.
+
+When a payment arrives, click **Mark received** on its line, check the date,
+then **Save**. The date cannot be later than today.
+
+### What each line shows
+
+| Status | When |
+| --- | --- |
+| **Upcoming** | Not received, and the due date is today or later. |
+| **Late** | Not received, and the due date has passed. |
+| **Received on** *date* | You marked it received. |
+
+Good Bards works the status out each time you look, on your workspace's date.
+
+Under the lines, the totals show what is **Received**, what is **Outstanding**
+(the deal's amount minus what is received) and what is **Late**. When the lines
+do not add up to the deal's amount, the page also reads
+**Scheduled** *X* **of** *Y*, so you can see the gap. Nothing is refused: fix
+the lines or the amount when you are ready.
+
+### Reminders
+
+Good Bards creates a task for the deal's first owner, on the day:
+
+| Reminder | When | The task reads |
+| --- | --- | --- |
+| **Renewal** | A won deal reaches its pipeline's **renewal notice**, such as 90 days before its end date. | *Renewal due in 90 days: deal name* |
+| **Second renewal reminder** | The deal reaches the pipeline's **second reminder**, such as 45 days before the end. Only for pipelines that set one. | *Renewal due in 45 days: deal name* |
+| **Late payment** | A line of a won deal is not received the day after its due date. | *Payment late since date: deal name* |
+
+- The task shows on the deal's **Tasks** tab and in
+  [Actions](../workspace/actions.md). Its owner gets the usual "task due
+  today" email at 08:00 in their own time zone.
+- Each reminder is created once. Marking the payment received, or renewing
+  the deal, stops the ones that have not been created yet.
+- A deal that is renewed, or whose renewal is open, gets no renewal reminder.
+- A deal without an owner gets no reminder.
+
+To choose the days, see [Pipelines](pipelines.md#set-up-a-pipeline).
+
+!!! note "Who can change the schedule"
+    Changing the schedule needs the permission **CRM — deal amounts**. A
+    colleague without it sees the due dates and the status of each line, but no
+    amount and no total, and cannot edit the lines.
 
 ## Deals on accounts and contacts
 
