@@ -1809,6 +1809,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-to-follow-your-deals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to follow your deals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-download-a-list" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5673,6 +5684,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-to-follow-your-deals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to follow your deals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-download-a-list" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5715,7 +5737,8 @@
 <h2 id="what-its-for">What it's for<a class="headerlink" href="#what-its-for" title="Permanent link">¶</a></h2>
 <p>The Account Dashboard is the home page of CRM. It answers four questions: which
 accounts engaged with you, which ones are new, which ones are going quiet, and
-what is coming up.</p>
+what is coming up. A second view, <strong>Deals</strong>, shows where your deals stand: see
+<a href="#how-to-follow-your-deals">How to follow your deals</a>.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/crm-home.png" data-desc-position="bottom"><img alt="The Account Dashboard: the period at the top right, three figures (engaged accounts, newly engaged, going quiet) and the list of engaged accounts" src="../../img/screenshots/crm-home.png"></a></p>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">¶</a></h2>
 <ul>
@@ -5810,6 +5833,46 @@ field: by industry, by country, or by one of your own lists.</p>
 CRM can change them.</p>
 </div>
 <p>Custom fields appear in the window when they are a list or a yes/no.</p>
+<h2 id="how-to-follow-your-deals">How to follow your deals<a class="headerlink" href="#how-to-follow-your-deals" title="Permanent link">¶</a></h2>
+<p>At the top of the page, choose <strong>Deals</strong> instead of <strong>Engagement</strong>. The view is
+part of the page's address, like the period.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/crm-dashboard-deals.png" data-desc-position="bottom"><img alt="The Deals view of the dashboard: the Engagement and Deals tabs, the Open deals by stage card with a bar per stage, and the Renewals due card with two agreements" src="../../img/screenshots/crm-dashboard-deals.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/crm-dashboard-deals-rate-payments.png" data-desc-position="bottom"><img alt="The Renewal rate card, 100%, 1 of 1 agreements renewed, and the Payments card with one line in SGD: received, still due, and late in red" src="../../img/screenshots/crm-dashboard-deals-rate-payments.png"></a></p>
+<ul>
+<li><strong>Open deals by stage</strong> shows how many deals are in progress at each stage of
+  a pipeline, and their total per currency if you see amounts. With several
+  pipelines, choose one at the top right of the card. <strong>Open the board</strong> takes
+  you to the deals.</li>
+<li><strong>Renewals due</strong> lists the agreements that end soon or are being renewed, the
+  soonest first. Click a deal to open it.</li>
+<li><strong>Renewal rate</strong> looks at the agreements that ended in the period: how many
+  were renewed, how many are being renewed, and how many were not. <strong>See these
+  deals</strong> opens the deals list on the agreements that ended in the period. The
+  rate counts every pipeline; the list shows one pipeline at a time.</li>
+<li><strong>Payments</strong> shows, per currency, what you received in the period, what is
+  still due on won deals and what is late.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">What the period changes</p>
+<p><strong>Renewal rate</strong> and the <strong>Received</strong> column follow the period. <strong>Open deals
+by stage</strong>, <strong>Renewals due</strong>, <strong>Still due</strong> and <strong>Late</strong> are always as of
+today.</p>
+</div>
+<p>How the figures are counted:</p>
+<ul>
+<li>An agreement is a won deal with a start date and an end date. It counts in
+  the renewal rate once its end date is past. <strong>Renewed</strong> means its renewal was
+  won; <strong>Renewal in progress</strong> means the renewal is still open; anything else is
+  <strong>Not renewed</strong>. See <a href="deals.html#renewals">Renewals</a>.</li>
+<li><strong>Still due</strong> adds the payment lines not yet received on won deals. <strong>Late</strong>
+  is the part whose due date is past. See
+  <a href="deals.html#payments-and-reminders">Payments and reminders</a>.</li>
+<li>Amounts are never converted: each currency has its own line.</li>
+<li>The <strong>Payments</strong> card shows only if you see amounts. See
+  <a href="deals.html#who-sees-the-amounts">Who sees the amounts</a>.</li>
+</ul>
+<p>To get the deals themselves in a file, use <strong>Export</strong> on the
+<a href="deals.html#the-list">deals list</a>.</p>
 <h2 id="how-to-download-a-list">How to download a list<a class="headerlink" href="#how-to-download-a-list" title="Permanent link">¶</a></h2>
 <p>Click <strong>CSV</strong> on a card. The file holds every line, not only those on the
 screen, with the period, the order and the <strong>New only</strong> filter you chose. It
@@ -5818,7 +5881,8 @@ opens in Excel or Google Sheets.</p>
 <ul>
 <li><strong>Contact ownership applies.</strong> If your workspace limits contacts to their
   owner, the figures cover only the accounts and contacts you can see. A line at
-  the top of the page says so.</li>
+  the top of the page says so. In the <strong>Deals</strong> view, the figures then cover the
+  deals you own.</li>
 <li><strong>An activity counts once</strong>, even when several contacts of the account took
   part.</li>
 <li><strong>Figures are live.</strong> They are counted when you open the page.</li>
