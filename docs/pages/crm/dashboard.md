@@ -33,8 +33,9 @@ The period is part of the page's address: reload it, bookmark it or send it to a
 colleague, and the same period opens.
 
 !!! note "What the period changes"
-    **Engaged accounts** and **Newly engaged** follow the period. **Going
-    quiet**, **Upcoming** and **Breakdown** are always as of today.
+    **Engaged accounts** and **Newly engaged** follow the period. **Engaged
+    accounts per month**, **Going quiet**, **Upcoming** and **Breakdown** are
+    always as of today.
 
 ## How to read the figures
 
@@ -52,6 +53,26 @@ does not count. See [What counts as engagement](accounts.md#what-counts-as-engag
     In the first months, nearly every engaged account shows as new: the history
     starts with your workspace.
 
+## How to see the trend from month to month
+
+The **Engaged accounts per month** chart shows whether you engage more accounts
+than before. It has one bar per month for the last 12 months.
+
+![The chart of engaged accounts per month: twelve bars, the newly engaged accounts in the darker colour, and the details of November under the pointer](../../img/screenshots/crm-dashboard-per-month.png)
+
+- The height of a bar is the number of engaged accounts of the month.
+- The darker part is the **newly engaged** accounts: their very first
+  engagement is in that month.
+- Move the pointer over a bar to read both numbers.
+
+The chart is always the last 12 months, whatever the period chosen at the top.
+The last bar is the current month, which is not over yet.
+
+!!! info "A recent workspace"
+    The months before your first engagement have no bar, and a line under the
+    chart says when your history starts. During your very first month, the
+    chart is replaced by a sentence: there is nothing to compare yet.
+
 ## How to see who engaged
 
 The **Engaged accounts** list has one line per account, with what it did in the
@@ -64,6 +85,23 @@ period.
 
 Under the number of events, you see how many of them someone from the account
 attended. The **Purchases** column appears only when there are some.
+
+## How to find an account or a salesperson's accounts
+
+![The Engaged accounts list with "bank" typed in the search box and the owner choice next to it: four accounts are listed](../../img/screenshots/crm-dashboard-search-owner.png)
+
+1. In **Search an account**, type at least two letters of the account's name.
+   Capitals do not matter, and the letters can be in the middle of the name.
+2. In the choice next to it, pick **Mine**, **Unowned** or a colleague to keep
+   the accounts they own.
+3. Click **CSV** to download exactly the list you see, all its pages included.
+
+The search looks in the whole list, not only in the page shown. The three
+figures at the top do not change: they stay those of the whole period.
+
+!!! note "No owner choice?"
+    When you only see your own accounts, there is nobody else to pick, so the
+    choice is not shown.
 
 ## How to see who needs attention
 
