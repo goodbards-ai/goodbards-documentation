@@ -29,6 +29,9 @@ you, you only need to choose its currency.
 In CRM, open **Pipelines** in the menu, or click **Pipelines** above the deals
 board. Each pipeline has a tab.
 
+The page has two tabs at the top: **Pipelines**, and **Deal fields**, where you
+add your own fields to the deals. See [Custom fields](deals.md#custom-fields).
+
 ![The Pipelines page: the Sales tab, with its name, its default currency, SGD, and its renewal notice, 90 days](../../img/screenshots/crm-pipelines.png)
 
 ## Set up a pipeline

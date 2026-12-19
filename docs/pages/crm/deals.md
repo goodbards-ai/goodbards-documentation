@@ -43,8 +43,10 @@ not.
 ![The deals list: search, stage, status, owner and close-date filters above a table of deals with company, stage, status, amount, close date and owners](../../img/screenshots/crm-deals-list.png)
 
 - **Search** by deal name, company or external id.
-- **Filter** by stage, status, owner or close dates.
-- **Columns** adds or removes columns, such as the end date or the last update.
+- **Filter** by stage, status, owner or close dates, and by each of your own
+  list and yes/no fields. See [Custom fields](#custom-fields).
+- **Columns** adds or removes columns, such as the end date, the last update or
+  any of your own fields.
 - Click a column title to sort. The list shows 25 deals a page.
 
 ## Create a deal
@@ -57,7 +59,9 @@ not.
    the **Main contact** and the **Owners**.
 5. For an agreement with a term (a sponsorship, a licence, a retainer), add its
    **Start date** and **End date**.
-6. Click **Create deal**.
+6. Optional: fill in **More details**, the fields your workspace added to its
+   deals. See [Custom fields](#custom-fields).
+7. Click **Create deal**.
 
 ![The New deal dialog: name, company, pipeline and stage, amount and currency, expected close date, start and end dates, main contact](../../img/screenshots/crm-deal-new.png)
 
@@ -86,12 +90,12 @@ The page has six tabs.
 
 | Tab | What it holds |
 | --- | --- |
-| **Details** | Name, company, amount, currency, dates and the **External id**: the deal's id in another system, if any. Change a value, then **Save**. |
+| **Details** | Name, company, amount, currency, dates and the **External id**: the deal's id in another system, if any. Under them, **More details** holds your workspace's [custom fields](#custom-fields). Change a value, then **Save**. |
 | **Payments** | The instalments the customer pays, with their due dates. See [Payments and reminders](#payments-and-reminders). |
 | **Contacts** | The people involved, from the deal's company. Star one as the **main contact**, give each a role such as *Decision maker*. |
 | **Activities** | Calls, meetings, emails and notes logged on the deal. They also show on the company and its contacts. |
 | **Tasks** | The tasks of the deal. |
-| **History** | Who changed what, and when: stages, amounts, dates, contacts, payments. |
+| **History** | Who changed what, and when: stages, amounts, dates, contacts, payments, custom fields. |
 
 ![The deal's Contacts tab: Hafiz Kumar, starred as main contact, Finance director, and Ethan Mendoza, Decision maker](../../img/screenshots/crm-deal-contacts.png)
 
@@ -209,6 +213,59 @@ To choose the days, see [Pipelines](pipelines.md#set-up-a-pipeline).
     colleague without it sees the due dates and the status of each line, but no
     amount and no total, and cannot edit the lines.
 
+## Custom fields
+
+Every team keeps a few facts of its own on its deals: a contract type, a
+region, a product line, a budget split. Add them once as **deal fields**; they
+then show on every deal of the workspace.
+
+### Add a field
+
+1. In CRM, open **Pipelines** in the menu, then the **Deal fields** tab.
+2. Click **Add Field**.
+3. Give it a **name** and choose its **type**:
+
+    | Type | What it holds |
+    | --- | --- |
+    | **Text** | A free text |
+    | **Number** | A number. Tick **This is an amount** for money |
+    | **Date** | A day |
+    | **Boolean** | Yes or no |
+    | **Select** | One entry of a list of values. Create the list first in the **Reference Lists** tab |
+
+4. Tick **Allow multiple values** if a deal can hold several values.
+5. Save.
+
+Adding, changing or deleting a field needs the right to change the
+**Audience**, as for the custom fields of contacts and companies.
+
+### Use the fields
+
+- **On a deal**: the **Details** tab, and the **New deal** dialog, show the
+  fields under **More details**. Fill them in, then **Save**.
+- **In the list**: **Columns** offers every field as a column. Each list field
+  and each yes/no field also has its own filter: tick one or more values to
+  keep the deals that have one of them.
+- **In the history**: each change of a value is one line, with the name of the
+  field.
+- **On a renewal**: **Renew** copies the values to the new term.
+
+### Amount fields
+
+A number field marked **This is an amount** is money: it is shown in the
+deal's currency. Like the deal's amount, it needs the permission
+**CRM — deal amounts**: without it, a colleague does not see the field, on the
+deal, in the list or in the history. See [Who sees the amounts](#who-sees-the-amounts).
+
+### Good to know
+
+- **Deleting a field deletes its values** on every deal of the workspace. The
+  history keeps the past changes.
+- Deal fields are separate from the custom fields of contacts and companies:
+  they are not listed in Audience, and a deal field cannot be shared with
+  contacts or companies.
+- The board does not show custom fields; the list does not sort by them.
+
 ## Deals on accounts and contacts
 
 The page of an [account](accounts.md) and the CRM page of a
@@ -229,7 +286,8 @@ and its contacts. This cannot be undone.
 ## Who sees the amounts
 
 Amounts need the permission **CRM — deal amounts**. Without it, a colleague
-sees the deals, but no amount, no total and no currency.
+sees the deals, but no amount, no total and no currency, and none of the
+[custom fields](#custom-fields) marked as an amount.
 
 | Role | Deals | Amounts |
 | --- | --- | --- |
