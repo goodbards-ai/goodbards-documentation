@@ -105,7 +105,9 @@ part of the page's address, like the period.
 - **Renewals due** lists the agreements that end soon or are being renewed, the
   soonest first. Click a deal to open it.
 - **Renewal rate** looks at the agreements that ended in the period: how many
-  were renewed, how many are being renewed, and how many were not.
+  were renewed, how many are being renewed, and how many were not. **See these
+  deals** opens the deals list on the agreements that ended in the period. The
+  rate counts every pipeline; the list shows one pipeline at a time.
 - **Payments** shows, per currency, what you received in the period, what is
   still due on won deals and what is late.
 
