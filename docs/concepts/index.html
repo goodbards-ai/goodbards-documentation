@@ -2286,6 +2286,51 @@ clip("pagefixes", {
 });
 })();
 (() => {
+// A deal paid in instalments, and the reminders for its owner. Facts: docs crm/deals.md (Payments and reminders), crm/pipelines.md (Set up a pipeline); spec #1294 D2, D3, D7.
+const S = [0, 5.6, 11.4, 17.2, 23.6];
+const LATE = "#F0B48F";
+
+const LINES = [["Mar 1", "Tranche 1", "Received", C.mint], ["Jun 1", "Tranche 2", "Late", LATE], ["Sep 1", "Tranche 3", "Upcoming", C.sky]];
+const row = (y, when, note) => `<rect x="330" y="${y - 60}" width="1260" height="120" rx="22" fill="${C.snow}"/>` + at(400, y, 1, badge("calendar", 34, C.soft)) +
+  start(465, y + 15, when, 46) + start(700, y + 15, note, 40, C.slate, 500) + label(1280, y + 14, "SGD 4,000", 42, C.ink, { anchor: "end" });
+
+// The schedule: three instalments, entered one after the other.
+const schedule = (t) => during(t, 0, S[1], () => panel(960, 580, 1360, 640, enter(t, 0.3), "Open day sponsorship · Payments", C.navy) +
+  LINES.map(([when, note], i) => fade(t, 0.9 + i * 0.5, row(455 + i * 150, when, note))).join(""));
+
+// The same lines, each with where it stands.
+const states = (t) => during(t, S[1] + 0.3, S[2], () => panel(960, 580, 1360, 640, enter(t, S[1] + 0.3), "Open day sponsorship · Payments", C.navy) +
+  LINES.map(([when, note, state, fill], i) => { const y = 455 + i * 150; return fade(t, S[1] + 0.7, row(y, when, note)) + at(1450, y, enter(t, S[1] + 1.2 + i * 0.6), chip(0, 0, 240, state, { fill, size: 36, h: 80 })); }).join(""));
+
+const TOTALS = [["check", "SGD 4,000", "Received", C.mint], ["clock", "SGD 8,000", "Outstanding", C.sky], ["bell", "SGD 4,000", "Late", LATE]];
+const totals = (t) => during(t, S[2] + 0.3, S[3], () => TOTALS.map(([ic, money, name, fill], i) => tall(400 + i * 560, 590, 500, 500, enter(t, S[2] + 0.5 + i * 0.6), { ic, title: money, note: name, fill, size: 56 })).join(""));
+
+// The owner gets a task: a late payment, a renewal coming.
+const tasks = (t) => during(t, S[3] + 0.3, S[4], () => wide(430, 580, 560, 170, enter(t, S[3] + 0.4), { art: person(C.violet), title: "Arif Aziz", note: "Owner of the deal", size: 46 }) +
+  draw(t, S[3] + 1, bend(710, 580, 880, 400), 0.4) + draw(t, S[3] + 1, bend(710, 580, 880, 760), 0.4) +
+  wide(1330, 400, 900, 190, enter(t, S[3] + 1.4), { ic: "bell", title: "Payment late since Jun 1", note: "A task, the day after", fill: LATE, size: 46 }) +
+  wide(1330, 760, 900, 190, enter(t, S[3] + 2.1), { ic: "calendar", title: "Renewal due in 90 days", note: "A task, before the end", fill: C.sky, size: 46 }));
+
+const TODO = ["Payment late since Jun 1", "Renewal due in 90 days"];
+const actions = (t) => during(t, S[4] + 0.3, Infinity, () => panel(960, 520, 1360, 500, enter(t, S[4] + 0.3), "Actions · My tasks", C.navy) +
+  TODO.map((title, i) => { const y = 465 + i * 150, from = S[4] + 0.8 + i * 0.4; return fade(t, from, `<rect x="330" y="${y - 60}" width="1260" height="120" rx="22" fill="${C.snow}"/>` + at(400, y, 1, badge("check", 34, C.soft)) + start(465, y + 15, title, 44)) +
+    at(1440, y, enter(t, from + 0.15), chip(0, 0, 240, "Due today", { fill: C.violet, size: 34, h: 78 })); }).join("") +
+  at(790, 900, enter(t, S[4] + 1.8), envelope(C.mint)) + fade(t, S[4] + 1.9, start(850, 915, "Email at 08:00", 42)));
+
+clip("payments", {
+  title: "Paid in instalments, never forgotten",
+  duration: 29.4,
+  scenes: [
+    { at: S[0], end: 2.4, head: "A deal paid in instalments", say: "Some deals are paid in instalments. Add each one, with its due date." },
+    { at: S[1], end: S[1] + 3, head: "Each line says where it stands", say: "Each line reads Upcoming, Late, or Received once you mark it." },
+    { at: S[2], end: S[2] + 2.2, head: "See what is still to come", say: "The totals show what is received, what is outstanding and what is late." },
+    { at: S[3], end: S[3] + 2.6, head: "The owner gets a task", say: "The owner gets a task when a payment is late, or when a renewal is near." },
+    { at: S[4], end: S[4] + 2.4, head: "Nothing slips through", say: "It shows in Actions, with an email that morning. Nothing is forgotten." },
+  ],
+  draw: (t) => schedule(t) + states(t) + totals(t) + tasks(t) + actions(t),
+});
+})();
+(() => {
 // Personalise an email. Facts: docs marketing/emails.md (personal fields, defaults, Show if, Test as contact).
 const S = [0, 5, 10.6, 15.8, 23.2];
 const X = [330, 750, 1170, 1590], Y = 590, TOP = 235;
@@ -3250,7 +3295,7 @@ const BLOCKS = [
   { id: "crm", kind: "tile", name: "Accounts", icon: "building", text: "One audience for sales and marketing: companies, contacts and what to do next", rect: half(0, 48), color: "url(#g-cobalt-deep)", lights: ["blue", "mint"], accent: SKY,
     clips: ["oneaudience", "accounts", "nextactions"] },
   { id: "deals", kind: "tile", name: "Deals", icon: "handshake", text: "Pipelines, deals from first talk to won, and renewals", rect: half(1, 48), color: "url(#g-cobalt-deep)", lights: ["violet", "mint"], accent: SKY,
-    clips: ["pipelines", "deals", "renewals"] },
+    clips: ["pipelines", "deals", "renewals", "payments"] },
   { id: "ai", kind: "holder", name: "AI Automation", icon: "sparkles", rect: [SIDE, 449, 714, 371], color: "url(#g-iris)", hill: "#D3CAF9", accent: IRIS, clips: [] },
   // Inside AI Automation: a deeper purple of its block, as the Marketing OS tiles are a deeper navy of theirs. AI Workflows will come next.
   { id: "agents", kind: "tile", name: "AI Agents", icon: "bot", text: "Put AI to work: ready-made and custom agents, pictures and videos, and routines", rect: half(0, 449), color: "url(#g-iris-deep)", lights: ["violet", "mint"], accent: IRIS,
@@ -3494,7 +3539,7 @@ const runMap = ({ videos = {}, docs } = {}) => {
   });
 };
 
-runMap({"videos":{"accounts":"videos/accounts.mp4","adslive":"videos/adslive.mp4","adsread":"videos/adsread.mp4","agents":"videos/agents.mp4","aiready":"videos/aiready.mp4","aisteps":"videos/aisteps.mp4","assistant":"videos/assistant.mp4","besttime":"videos/besttime.mp4","branches":"videos/branches.mp4","brandai":"videos/brandai.mp4","calendar":"videos/calendar.mp4","campaigns":"videos/campaigns.mp4","channels":"videos/channels.mp4","chatbot":"videos/chatbot.mp4","checkin":"videos/checkin.mp4","clicks":"videos/clicks.mp4","compass":"videos/compass.mp4","connectors":"videos/connectors.mp4","consent":"videos/consent.mp4","contacts":"videos/contacts.mp4","credits":"videos/credits.mp4","deals":"videos/deals.mp4","design":"videos/design.mp4","eventemails":"videos/eventemails.mp4","eventpage":"videos/eventpage.mp4","events":"videos/events.mp4","fields":"videos/fields.mp4","files":"videos/files.mp4","flow":"videos/flow.mp4","flowrules":"videos/flowrules.mp4","formbuild":"videos/formbuild.mp4","formcontact":"videos/formcontact.mp4","formnext":"videos/formnext.mp4","formshare":"videos/formshare.mp4","found":"videos/found.mp4","hosts":"videos/hosts.mp4","import":"videos/import.mp4","keywords":"videos/keywords.mp4","links":"videos/links.mp4","nextactions":"videos/nextactions.mp4","onbrand":"videos/onbrand.mp4","oneaudience":"videos/oneaudience.mp4","organization":"videos/organization.mp4","ownagent":"videos/ownagent.mp4","pagefixes":"videos/pagefixes.mp4","personalise":"videos/personalise.mp4","pipelines":"videos/pipelines.mp4","planai":"videos/planai.mp4","postwrite":"videos/postwrite.mp4","renewals":"videos/renewals.mp4","results":"videos/results.mp4","rivals":"videos/rivals.mp4","roles":"videos/roles.mp4","routine":"videos/routine.mp4","scoring":"videos/scoring.mp4","segments":"videos/segments.mp4","series":"videos/series.mp4","studio":"videos/studio.mp4","testing":"videos/testing.mp4","tickets":"videos/tickets.mp4","triggers":"videos/triggers.mp4","vision":"videos/vision.mp4","whatwrite":"videos/whatwrite.mp4","writer":"videos/writer.mp4"},"docs":"../index.html"});
+runMap({"videos":{"accounts":"videos/accounts.mp4","adslive":"videos/adslive.mp4","adsread":"videos/adsread.mp4","agents":"videos/agents.mp4","aiready":"videos/aiready.mp4","aisteps":"videos/aisteps.mp4","assistant":"videos/assistant.mp4","besttime":"videos/besttime.mp4","branches":"videos/branches.mp4","brandai":"videos/brandai.mp4","calendar":"videos/calendar.mp4","campaigns":"videos/campaigns.mp4","channels":"videos/channels.mp4","chatbot":"videos/chatbot.mp4","checkin":"videos/checkin.mp4","clicks":"videos/clicks.mp4","compass":"videos/compass.mp4","connectors":"videos/connectors.mp4","consent":"videos/consent.mp4","contacts":"videos/contacts.mp4","credits":"videos/credits.mp4","deals":"videos/deals.mp4","design":"videos/design.mp4","eventemails":"videos/eventemails.mp4","eventpage":"videos/eventpage.mp4","events":"videos/events.mp4","fields":"videos/fields.mp4","files":"videos/files.mp4","flow":"videos/flow.mp4","flowrules":"videos/flowrules.mp4","formbuild":"videos/formbuild.mp4","formcontact":"videos/formcontact.mp4","formnext":"videos/formnext.mp4","formshare":"videos/formshare.mp4","found":"videos/found.mp4","hosts":"videos/hosts.mp4","import":"videos/import.mp4","keywords":"videos/keywords.mp4","links":"videos/links.mp4","nextactions":"videos/nextactions.mp4","onbrand":"videos/onbrand.mp4","oneaudience":"videos/oneaudience.mp4","organization":"videos/organization.mp4","ownagent":"videos/ownagent.mp4","pagefixes":"videos/pagefixes.mp4","payments":"videos/payments.mp4","personalise":"videos/personalise.mp4","pipelines":"videos/pipelines.mp4","planai":"videos/planai.mp4","postwrite":"videos/postwrite.mp4","renewals":"videos/renewals.mp4","results":"videos/results.mp4","rivals":"videos/rivals.mp4","roles":"videos/roles.mp4","routine":"videos/routine.mp4","scoring":"videos/scoring.mp4","segments":"videos/segments.mp4","series":"videos/series.mp4","studio":"videos/studio.mp4","testing":"videos/testing.mp4","tickets":"videos/tickets.mp4","triggers":"videos/triggers.mp4","vision":"videos/vision.mp4","whatwrite":"videos/whatwrite.mp4","writer":"videos/writer.mp4"},"docs":"../index.html"});
 </script>
 </body>
 </html>

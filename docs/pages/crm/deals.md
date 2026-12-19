@@ -154,6 +154,8 @@ card, on both deals, lists every term with its dates and status.
 A deal paid in several instalments, such as a sponsorship in three tranches,
 keeps its schedule on the **Payments** tab.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#deals/payments){ .md-button }
+
 ### Record the schedule
 
 1. Open the deal, then its **Payments** tab.
