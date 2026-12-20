@@ -107,18 +107,65 @@ Click a deal to open its page.
 - **Terms of the agreement** lists each term of a renewed agreement. See
   [Renewals](#renewals).
 
-The page has six tabs.
+The page has seven tabs.
 
 | Tab | What it holds |
 | --- | --- |
 | **Details** | Name, company, amount, currency, dates and the **External id**: the deal's id in another system, if any. Under them, **More details** holds your workspace's [custom fields](#custom-fields). Change a value, then **Save**. |
 | **Payments** | The instalments the customer pays, with their due dates. See [Payments and reminders](#payments-and-reminders). |
 | **Contacts** | The people involved, from the deal's company. Star one as the **main contact**, give each a role such as *Decision maker*. |
+| **Touchpoints** | Every interaction of the deal's contacts, oldest first. See [See what led to a deal](#see-what-led-to-a-deal). |
 | **Activities** | Calls, meetings, emails and notes logged on the deal. They also show on the company and its contacts. |
 | **Tasks** | The tasks of the deal. |
 | **History** | Who changed what, and when: stages, amounts, dates, contacts, payments, custom fields. |
 
 ![The deal's Contacts tab: Hafiz Kumar, starred as main contact, Finance director, and Ethan Mendoza, Decision maker](../../img/screenshots/crm-deal-contacts.png)
+
+## See what led to a deal
+
+The **Touchpoints** tab lists everything the deal's contacts did, oldest
+first: the emails they clicked, the posts and messages they clicked, the forms
+they filled, the events they registered for or attended, and the calls,
+meetings and emails your team logged with them.
+
+![The Touchpoints tab of the Straits Hotels sponsorship: 4 touchpoints, 3 marketing and 1 sales. Hafiz Kumar clicked an email (First touch), registered for and attended the Rewards Styling Hour event, then a call with Hafiz Kumar and Ethan Mendoza (Last touch, Sales outbound)](../../img/screenshots/crm-deal-touchpoints.png)
+
+Each line shows the date, what happened, who, and the campaign or event it
+came from. A label gives its channel: **Email**, **Social**, **Messaging**,
+**Event**, **Form**, or **Sales outbound** for a call, meeting or email your
+team logged. Sales outbound lines are marked in amber; the others are
+marketing. A call or meeting with several contacts is one line that names
+them all.
+
+The first and the last touchpoint are marked **First touch** and
+**Last touch**. Hover over a line, or move to it with the keyboard, to see its
+details: the contact's email address, the campaign, the tactic, the link that
+was clicked with its UTM values, and who logged a call or meeting.
+
+Whose interactions:
+
+- The **contacts of the deal**, when the deal has some.
+- When the deal has none, **every contact of its company**. The tab says so.
+  Add the people involved on the **Contacts** tab to narrow the list.
+
+Only what a person did counts: emails sent, delivered or opened, and clicks
+made by a mail server's security scanner, are left out. A purchase is not a
+touchpoint either. This is the same rule as the
+[Account Dashboard](dashboard.md), so the figures agree.
+
+!!! note "Corrections show at once"
+    Nothing is copied: the tab reads the contacts' interactions as they are
+    now. Change the date of a logged meeting and it moves; a click found to
+    come from a scanner leaves the list; a deleted contact takes their
+    interactions with them.
+
+    Deleting a campaign tactic keeps what people did in it: their clicks,
+    forms and registrations stay, without the tactic. Sends and opens of the
+    tactic are deleted, as before.
+
+A member who sees only their own contacts sees only their contacts'
+touchpoints. The tab shows the 500 most recent; it says so when there are
+more.
 
 ## Win or lose a deal
 
