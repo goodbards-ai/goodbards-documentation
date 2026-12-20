@@ -48,7 +48,9 @@ not.
   [Custom fields](#custom-fields) and
   [New or existing customer](#new-or-existing-customer-and-the-kind-of-deal).
 - **Columns** adds or removes columns, such as the end date, the last update,
-  the deal type, the customer type or any of your own fields.
+  the deal type, the customer type, the campaign that
+  [sourced the deal](attribution.md#the-deal-list-and-the-export) or any of
+  your own fields.
 - Click a column title to sort. The list shows 25 deals a page.
 - **Export** downloads the deals of the list as a CSV file. See below.
 
@@ -63,8 +65,10 @@ The file holds every deal that matches, not only the page on the screen, up to
 10,000 deals. It opens in Excel or Google Sheets.
 
 - The columns are the name, company, pipeline, stage, status, amount, currency,
-  close date, start date, end date, owners, external id, deal type and customer
-  type, then one column for each of your own fields.
+  close date, start date, end date, owners, external id, deal type, customer
+  type, `sourcedBy` and `attribution` (see
+  [Attribution](attribution.md#the-deal-list-and-the-export)), then one column
+  for each of your own fields.
 - The deal type is written as `new_business`, `renewal` or `expansion` (empty
   when not set), the customer type as `new` or `existing`.
 - The column of one of your own fields is headed by the field's key, and a list
@@ -172,6 +176,10 @@ touchpoint either. This is the same rule as the
 A member who sees only their own contacts sees only their contacts'
 touchpoints. The tab shows the 500 most recent; it says so when there are
 more.
+
+Above the touchpoints, the **Attribution** section shares the credit of the
+deal between its touches and names the campaign that sourced it. See
+[Attribution](attribution.md).
 
 ## Win or lose a deal
 

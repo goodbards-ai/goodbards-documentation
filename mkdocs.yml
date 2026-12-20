@@ -47,6 +47,7 @@ nav:
       - Accounts: pages/crm/accounts.md
       - Contacts: pages/crm/contacts.md
       - Deals: pages/crm/deals.md
+      - Attribution: pages/crm/attribution.md
       - Pipelines: pages/crm/pipelines.md
   - Marketing:
       - Campaigns:
