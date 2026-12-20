@@ -22,7 +22,8 @@ measuring what the person did, not what your team did.
 
 1. Open a contact's page or a company's page and choose **Log activity** at the
    top right.
-2. Choose the **Type**: **Call**, **Meeting**, **Email** or **Note**.
+2. Choose the **Type**: **Call**, **Meeting**, **Met at an event**, **Email** or
+   **Note**.
 
     ![The Log activity dialog: the four types with Meeting selected, the date and time, the details, the company and the contacts](../../img/screenshots/activity-log-dialog.png){ width="40%" }
 
@@ -105,5 +106,7 @@ colleague who cannot see one of the contacts of a meeting sees the meeting with
 
 - Deleting a contact removes the activities that were only about them. A
   meeting that also involved a colleague of theirs, or their company, stays.
-- An activity can only be turned into another of the three: a call into a
-  meeting or an email. A note stays a note.
+- An activity can only be turned into another of the dated types: a call into a
+  meeting, a met at an event or an email. A note stays a note.
+- A contact import or the Card Scanner can log one for each contact at once: see
+  [Log the people you met](adding-contacts.md#log-the-people-you-met).

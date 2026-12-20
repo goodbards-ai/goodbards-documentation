@@ -51,12 +51,14 @@ consent and where they came from recorded.
 
     ![Bulk Add Contacts: Download Template, the CSV upload area, Title, Choose Conflict Action and Default Status](../../img/screenshots/contacts-bulk-add.png)
 
-4. Under **Additional Details**, say where the contacts come from (a campaign and
+4. With the CRM, you can also record that you met these people: see
+   [Log the people you met](#log-the-people-you-met).
+5. Under **Additional Details**, say where the contacts come from (a campaign and
    tactic, or another source), add **Tags** and **Owners**, and pick the
    **Privacy Statement** they agreed to. Choose **Upload**.
-5. The job appears on the **Import Jobs** tab as **READY TO START**. Check the
+6. The job appears on the **Import Jobs** tab as **READY TO START**. Check the
    job, then choose **Start** and confirm with **Start import**.
-6. When the job shows **COMPLETED**, your contacts are in. If it shows
+7. When the job shows **COMPLETED**, your contacts are in. If it shows
    **INCOMPLETE**, open it with **View** and choose **Download logs** to see
    which rows were rejected and why. See
    [Import Jobs](contacts.md#import-jobs).
@@ -81,6 +83,29 @@ connected**.
    correct anything misread, and save.
 
 ![The Card Scanner: Scan Name Card with Choose File and Take Photo on the left, and the contact information to check on the right](../../img/screenshots/contacts-card-scanner.png)
+
+## Log the people you met
+
+When your workspace has the CRM, the import page and the Card Scanner show a
+**Log an interaction** card. Use it after a trade show or a day of meetings, so
+each person's history says you met them, and when.
+
+1. Turn on **Log an interaction for each contact**.
+2. Choose the **Type**: **Met at an event**, **Meeting** or **Call**.
+3. Set the **Date and time**. It starts at now.
+
+Each contact then gets this interaction in its
+[activity log](activity-log.md), under your name: new contacts and those already
+in your audience alike. On an import, the text of the interaction is the
+import's **Title**, and it is linked to the campaign and tactic you chose under
+**Additional Details**, so an event gets the credit on the
+[deals](../crm/deals.md) it leads to. On the Card Scanner, your choice is kept
+for your next scans.
+
+!!! info "A file imported twice is logged once"
+    Importing the same file again, with the same type and date, adds no second
+    interaction. A row with its own `engagementDate` uses that date instead of
+    the one on the form.
 
 ## Good to know
 
