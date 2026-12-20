@@ -43,10 +43,12 @@ not.
 ![The deals list: search, stage, status, owner and close-date filters above a table of deals with company, stage, status, amount, close date and owners](../../img/screenshots/crm-deals-list.png)
 
 - **Search** by deal name, company or external id.
-- **Filter** by stage, status, owner, close dates or end dates, and by each of
-  your own list and yes/no fields. See [Custom fields](#custom-fields).
-- **Columns** adds or removes columns, such as the end date, the last update or
-  any of your own fields.
+- **Filter** by stage, status, deal type, customer type, owner, close dates or
+  end dates, and by each of your own list and yes/no fields. See
+  [Custom fields](#custom-fields) and
+  [New or existing customer](#new-or-existing-customer-and-the-kind-of-deal).
+- **Columns** adds or removes columns, such as the end date, the last update,
+  the deal type, the customer type or any of your own fields.
 - Click a column title to sort. The list shows 25 deals a page.
 - **Export** downloads the deals of the list as a CSV file. See below.
 
@@ -61,8 +63,10 @@ The file holds every deal that matches, not only the page on the screen, up to
 10,000 deals. It opens in Excel or Google Sheets.
 
 - The columns are the name, company, pipeline, stage, status, amount, currency,
-  close date, start date, end date, owners and external id, then one column for
-  each of your own fields.
+  close date, start date, end date, owners, external id, deal type and customer
+  type, then one column for each of your own fields.
+- The deal type is written as `new_business`, `renewal` or `expansion` (empty
+  when not set), the customer type as `new` or `existing`.
 - The column of one of your own fields is headed by the field's key, and a list
   field holds the code of the entry, not its label.
 - If you do not see amounts, the file has no amount, no currency and none of
@@ -76,13 +80,15 @@ The file holds every deal that matches, not only the page on the screen, up to
 2. Give the deal a **Name** and choose its **Company**.
 3. Check the **Pipeline** and the **Stage**. A deal can start in any stage,
    **Won** or **Lost** included, for a deal you are recording after the fact.
-4. Optional: the **Amount** and its **Currency**, the **Expected close date**,
+4. Check the **Deal type** and the **Customer type**. Both are filled in for
+   you: see [New or existing customer](#new-or-existing-customer-and-the-kind-of-deal).
+5. Optional: the **Amount** and its **Currency**, the **Expected close date**,
    the **Main contact** and the **Owners**.
-5. For an agreement with a term (a sponsorship, a licence, a retainer), add its
+6. For an agreement with a term (a sponsorship, a licence, a retainer), add its
    **Start date** and **End date**.
-6. Optional: fill in **More details**, the fields your workspace added to its
+7. Optional: fill in **More details**, the fields your workspace added to its
    deals. See [Custom fields](#custom-fields).
-7. Click **Create deal**.
+8. Click **Create deal**.
 
 ![The New deal dialog: name, company, pipeline and stage, amount and currency, expected close date, start and end dates, main contact](../../img/screenshots/crm-deal-new.png)
 
@@ -111,7 +117,7 @@ The page has seven tabs.
 
 | Tab | What it holds |
 | --- | --- |
-| **Details** | Name, company, amount, currency, dates and the **External id**: the deal's id in another system, if any. Under them, **More details** holds your workspace's [custom fields](#custom-fields). Change a value, then **Save**. |
+| **Details** | Name, company, deal type, customer type, amount, currency, dates and the **External id**: the deal's id in another system, if any. Under them, **More details** holds your workspace's [custom fields](#custom-fields). Change a value, then **Save**. |
 | **Payments** | The instalments the customer pays, with their due dates. See [Payments and reminders](#payments-and-reminders). |
 | **Contacts** | The people involved, from the deal's company. Star one as the **main contact**, give each a role such as *Decision maker*. |
 | **Touchpoints** | Every interaction of the deal's contacts, oldest first. See [See what led to a deal](#see-what-led-to-a-deal). |
@@ -220,6 +226,46 @@ card, on both deals, lists every term with its dates and status.
 !!! note "One renewal per deal"
     **Renew** is offered once per term. To renew again next year, renew the
     new term.
+
+## New or existing customer, and the kind of deal
+
+Each deal says whether it is business with a new customer or with one you
+already have, and what kind of deal it is. Use them to filter the list, in the
+export, and to keep renewals apart from new business.
+
+**Deal type** is one of:
+
+| Deal type | For |
+| --- | --- |
+| **New business** | A first sale to this company. |
+| **Renewal** | The next term of an agreement. |
+| **Upsell / cross-sell** | More, or something else, for a customer you already have. |
+
+It can also stay **Not set**. In the **New deal** dialog it is suggested for
+you: **New business** for a new customer, **Upsell / cross-sell** for an
+existing one. Change it if it is wrong.
+
+A deal made with **Renew** is a **Renewal** and stays one: its type cannot be
+changed. A renewal you record by hand, because the earlier term is not in Good
+Bards, can be set to **Renewal** like any other type.
+
+**Customer type** is **New customer** or **Existing customer**. Good Bards works
+it out: a customer is existing when the company already has a won deal, closed
+before this one. A renewal is always an existing customer.
+
+- **Automatic** shows what Good Bards found, for example *Automatic (New
+  customer)*.
+- Choose **New customer** or **Existing customer** to set it yourself, then
+  **Automatic** to give it back to Good Bards.
+- When you add older won deals later, for example from an import, the deals
+  that came after them turn to **Existing customer** by themselves.
+
+Each change of either field shows on the deal's **History** tab.
+
+!!! tip "Your own categories"
+    To record *what* was sold, such as *Services only* or *Training only*, add a
+    list field to your deals, for example **Offering**. See
+    [Custom fields](#custom-fields).
 
 ## Payments and reminders
 
