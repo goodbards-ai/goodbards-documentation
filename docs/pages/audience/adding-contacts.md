@@ -94,6 +94,8 @@ each person's history says you met them, and when.
 2. Choose the **Type**: **Met at an event**, **Meeting** or **Call**.
 3. Set the **Date and time**. It starts at now.
 
+    ![The Log an interaction card: the switch turned on, its explanation, the type Met at an event and the date and time](../../img/screenshots/contacts-import-interaction.png)
+
 Each contact then gets this interaction in its
 [activity log](activity-log.md), under your name: new contacts and those already
 in your audience alike. On an import, the text of the interaction is the
