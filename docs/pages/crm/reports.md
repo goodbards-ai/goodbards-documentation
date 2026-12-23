@@ -18,7 +18,7 @@ The bar above the reports:
 |---|---|
 | **Period** | **Last 3 months**, **This quarter**, **Last quarter**, **This year** or **Custom dates**. A deal belongs to the period by its close date: the day it was won or lost, or the expected close date while it is open. Quarters and years follow your [fiscal year](attribution.md#settings). |
 | **Model** | How the credit is shared, as on a deal page. **Workspace model** is the one set in the attribution settings. *Campaigns* tab only. |
-| **Compare with** | A second model, shown in two more columns. *Campaigns* tab only. |
+| **Compare with** | A second model, shown in two more columns, each with its difference from the first model. *Campaigns* tab only. |
 | **Currency** | Shown when your deals use several currencies. Nothing is converted: each report is in one currency and says how many deals in other currencies it left out. |
 | **Pipeline** | When you have several. |
 | **Owner** | The deals of one colleague. |
@@ -44,7 +44,8 @@ One line per campaign that touched a deal of the period:
 | **Return** | Revenue divided by cost: **5×** means 5 for every 1 spent. |
 
 **Without a campaign** gathers the touches that belong to no campaign, such as
-the calls and meetings of your team. It is always the last line.
+the calls and meetings of your team. It is always the last line. Point at a
+campaign's name to see its tactics.
 
 - **Group by → By channel** gives the same figures per channel (email, social,
   event, form, sales outbound…). A channel has no cost.
@@ -78,6 +79,10 @@ lost), pipeline and revenue:
 | **Sales, influenced by marketing** | Your team started it, and marketing touched it on the way. |
 | **Sales** | Only calls, meetings and emails of your team. |
 | **No touch** | Nothing logged for its contacts. |
+
+Click a number of deals to open those deals in the [deal list](deals.md). The
+list shows every currency and every owner: it can hold more deals than the
+report when you chose a currency or an owner.
 
 ## Event impact
 
