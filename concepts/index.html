@@ -319,6 +319,68 @@ const runClip = (c) => {
   });
 };
 (() => {
+// The CRM home: which accounts engage, the trend, search and owner, who needs a call, and the Deals view. Facts: docs crm/dashboard.md (all sections); going quiet = engaged before, not in the last 90 days.
+const S = [0, 5.6, 11.4, 17.2, 23];
+const LOST = "#E8695F";
+
+// Scene 1: the three figures.
+const FIGURES = [["Engaged accounts", "42", "building", C.sky], ["Newly engaged", "9", "sparkles", C.mint], ["Going quiet", "6", "clock", C.violet]];
+const figures = (t) => during(t, 0, S[1], () => FIGURES.map(([name, n, ic, fill], i) => { const x = 420 + i * 540, v = enter(t, 0.4 + i * 0.45);
+  return at(x, 580, v, box(-240, -230, 480, 460, 32, "#fff") + at(0, -110, 1, badge(ic, 56, fill)) + label(0, 70, n, 120, C.ink) + label(0, 160, name, 38, C.slate, { weight: 500 })); }).join(""));
+
+// Scene 2: twelve bars, the newly engaged part darker.
+const MONTHS = [[14, 6], [17, 5], [16, 3], [19, 4], [22, 6], [21, 3], [25, 5], [24, 4], [28, 6], [27, 3], [31, 5], [18, 2]];
+const LETTERS = "JFMAMJJASOND";
+const trend = (t) => during(t, S[1] + 0.3, S[2], () => panel(960, 580, 1560, 700, enter(t, S[1] + 0.3), "Engaged accounts per month") +
+  `<path d="M250 840H1670" stroke="${C.line}" stroke-width="4"/>` +
+  MONTHS.map(([all, fresh], i) => { const x = 280 + i * 116, from = S[1] + 0.8 + i * 0.12;
+    return rise(t, from, x, 840, 76, all * 15, C.sky) + rise(t, from, x, 840, 76, fresh * 15, C.blue) + fade(t, from, label(x + 38, 890, LETTERS[i], 32, C.slate, { weight: 500 })); }).join("") +
+  at(1500, 290, enter(t, S[1] + 2.5), chip(0, 0, 360, "Newly engaged", { fill: C.blue, color: "#fff", size: 32, h: 64 })));
+
+// Scene 3: search "harb" and keep Arif's accounts.
+const ACCOUNTS = [["Harbour Hotel", "Arif Aziz", true], ["Harbour Point Cafe", "Arif Aziz", true], ["Garden Cafe", "Lina Ong", false], ["North School", "Arif Aziz", false]];
+const find = (t) => during(t, S[2] + 0.3, S[3], () => {
+  const typed = "harb".slice(0, Math.floor(p(t, S[2] + 0.9, 0.8) * 4.99)), kept = inOut(p(t, S[2] + 2, 0.5));
+  return panel(960, 590, 1560, 720, enter(t, S[2] + 0.3), "Engaged accounts") +
+    fade(t, S[2] + 0.6, box(240, 335, 640, 90, 45, C.snow, { shadow: 0 }) + icon("search", 295, 380, 38, C.slate) + start(335, 393, typed || "Search an account", 36, typed ? C.ink : C.silver, typed ? 600 : 500)) +
+    at(1440, 380, enter(t, S[2] + 1.6), chip(0, 0, 420, "Owner: Arif Aziz", { fill: C.blue, color: "#fff", size: 34, h: 84 })) +
+    ACCOUNTS.map(([name, owner, match], i) => { const y = match ? 515 + i * 120 : mix(515 + i * 120, 515 + i * 120 + 60, kept);
+      return alpha(match ? enter(t, S[2] + 0.8 + i * 0.15) : enter(t, S[2] + 0.8 + i * 0.15) * (1 - kept), `<rect x="240" y="${y - 52}" width="1440" height="104" rx="22" fill="${C.snow}"/>` +
+        start(280, y + 14, name, 40) + label(1640, y + 14, owner, 36, C.slate, { weight: 500, anchor: "end" })); }).join("");
+});
+
+// Scene 4: Going quiet and Upcoming.
+const QUIET = [["Straits Hotels", "Last: 4 months ago"], ["North School", "Last: 3 months ago"]];
+const UPCOMING = [["Call Mei Tan", "Overdue", LOST, "#fff"], ["Send the quote", "Friday", C.snow, C.ink], ["Open day", "12 Jan", C.snow, C.ink]];
+const attention = (t) => during(t, S[3] + 0.3, S[4], () => panel(560, 580, 760, 600, enter(t, S[3] + 0.3), "Going quiet") + panel(1360, 580, 760, 600, enter(t, S[3] + 0.6), "Upcoming") +
+  QUIET.map(([name, last], i) => { const y = 470 + i * 160, from = S[3] + 0.9 + i * 0.35;
+    return fade(t, from, `<rect x="225" y="${y - 62}" width="670" height="124" rx="22" fill="${C.snow}"/>` + start(260, y - 4, name, 40) + start(260, y + 40, last, 32, C.slate, 500)); }).join("") +
+  UPCOMING.map(([name, when, fill, color], i) => { const y = 455 + i * 130, from = S[3] + 1.4 + i * 0.3;
+    return fade(t, from, `<rect x="1025" y="${y - 52}" width="670" height="104" rx="22" fill="${C.snow}"/>` + start(1060, y + 14, name, 38)) + at(1570, y, enter(t, from + 0.1), chip(0, 0, 190, when, { fill, color, size: 30, h: 66 })); }).join(""));
+
+// Scene 5: the Deals view: open deals by stage, renewals due, payments.
+const STAGES = [["Lead", 5], ["Qualified", 4], ["Proposal", 3], ["Negotiation", 2]];
+const deals = (t) => during(t, S[4] + 0.3, Infinity, () =>
+  at(960, 250, enter(t, S[4] + 0.3), box(-290, -45, 580, 90, 45, "#fff") + chip(-140, 0, 270, "Engagement", { fill: "#fff", size: 32, h: 70 }) + chip(140, 0, 270, "Deals", { fill: C.blue, color: "#fff", size: 32, h: 70 })) +
+  panel(620, 640, 860, 560, enter(t, S[4] + 0.6), "Open deals by stage") +
+  STAGES.map(([name, n], i) => { const y = 520 + i * 105; return fade(t, S[4] + 0.9 + i * 0.15, start(240, y + 12, name, 36)) + grow(t, S[4] + 1 + i * 0.15, 520, y - 20, n * 80, 40, C.sky); }).join("") +
+  wide(1480, 480, 620, 170, enter(t, S[4] + 1.4), { ic: "workflow", title: "Renewals due", note: "2 agreements", fill: C.violet, size: 40 }) +
+  wide(1480, 760, 620, 170, enter(t, S[4] + 1.8), { ic: "wallet", title: "Payments", note: "SGD 6,000 late", fill: C.mint, size: 40 }));
+
+clip("accountdash", {
+  title: "Your accounts at a glance",
+  duration: 29,
+  scenes: [
+    { at: S[0], end: 2.6, head: "Who engaged with you", say: "The CRM home shows which accounts engaged with you, and which are new." },
+    { at: S[1], end: S[1] + 3, head: "Month after month", say: "One bar per month shows if you reach more accounts than before." },
+    { at: S[2], end: S[2] + 2.6, head: "Find an account, or someone's", say: "Type a few letters, or keep the accounts that one person owns." },
+    { at: S[3], end: S[3] + 2.9, head: "Who needs a call", say: "See who went quiet for ninety days, and the tasks that are late." },
+    { at: S[4], end: S[4] + 2.4, head: "And where your deals stand", say: "Switch to Deals for open deals by stage, renewals and payments." },
+  ],
+  draw: (t) => figures(t) + trend(t) + find(t) + attention(t) + deals(t),
+});
+})();
+(() => {
 // An account: the whole story of a company. Facts: docs crm/accounts.md.
 const S = [0, 5.4, 11.4, 17.8, 23.8];
 const PEOPLE = [["Mei", C.blue], ["Arif", C.violet], ["Lina", C.mint]];
@@ -522,6 +584,66 @@ clip("assistant", {
     { at: S[4], end: S[4] + 2.2, head: "Then just ask", say: "Then just ask, in your own words, without opening Good Bards." },
   ],
   draw: (t) => ask(t) + connect(t) + levels(t) + role(t) + uses(t),
+});
+})();
+(() => {
+// Who gets the credit for a deal: touchpoints, shares per model, the lock at close, Sourced by. Facts: docs crm/attribution.md; code AttributionCalculator (R7 sourced = the first counted touch), CrmDealTouchpointMapper (channels); settings defaults W-shaped, 365 days (migration 2026-12-20-03).
+const S = [0, 5.6, 11.4, 17.2, 23];
+const AMOUNT = 28500;
+const money = (n) => "SGD " + Math.round(n).toLocaleString("en-US");
+
+// Scene 1: what the deal's contacts did, oldest first.
+const TOUCHES = [["mail", "Newsletter click", "Mei · March", false], ["calendar", "Open day", "Mei · April", false], ["form", "Quote form", "Lina · May", false], ["phone", "Call", "Arif · June", true]];
+const tx = (i) => 330 + i * 420;
+const touches = (t) => during(t, 0, S[1], () =>
+  at(960, 300, enter(t, 0.3), box(-470, -75, 940, 150, 28, "#fff") + start(-420, 16, "Spa furniture", 48) + chip(300, 0, 280, money(AMOUNT), { fill: C.mint, size: 38, h: 84 })) +
+  TOUCHES.map(([ic, title, note, sales], i) => { const from = 0.9 + i * 0.45;
+    return (i ? draw(t, from - 0.2, `M${tx(i - 1) + 190} 640H${tx(i) - 190}`, 0.3) : "") +
+      tall(tx(i), 640, 360, 330, enter(t, from), { ic, title, note, fill: sales ? C.violet : C.soft, size: 36 }) +
+      at(tx(i), 860, enter(t, from + 0.2), chip(0, 0, 220, sales ? "Sales" : "Marketing", { fill: sales ? C.violet : C.mint, size: 30, h: 66 })); }).join(""));
+
+// Scenes 2 and 3: the same four touches, each with its share of the amount. Linear first, then the models.
+const LINEAR = [0.25, 0.25, 0.25, 0.25], FIRST = [1, 0, 0, 0], LAST = [0, 0, 0, 1];
+const MODELS = ["First touch", "Last touch", "Linear", "W-shaped"];
+const STEPS = [[S[2] + 0.6, FIRST, 0], [S[2] + 1.9, LAST, 1], [S[2] + 3.2, LINEAR, 2]];
+const shares = (t) => STEPS.reduce(([now, picked], [when, next, k]) => { const v = inOut(p(t, when, 0.5)); return [now.map((s, i) => mix(s, next[i], v)), v > 0.5 ? k : picked]; }, [LINEAR, -1]);
+const BAR = 520;
+const split = (t) => during(t, S[1] + 0.3, S[3], () => {
+  const [now, picked] = shares(t), grown = out(p(t, S[1] + 1.2, 0.8));
+  const rows = TOUCHES.map(([ic, title, , sales], i) => { const y = 430 + i * 140, share = now[i] * grown;
+    return fade(t, S[1] + 0.6 + i * 0.15, at(330, y, 1, badge(ic, 40, sales ? C.violet : C.soft)) + start(400, y + 15, title, 40) +
+      `<rect x="820" y="${y - 22}" width="${BAR}" height="44" rx="22" fill="${C.snow}"/>` + (share > 0.004 ? `<rect x="820" y="${y - 22}" width="${BAR * share}" height="44" rx="22" fill="${paint(sales ? C.violet : C.mint)}"/>` : "") +
+      label(1470, y + 14, Math.round(share * 100) + " %", 36, C.slate, { weight: 500, anchor: "end" }) + label(1700, y + 14, money(AMOUNT * share), 36, C.ink, { anchor: "end" })); }).join("");
+  const models = MODELS.map((name, k) => at(510 + k * 300, 300, enter(t, S[2] + 0.2 + k * 0.1),
+    chip(0, 0, 270, name, { fill: k === picked ? C.blue : "#fff", color: k === picked ? "#fff" : C.ink, size: 32, h: 72 }))).join("");
+  return box(230, 340, 1540, 560, 32, "#fff") + rows + models;
+});
+
+// Scene 4: won, so the credit is locked; a later call changes nothing.
+const lock = (t) => during(t, S[3] + 0.3, S[4], () =>
+  at(960, 400, enter(t, S[3] + 0.4), box(-560, -110, 1120, 220, 32, "#fff") + start(-500, -12, "Spa furniture", 52) + start(-500, 48, "Credit locked on 30 June", 34, C.slate, 500) +
+    chip(250, 0, 180, "Won", { fill: C.mint, size: 40, h: 84 })) +
+  at(1430, 400, enter(t, S[3] + 0.9), padlock(1 - inOut(p(t, S[3] + 1.3, 0.4)), C.mint)) +
+  alpha(0.55, wide(960, 740, 900, 150, enter(t, S[3] + 2), { ic: "phone", title: "Call after the win", note: "The locked figure stays as it was", fill: C.violet, size: 40 })));
+
+// Scene 5: what sourced each deal: the campaign of its first touch, or sales when a call came first.
+const DEALS = [["Spa furniture", "Spring newsletter", C.mint], ["Room refresh", "Sales", C.violet], ["Lobby lights", "Open day", C.mint]];
+const sourced = (t) => during(t, S[4] + 0.3, Infinity, () => panel(960, 590, 1360, 640, enter(t, S[4] + 0.3), "Deals · Sourced by", C.navy) +
+  DEALS.map(([name, by, fill], i) => { const y = 465 + i * 150, from = S[4] + 0.8 + i * 0.35;
+    return fade(t, from, `<rect x="330" y="${y - 60}" width="1260" height="120" rx="22" fill="${C.snow}"/>` + start(375, y + 15, name, 46)) +
+      at(1320, y, enter(t, from + 0.15), chip(0, 0, 460, by, { fill, size: 38, h: 84 })); }).join(""));
+
+clip("attribution", {
+  title: "Who gets the credit",
+  duration: 29,
+  scenes: [
+    { at: S[0], end: 3.2, head: "Every touch on the way to a deal", say: "Touchpoints are what a deal's contacts did: clicks, events, forms, calls." },
+    { at: S[1], end: S[1] + 2.6, head: "Each touch gets a share", say: "Attribution shares the deal's amount between these touches." },
+    { at: S[2], end: S[2] + 3.7, head: "Choose how to share", say: "Choose the model: first touch, last touch, linear, or W-shaped." },
+    { at: S[3], end: S[3] + 2.6, head: "Locked when the deal closes", say: "When the deal is won or lost, its credit is locked as it stood." },
+    { at: S[4], end: S[4] + 2.2, head: "Know what sourced each deal", say: "Each deal says what sourced it: a campaign, or sales on their own." },
+  ],
+  draw: (t) => touches(t) + split(t) + lock(t) + sourced(t),
 });
 })();
 (() => {
@@ -1932,6 +2054,62 @@ clip("import", {
 });
 })();
 (() => {
+// Calls, meetings and people met at an event: one at a time, or one for each contact of an import or the card scanner. Facts: docs audience/activity-log.md (How to log an activity, Good to know), audience/adding-contacts.md (Log the people you met); credit on deals: docs crm/deals.md (Touchpoints).
+const S = [0, 5.6, 11.4, 17.4, 23.2];
+
+// Scene 1: the Log activity dialog, the type moves to "Met at an event".
+const TYPES = [["phone", "Call"], ["users", "Meeting"], ["calendar", "Met at an event"], ["mail", "Email"]];
+const log = (t) => during(t, 0, S[1], () => {
+  const picked = p(t, 2, 0.3) > 0.5 ? 2 : 1;
+  return panel(960, 580, 1300, 700, enter(t, 0.3), "Log activity") +
+    TYPES.map(([ic, name], i) => { const x = 650 + (i % 2) * 620, y = 400 + Math.floor(i / 2) * 150, on = i === picked;
+      return at(x, y, enter(t, 0.7 + i * 0.15), box(-280, -58, 560, 116, 24, on ? C.blue : C.snow, { shadow: 0 }) + at(-215, 0, 1, badge(ic, 36, on ? "#fff" : C.soft)) + start(-160, 13, name, 38, on ? "#fff" : C.ink)); }).join("") +
+    fade(t, 2.4, start(390, 760, "Date and time", 34, C.slate, 500) + chip(1250, 748, 520, "12 Dec, 10:00", { fill: C.snow, size: 34, h: 80 }));
+});
+
+// Scene 2: one meeting, three people, on each of their pages.
+const PEOPLE = [["Mei Tan", C.blue], ["Lina Ong", C.mint], ["Ken", C.violet]];
+const shared = (t) => during(t, S[1] + 0.3, S[2], () => wide(960, 330, 760, 160, enter(t, S[1] + 0.3), { ic: "users", title: "Meeting · Spa furniture", note: "Harbour Hotel", fill: C.sky, size: 42 }) +
+  PEOPLE.map(([name, color], i) => { const x = 460 + i * 500, from = S[1] + 1 + i * 0.35;
+    return draw(t, from - 0.2, bend(960, 410, x, 580).replace(/C.*/, `C960 500 ${x} 500 ${x} 580`), 0.35) +
+      at(x, 720, enter(t, from), box(-210, -140, 420, 280, 28, "#fff") + at(0, -60, 1.6, person(color)) + label(0, 50, name, 40, C.ink) + label(0, 100, "Meeting · 12 Dec", 30, C.slate, { weight: 500 })); }).join(""));
+
+// Scene 3: an import of business cards with "Log an interaction for each contact" switched on.
+const ROWS = ["mei.tan@harbour.example", "lina.ong@gardencafe.example", "ken@northschool.example"];
+const importing = (t) => during(t, S[2] + 0.3, S[3], () => {
+  const on = inOut(p(t, S[2] + 1.6, 0.35));
+  return panel(640, 580, 860, 640, enter(t, S[2] + 0.3), "Trade show cards.csv") +
+    ROWS.map((row, i) => fade(t, S[2] + 0.7 + i * 0.2, `<rect x="250" y="${400 + i * 120}" width="780" height="96" rx="20" fill="${C.snow}"/>` + start(285, 460 + i * 120, row, 32, C.ink, 500))).join("") +
+    at(1450, 580, enter(t, S[2] + 1), box(-330, -250, 660, 500, 32, "#fff") + start(-280, -165, "Log an interaction", 40) + start(-280, -115, "for each contact", 34, C.slate, 500) + toggle(230, -140, on) +
+      alpha(on, start(-280, -10, "Type", 32, C.slate, 500) + chip(30, 60, 520, "Met at an event", { fill: C.mint, size: 36, h: 84 }) + chip(30, 175, 520, "12 Dec, 10:00", { fill: C.snow, size: 34, h: 80 })));
+});
+
+// Scene 4: the import is linked to the Open day; the deal that follows credits it.
+const credit = (t) => during(t, S[3] + 0.3, S[4], () => wide(520, 420, 680, 170, enter(t, S[3] + 0.3), { ic: "calendar", title: "Open day", note: "Campaign · Spring", fill: C.mint, size: 42 }) +
+  wide(520, 740, 680, 170, enter(t, S[3] + 0.7), { ic: "calendar", title: "Met at an event", note: "Mei Tan · 12 Dec", fill: C.soft, size: 42 }) +
+  draw(t, S[3] + 1.2, bend(860, 740, 1120, 580), 0.4) + draw(t, S[3] + 1.2, bend(860, 420, 1120, 580), 0.4) +
+  at(1440, 580, enter(t, S[3] + 1.6), box(-320, -150, 640, 300, 32, "#fff") + start(-260, -50, "Spa furniture", 46) + start(-260, 10, "SGD 28,500", 36, C.slate, 500) + chip(0, 90, 520, "Credit: Open day", { fill: C.mint, size: 34, h: 80 })));
+
+// Scene 5: logged once; the whole team sees it on the account.
+const HISTORY = [["calendar", "Met at an event", "Mei Tan · by Arif", C.mint], ["users", "Meeting", "Mei, Lina, Ken · by Arif", C.sky], ["phone", "Call", "Lina Ong · by Mei", C.violet]];
+const team = (t) => during(t, S[4] + 0.3, Infinity, () => panel(960, 580, 1360, 640, enter(t, S[4] + 0.3), "Harbour Hotel · History", C.navy) +
+  HISTORY.map(([ic, title, note, fill], i) => { const y = 460 + i * 150, from = S[4] + 0.8 + i * 0.35;
+    return at(380, y, enter(t, from), badge(ic, 48, fill)) + fade(t, from + 0.1, start(460, y - 2, title, 42) + start(460, y + 42, note, 32, C.slate, 500)); }).join(""));
+
+clip("interactions", {
+  title: "Who you met, and when",
+  duration: 29,
+  scenes: [
+    { at: S[0], end: 2.7, head: "Log what happened", say: "Log a call, a meeting, or someone you met at an event, with its date." },
+    { at: S[1], end: S[1] + 2.2, head: "One meeting, many people", say: "A meeting with three people is one activity, on each of their pages." },
+    { at: S[2], end: S[2] + 2.4, head: "Back from a trade show", say: "Importing the cards? Log an interaction for every contact at once." },
+    { at: S[3], end: S[3] + 2.2, head: "The event gets the credit", say: "Link the import to its campaign: the event gets credit for the deals." },
+    { at: S[4], end: S[4] + 2, head: "The whole team knows", say: "Everyone sees, on the account, who met whom, and when." },
+  ],
+  draw: (t) => log(t) + shared(t) + importing(t) + credit(t) + team(t),
+});
+})();
+(() => {
 // Choose your keywords. Facts: docs marketing/digital-ads.md (Choosing keywords).
 const S = [0, 5.4, 11.2, 17.2];
 const people = (t) => during(t, 0, S[1], () => [["garden lunch", C.blue], ["lunch with a view", C.violet], ["restaurant near me", C.mint]].map(([k, color], i) => at(330, 320 + i * 240, 2 * enter(t, 0.3 + i * 0.35), person(color)) + wide(960, 320 + i * 240, 900, 160, enter(t, 0.6 + i * 0.35), { ic: "search", title: k, fill: C.soft, size: 52 }) + draw(t, 1.2 + i * 0.35, `M395 ${320 + i * 240}H505`, 0.3)).join("") + at(1640, 560, enter(t, 2.2), box(-160, -130, 320, 260, 28, C.navy) + label(0, -10, "Your", 52, "#fff") + label(0, 52, "ad", 52, "#fff")) + [0, 1, 2].map((i) => draw(t, 1.9, bend(1415, 320 + i * 240, 1478, 560))).join(""));
@@ -2376,8 +2554,8 @@ clip("personalise", {
 });
 })();
 (() => {
-// A pipeline: the stages a deal goes through. Facts: docs crm/pipelines.md (Stages, Add a pipeline); frontend crm.pipelines texts.
-const S = [0, 5.4, 11.2, 17.6];
+// A pipeline: the stages a deal goes through. Facts: docs crm/pipelines.md (Stages, Add a pipeline); frontend crm.pipelines texts; scene 5: docs crm/deals.md (New or existing customer, and the kind of deal; Custom fields), 2026-12-23.
+const S = [0, 5.4, 11.2, 17.6, 23.4];
 const LOST = "#E8695F";
 const OPEN = ["Lead", "Qualified", "Proposal", "Negotiation"];
 
@@ -2404,20 +2582,28 @@ const yours = (t) => during(t, S[2] + 0.3, S[3], () => {
 
 const PIPES = [["Sales", "SGD", C.blue, [["Lead", 0], ["Qualified", 0], ["Proposal", 0], ["Negotiation", 0], ["Won", 1], ["Lost", 2]]],
   ["Sponsorships", "USD", C.violet, [["New", 0], ["In discussion", 0], ["Agreed", 1], ["Declined", 2]]]];
-const many = (t) => during(t, S[3] + 0.3, Infinity, () => PIPES.map(([name, money, band, stages], i) => { const y = 400 + i * 340, from = S[3] + 0.4 + i * 0.7;
+const many = (t) => during(t, S[3] + 0.3, S[4], () => PIPES.map(([name, money, band, stages], i) => { const y = 400 + i * 340, from = S[3] + 0.4 + i * 0.7;
   return at(960, y, enter(t, from), box(-780, -140, 1560, 280, 30, "#fff") + header(1560, 280, 92, band, 30) + start(-725, -78, name, 44, on(band)) + chip(650, -94, 170, money, { fill: "#fff", size: 34, h: 64 })) +
     stages.map(([s, kind], n) => at(335 + n * 250, y + 46, enter(t, from + 0.3 + n * 0.1), chip(0, 0, 225, s, { fill: [C.snow, C.mint, LOST][kind], color: kind === 2 ? "#fff" : C.ink, size: 31, h: 82 }))).join(""); }).join(""));
 
+// The deal type and customer type of every deal (customer type worked out by Good Bards), then a field of your own.
+const FIELDS = [["Deal type", "Upsell / cross-sell", C.sky, 0], ["Customer type", "Automatic (Existing customer)", C.mint, 0], ["Offering", "Training only", C.violet, 1]];
+const describe = (t) => during(t, S[4] + 0.3, Infinity, () => panel(960, 590, 1400, 660, enter(t, S[4] + 0.3), "Spa furniture · Details", C.navy) +
+  FIELDS.map(([name, value, fill, own], i) => { const y = 470 + i * 150, from = S[4] + 0.8 + i * 0.45;
+    return fade(t, from, `<rect x="300" y="${y - 60}" width="1320" height="120" rx="22" fill="${C.snow}"/>` + start(340, y + 14, name, 42) + (own ? at(820, y, 1, chip(0, 0, 230, "Your field", { fill: C.soft, size: 28, h: 58 })) : "")) +
+      at(1340, y, enter(t, from + 0.15), chip(0, 0, 500, value, { fill, size: 32, h: 80 })); }).join(""));
+
 clip("pipelines", {
   title: "The road of a deal",
-  duration: 23.4,
+  duration: 29.4,
   scenes: [
     { at: S[0], end: 3, head: "A pipeline is the road of a deal", say: "A pipeline is the steps a deal goes through, until it is won or lost." },
     { at: S[1], end: S[1] + 2.5, head: "Three kinds of stage", say: "Open stages are work in progress. A won or a lost stage closes the deal." },
     { at: S[2], end: S[2] + 3.8, head: "Make it yours", say: "Rename a stage, add one, or change the order. It changes for the whole team." },
     { at: S[3], end: S[3] + 2.2, head: "One pipeline per way of selling", say: "Add a pipeline for each way you sell, like sponsorships, with its currency." },
+    { at: S[4], end: S[4] + 2.4, head: "Describe each deal your way", say: "Each deal has a type, a new or existing customer, and your own fields." },
   ],
-  draw: (t) => road(t) + kinds(t) + yours(t) + many(t),
+  draw: (t) => road(t) + kinds(t) + yours(t) + many(t) + describe(t),
 });
 })();
 (() => {
@@ -2548,6 +2734,60 @@ clip("renewals", {
     { at: S[4], end: S[4] + 2.2, head: "Every term, one history", say: "Each term keeps its own amount and history, and the deal lists them all." },
   ],
   draw: (t) => term(t) + dates(t) + renew(t) + outcome(t) + chain(t),
+});
+})();
+(() => {
+// What marketing brought in: CRM → Reports. Facts: docs crm/reports.md; frontend crm.reports texts (tabs, the four sourced groups, data-quality measures, "times"); return = revenue ÷ cost of the period, nothing converted between currencies.
+const S = [0, 5.8, 11.6, 17.4, 23.2];
+const LOST = "#E8695F";
+const sgd = (n) => (n < 0 ? "−" : "") + "SGD " + Math.abs(n).toLocaleString("en-US");
+
+// Scenes 1 and 2: one line per campaign; then a second model beside it, with the difference.
+const ROWS = [["Spring newsletter", 18000, 41200, 46000], ["Open day", 12500, 25000, 21900], ["Without a campaign", 6000, 9000, 7300]];
+const table = (t) => during(t, 0, S[2], () => {
+  const compared = enter(t, S[1] + 0.9);
+  const head = (x, text, anchor = "end", color = C.slate) => label(x, 330, text, 32, color, { weight: 500, anchor });
+  return box(180, 230, 1560, 640, 32, "#fff") + fade(t, 0.4, head(240, "Campaign", "start") + head(1000, "Pipeline") + head(1310, "Revenue")) +
+    fade(t, S[1] + 0.9, head(1680, "Revenue (First touch)", "end", C.silver)) +
+    at(1450, 186, enter(t, S[1] + 0.4), chip(0, 0, 520, "Compare with: First touch", { fill: C.blue, color: "#fff", size: 32, h: 76 })) +
+    ROWS.map(([name, pipeline, revenue, other], i) => { const y = 450 + i * 140, from = 0.7 + i * 0.35, gap = other - revenue;
+      return fade(t, from, `<rect x="210" y="${y - 58}" width="1500" height="116" rx="22" fill="${C.snow}"/>` + start(240, y + 14, name, 40) +
+          label(1000, y + 14, sgd(pipeline), 38, C.ink, { anchor: "end" }) + label(1310, y + 14, sgd(revenue), 38, C.ink, { anchor: "end" })) +
+        alpha(compared, label(1680, y - 2, sgd(other), 36, C.silver, { weight: 500, anchor: "end" }) +
+          label(1680, y + 40, (gap > 0 ? "+" : "") + sgd(gap), 30, gap > 0 ? "#1E9E90" : LOST, { anchor: "end" })); }).join("");
+});
+
+// Scene 3: Sourced & influenced, the four groups of the report.
+const GROUPS = [["Marketing", 6, C.mint], ["Sales, influenced by marketing", 4, C.sky], ["Sales", 2, C.violet], ["No touch", 1, C.silver]];
+const groups = (t) => during(t, S[2] + 0.3, S[3], () => panel(960, 580, 1560, 680, enter(t, S[2] + 0.3), "Sourced & influenced") +
+  GROUPS.map(([name, deals, fill], i) => { const y = 440 + i * 130, from = S[2] + 0.8 + i * 0.3;
+    return fade(t, from, start(240, y + 14, name, 40)) + grow(t, from + 0.1, 960, y - 24, 90 * deals, 48, fill) +
+      fade(t, from + 0.5, start(980 + 90 * deals, y + 14, deals + (deals > 1 ? " deals" : " deal"), 36, C.slate, 500)); }).join(""));
+
+// Scene 4: a cost line on a campaign, and its return.
+const cost = (t) => during(t, S[3] + 0.3, S[4], () => panel(760, 560, 1000, 560, enter(t, S[3] + 0.3), "Costs of Open day") +
+  fade(t, S[3] + 0.8, `<rect x="320" y="${470 - 58}" width="880" height="116" rx="22" fill="${C.snow}"/>` + start(350, 484, "Venue", 40) + label(1170, 484, "SGD 5,000", 40, C.ink, { anchor: "end" })) +
+  fade(t, S[3] + 1.3, start(350, 640, "Revenue", 38, C.slate, 500) + label(1170, 640, "SGD 25,000", 40, C.ink, { anchor: "end" })) +
+  at(1540, 560, enter(t, S[3] + 1.9), box(-230, -150, 460, 300, 32, "#fff") + label(0, -40, "Return", 40, C.slate, { weight: 500 }) + label(0, 70, "5×", 120, C.ink)));
+
+// Scene 5: Data quality, so a low figure can be explained.
+const QUALITY = [["Credited through the deal's own contacts", 0.8, "8 / 10"], ["Lost deals with a reason", 0.5, "2 / 4"], ["Campaigns with a cost", 0.33, "1 / 3"]];
+const quality = (t) => during(t, S[4] + 0.3, Infinity, () => panel(960, 570, 1560, 620, enter(t, S[4] + 0.3), "Data quality") +
+  QUALITY.map(([name, share, count], i) => { const y = 450 + i * 150, from = S[4] + 0.8 + i * 0.35;
+    return fade(t, from, start(240, y - 18, name, 38) + label(1680, y - 18, count + " · " + Math.round(share * 100) + " %", 36, C.slate, { weight: 500, anchor: "end" }) +
+        `<rect x="240" y="${y + 6}" width="1440" height="34" rx="17" fill="${C.soft}"/>`) + grow(t, from + 0.2, 240, y + 6, 1440 * share, 34, C.mint); }).join(""));
+
+clip("reports", {
+  title: "What marketing brought in",
+  duration: 29.4,
+  scenes: [
+    { at: S[0], end: 3, head: "What each campaign brought in", say: "Reports add up the credit of every deal, campaign by campaign." },
+    { at: S[1], end: S[1] + 1.8, head: "Compare two models", say: "Compare two models side by side, and see the difference." },
+    { at: S[2], end: S[2] + 2.9, head: "Found by marketing, or helped", say: "See the deals marketing found, and the sales it helped to win." },
+    { at: S[3], end: S[3] + 2.4, head: "What a campaign returned", say: "Enter what a campaign cost, and see what it returned." },
+    { at: S[4], end: S[4] + 2.6, head: "Know what to trust", say: "Data quality shows what is missing, so a low figure can be explained." },
+  ],
+  draw: (t) => table(t) + groups(t) + cost(t) + quality(t),
 });
 })();
 (() => {
@@ -3293,10 +3533,10 @@ const BLOCKS = [
   { id: "crm-product", kind: "holder", name: "CRM", icon: "users", rect: [SIDE, 48, 714, 371], color: "url(#g-cobalt)", hill: "#86A4E6", accent: SKY, clips: [] },
   // Inside CRM: a deeper blue of its block. The Accounts tile keeps the id "crm", so the links #crm/<clip> of the docs still open.
   { id: "crm", kind: "tile", name: "Accounts", icon: "building", text: "One audience for sales and marketing: companies, contacts and what to do next", rect: half(0, 48), color: "url(#g-cobalt-deep)", lights: ["blue", "mint"], accent: SKY,
-    clips: ["oneaudience", "accounts", "nextactions"] },
-  { id: "deals", kind: "tile", name: "Deals", icon: "handshake", text: "Pipelines, deals from first talk to won, and renewals", rect: half(1, 48), color: "url(#g-cobalt-deep)", lights: ["violet", "mint"], accent: SKY,
-    rows: 2, // the sale on the first row; payments start the second, with more to come (dashboards)
-    clips: ["pipelines", "deals", "renewals", "payments"] },
+    clips: ["oneaudience", "accounts", "interactions", "accountdash", "nextactions"] },
+  { id: "deals", kind: "tile", name: "Deals", icon: "handshake", text: "Pipelines, deals, renewals, and what brought each deal in", rect: half(1, 48), color: "url(#g-cobalt-deep)", lights: ["violet", "mint"], accent: SKY,
+    rows: 2, // the sale on the first row; payments, attribution and reports on the second (2026-12-23)
+    clips: ["pipelines", "deals", "renewals", "payments", "attribution", "reports"] },
   { id: "ai", kind: "holder", name: "AI Automation", icon: "sparkles", rect: [SIDE, 449, 714, 371], color: "url(#g-iris)", hill: "#D3CAF9", accent: IRIS, clips: [] },
   // Inside AI Automation: a deeper purple of its block, as the Marketing OS tiles are a deeper navy of theirs. AI Workflows will come next.
   { id: "agents", kind: "tile", name: "AI Agents", icon: "bot", text: "Put AI to work: ready-made and custom agents, pictures and videos, and routines", rect: half(0, 449), color: "url(#g-iris-deep)", lights: ["violet", "mint"], accent: IRIS,
@@ -3540,7 +3780,7 @@ const runMap = ({ videos = {}, docs } = {}) => {
   });
 };
 
-runMap({"videos":{"accounts":"videos/accounts.mp4","adslive":"videos/adslive.mp4","adsread":"videos/adsread.mp4","agents":"videos/agents.mp4","aiready":"videos/aiready.mp4","aisteps":"videos/aisteps.mp4","assistant":"videos/assistant.mp4","besttime":"videos/besttime.mp4","branches":"videos/branches.mp4","brandai":"videos/brandai.mp4","calendar":"videos/calendar.mp4","campaigns":"videos/campaigns.mp4","channels":"videos/channels.mp4","chatbot":"videos/chatbot.mp4","checkin":"videos/checkin.mp4","clicks":"videos/clicks.mp4","compass":"videos/compass.mp4","connectors":"videos/connectors.mp4","consent":"videos/consent.mp4","contacts":"videos/contacts.mp4","credits":"videos/credits.mp4","deals":"videos/deals.mp4","design":"videos/design.mp4","eventemails":"videos/eventemails.mp4","eventpage":"videos/eventpage.mp4","events":"videos/events.mp4","fields":"videos/fields.mp4","files":"videos/files.mp4","flow":"videos/flow.mp4","flowrules":"videos/flowrules.mp4","formbuild":"videos/formbuild.mp4","formcontact":"videos/formcontact.mp4","formnext":"videos/formnext.mp4","formshare":"videos/formshare.mp4","found":"videos/found.mp4","hosts":"videos/hosts.mp4","import":"videos/import.mp4","keywords":"videos/keywords.mp4","links":"videos/links.mp4","nextactions":"videos/nextactions.mp4","onbrand":"videos/onbrand.mp4","oneaudience":"videos/oneaudience.mp4","organization":"videos/organization.mp4","ownagent":"videos/ownagent.mp4","pagefixes":"videos/pagefixes.mp4","payments":"videos/payments.mp4","personalise":"videos/personalise.mp4","pipelines":"videos/pipelines.mp4","planai":"videos/planai.mp4","postwrite":"videos/postwrite.mp4","renewals":"videos/renewals.mp4","results":"videos/results.mp4","rivals":"videos/rivals.mp4","roles":"videos/roles.mp4","routine":"videos/routine.mp4","scoring":"videos/scoring.mp4","segments":"videos/segments.mp4","series":"videos/series.mp4","studio":"videos/studio.mp4","testing":"videos/testing.mp4","tickets":"videos/tickets.mp4","triggers":"videos/triggers.mp4","vision":"videos/vision.mp4","whatwrite":"videos/whatwrite.mp4","writer":"videos/writer.mp4"},"docs":"../index.html"});
+runMap({"videos":{"accounts":"videos/accounts.mp4","adslive":"videos/adslive.mp4","adsread":"videos/adsread.mp4","agents":"videos/agents.mp4","aiready":"videos/aiready.mp4","aisteps":"videos/aisteps.mp4","assistant":"videos/assistant.mp4","attribution":"videos/attribution.mp4","besttime":"videos/besttime.mp4","branches":"videos/branches.mp4","brandai":"videos/brandai.mp4","calendar":"videos/calendar.mp4","campaigns":"videos/campaigns.mp4","channels":"videos/channels.mp4","chatbot":"videos/chatbot.mp4","checkin":"videos/checkin.mp4","clicks":"videos/clicks.mp4","compass":"videos/compass.mp4","connectors":"videos/connectors.mp4","consent":"videos/consent.mp4","contacts":"videos/contacts.mp4","credits":"videos/credits.mp4","deals":"videos/deals.mp4","design":"videos/design.mp4","eventemails":"videos/eventemails.mp4","eventpage":"videos/eventpage.mp4","events":"videos/events.mp4","fields":"videos/fields.mp4","files":"videos/files.mp4","flow":"videos/flow.mp4","flowrules":"videos/flowrules.mp4","formbuild":"videos/formbuild.mp4","formcontact":"videos/formcontact.mp4","formnext":"videos/formnext.mp4","formshare":"videos/formshare.mp4","found":"videos/found.mp4","hosts":"videos/hosts.mp4","import":"videos/import.mp4","keywords":"videos/keywords.mp4","links":"videos/links.mp4","nextactions":"videos/nextactions.mp4","onbrand":"videos/onbrand.mp4","oneaudience":"videos/oneaudience.mp4","organization":"videos/organization.mp4","ownagent":"videos/ownagent.mp4","pagefixes":"videos/pagefixes.mp4","payments":"videos/payments.mp4","personalise":"videos/personalise.mp4","pipelines":"videos/pipelines.mp4","planai":"videos/planai.mp4","postwrite":"videos/postwrite.mp4","renewals":"videos/renewals.mp4","results":"videos/results.mp4","rivals":"videos/rivals.mp4","roles":"videos/roles.mp4","routine":"videos/routine.mp4","scoring":"videos/scoring.mp4","segments":"videos/segments.mp4","series":"videos/series.mp4","studio":"videos/studio.mp4","testing":"videos/testing.mp4","tickets":"videos/tickets.mp4","triggers":"videos/triggers.mp4","vision":"videos/vision.mp4","whatwrite":"videos/whatwrite.mp4","writer":"videos/writer.mp4"},"docs":"../index.html"});
 </script>
 </body>
 </html>
