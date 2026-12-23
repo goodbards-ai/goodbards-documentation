@@ -3,6 +3,8 @@
 Calls, meetings, emails and notes your team records on a contact or a company,
 kept in one history with everything GoodBards already tracks.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#crm/interactions){ .md-button }
+
 ## What it's for
 
 Campaigns tell you what a person opened and clicked. They do not tell you that

@@ -16,6 +16,10 @@ its three tabs: **Details List**, **Card Scanner** and **Import Jobs**. Search,
 filters, views, owners and export work as described in
 [Contacts](../audience/contacts.md).
 
+Back from a trade show or a day of meetings? The **Card Scanner** and an
+import can log a **Met at an event**, **Meeting** or **Call** for each contact
+at once. See [Log the people you met](../audience/adding-contacts.md#log-the-people-you-met).
+
 ## The contact page
 
 Click a contact to open their page. You stay in CRM: the company name brings

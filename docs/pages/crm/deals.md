@@ -53,6 +53,10 @@ not.
   your own fields.
 - Click a column title to sort. The list shows 25 deals a page.
 - **Export** downloads the deals of the list as a CSV file. See below.
+- **Opened from [Reports](reports.md)**, the list keeps the deals behind the
+  number you clicked, such as *Sourced by: Marketing* or *Lost, no reason
+  given*. The filter shows as a button next to the others: click its **×** to
+  remove it.
 
 ![The deals list filtered on a yes/no field, Tax receipt sent: the close-date and end-date filters, Clear, Export and Columns, and one deal with the Endowment and Tax receipt sent columns](../../img/screenshots/crm-deals-list-fields.png)
 
@@ -135,8 +139,8 @@ The page has seven tabs.
 
 The **Touchpoints** tab lists everything the deal's contacts did, oldest
 first: the emails they clicked, the posts and messages they clicked, the forms
-they filled, the events they registered for or attended, and the calls,
-meetings and emails your team logged with them.
+they filled, the events they registered for or attended, the people your team
+met at an event, and the calls, meetings and emails your team logged with them.
 
 ![The Touchpoints tab of the Straits Hotels sponsorship: 4 touchpoints, 3 marketing and 1 sales. Hafiz Kumar clicked an email (First touch), registered for and attended the Rewards Styling Hour event, then a call with Hafiz Kumar and Ethan Mendoza (Last touch, Sales outbound)](../../img/screenshots/crm-deal-touchpoints.png)
 
@@ -144,8 +148,9 @@ Each line shows the date, what happened, who, and the campaign or event it
 came from. A label gives its channel: **Email**, **Social**, **Messaging**,
 **Event**, **Form**, or **Sales outbound** for a call, meeting or email your
 team logged. Sales outbound lines are marked in amber; the others are
-marketing. A call or meeting with several contacts is one line that names
-them all.
+marketing. **Met at an event**, even logged by your team, is an **Event** line:
+see [Log the people you met](../audience/adding-contacts.md#log-the-people-you-met).
+A call or meeting with several contacts is one line that names them all.
 
 The first and the last touchpoint are marked **First touch** and
 **Last touch**. Hover over a line, or move to it with the keyboard, to see its
@@ -259,7 +264,8 @@ Bards, can be set to **Renewal** like any other type.
 
 **Customer type** is **New customer** or **Existing customer**. Good Bards works
 it out: a customer is existing when the company already has a won deal, closed
-before this one. A renewal is always an existing customer.
+before this one. A renewal is an existing customer, unless you set the
+customer type yourself.
 
 - **Automatic** shows what Good Bards found, for example *Automatic (New
   customer)*.

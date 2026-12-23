@@ -4,12 +4,15 @@ Attribution answers "which campaigns and which touches brought this deal?".
 Good Bards gives each touch of a deal a share of the credit, names the source
 of the deal, and keeps the figure as it stood when the deal was won or lost.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#deals/attribution){ .md-button }
+
 **Who sees it:** everyone with the **CRM** access sees the attribution of the
 deals they can open. The amount of each share shows only to people allowed to
 see amounts (see [Who sees the amounts](deals.md#who-sees-the-amounts)).
 Changing the credit by hand and changing the settings need the CRM access and
 the right to change settings, as for [pipelines](pipelines.md):
-administrators, owners and Marketers can; a **Sales** colleague reads it.
+administrators, owners and Marketers can; a **Sales** colleague reads the
+attribution on the deals, and does not see the settings in the menu.
 
 ## Where to find it
 
@@ -30,12 +33,20 @@ At the top:
   touch was a call, meeting or email of your team, **No campaign** when the
   touches belong to no campaign, or **No touch**.
 
+When the deal's type is left out of the attribution (renewals, by default), the
+section says so instead, and the deal has no figure. See [Settings](#settings).
+
 ## Which touches count
 
 A touch is what a contact did, as on the Touchpoints tab: an email, post or
 message clicked, a form filled, an event registered for or attended, a call,
 meeting or email your team logged. A meeting with several contacts is one
 touch.
+
+**Met at an event**, logged by hand, by an import or by the Card Scanner (see
+[Log the people you met](../audience/adding-contacts.md#log-the-people-you-met)),
+is an event touch: it counts for marketing, like an event attended, and gets the
+campaign the import was linked to.
 
 - **Whose touches:** the contacts of the deal. When the deal has none, every
   contact of its company; the section says so. A workspace can choose to
@@ -89,7 +100,9 @@ deal stays locked.
 
 ## Settings
 
-**CRM → Settings → Attribution**:
+In CRM, open **Pipelines**, then the **Attribution** tab at the top (the page
+reads *CRM › Settings › Attribution*). Only people who can change the CRM
+settings see **Pipelines** in the menu.
 
 | Setting | What it does |
 |---|---|
@@ -114,8 +127,11 @@ or influenced), see [Reports](reports.md).
   whose type is not attributed.
 - The **Export** has two columns after the customer type: `sourcedBy` (a
   campaign name, `sales`, `no_campaign` or `no_touch`) and `attribution`
-  (`counted`, `fallback` when the company's contacts were read, `no_touch`,
-  or empty).
+  (`counted`, `fallback` when the deal had no contact with touches and the
+  company's contacts were read instead, `no_touch`, or empty when the deal's
+  type is not attributed). With **Contacts read** set to every contact of the
+  company, the deals read that way show `counted`: it is the chosen rule, not
+  a fallback.
 
 ## Good to know
 

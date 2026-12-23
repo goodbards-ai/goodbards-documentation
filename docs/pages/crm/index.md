@@ -28,7 +28,9 @@ switch.
 
 ## What CRM has today
 
-CRM has your accounts, contacts, deals and pipelines. More arrives step by step.
+CRM has your accounts, contacts, deals and pipelines, the attribution of each
+deal to the campaigns and touches that brought it, and reports on what
+marketing brought in. More arrives step by step.
 
 The menu shows CRM's own screens first, then, under a line, the screens it
 shares with Marketing OS.
@@ -40,7 +42,7 @@ shares with Marketing OS.
 | **Contacts** | The people you sell to, with the card scanner and the import history. The same contacts as in Marketing OS. See [Contacts](contacts.md). |
 | **Deals** | The business you are working on, on a board by stage or in a list. See [Deals](deals.md). |
 | **Reports** | What campaigns and events brought, and how complete the data behind it is. See [Reports](reports.md). |
-| **Pipelines** | The stages your deals move through. See [Pipelines](pipelines.md). |
+| **Pipelines** | The stages your deals move through, your own deal fields, and the attribution settings. Shown to people who can change them. See [Pipelines](pipelines.md) and [Attribution](attribution.md). |
 | **Actions** | What needs your attention today. See [Actions](../workspace/actions.md). |
 | **Calendar** | The marketing calendar, to see what is going out. See [Calendar](../workspace/calendar.md). |
 | **Content Repository** | Your shared files. See [Content Repository](../workspace/drive.md). |

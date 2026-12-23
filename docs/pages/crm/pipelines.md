@@ -27,10 +27,16 @@ you, you only need to choose its currency.
 ## Open the pipelines
 
 In CRM, open **Pipelines** in the menu, or click **Pipelines** above the deals
-board. Each pipeline has a tab.
+board. Each pipeline has a tab. Both entries show only to people who can change
+the pipelines.
 
-The page has two tabs at the top: **Pipelines**, and **Deal fields**, where you
-add your own fields to the deals. See [Custom fields](deals.md#custom-fields).
+The page has three tabs at the top:
+
+- **Pipelines**, described here;
+- **Deal fields**, where you add your own fields to the deals. See
+  [Custom fields](deals.md#custom-fields);
+- **Attribution**, how the credit of a deal is shared, and your fiscal year.
+  See [Attribution settings](attribution.md#settings).
 
 ![The Pipelines page: the Sales tab, with its name, its default currency, SGD, and its renewal notice, 90 days](../../img/screenshots/crm-pipelines.png)
 

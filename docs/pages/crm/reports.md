@@ -4,6 +4,8 @@
 far can we trust the answer?". It reads the [attribution](attribution.md) of
 every deal of a period and adds it up.
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#deals/reports){ .md-button }
+
 **Who sees it:** everyone with the **CRM** access. Each person counts the deals
 they can open: a **Sales** colleague who sees only their own deals sees their
 own figures. Amounts, costs and returns show only to people allowed to see
@@ -19,15 +21,16 @@ The bar above the reports:
 | **Period** | **Last 3 months**, **This quarter**, **Last quarter**, **This year** or **Custom dates**. A deal belongs to the period by its close date: the day it was won or lost, or the expected close date while it is open. Quarters and years follow your [fiscal year](attribution.md#settings). |
 | **Model** | How the credit is shared, as on a deal page. **Workspace model** is the one set in the attribution settings. *Campaigns* tab only. |
 | **Compare with** | A second model, shown in two more columns, each with its difference from the first model. *Campaigns* tab only. |
-| **Currency** | Shown when your deals use several currencies. Nothing is converted: each report is in one currency and says how many deals in other currencies it left out. |
+| **Currency** | Shown when your deals use several currencies and you see amounts; not on *Data quality*. Nothing is converted: each report is in one currency and says how many deals in other currencies it left out. |
 | **Pipeline** | When you have several. |
-| **Owner** | The deals of one colleague. |
+| **Owner** | The deals of one colleague. Not shown when you see only your own deals. |
 
 Your choices are part of the page's address: bookmark it or send it to a
 colleague, and the same report opens.
 
-Every report tab has a **CSV** button: the report as you see it, with the same
-choices.
+The *Campaigns*, *Sourced & influenced* and *Event impact* tabs have a **CSV**
+button: the report as you see it, with the same choices. *Data quality* has
+none: its links open the deals themselves, which the deal list exports.
 
 ## Campaigns
 
@@ -65,10 +68,12 @@ return follows.
 The pencil changes a line, the bin deletes it. A report counts only the lines
 dated in its period and in its currency.
 
-**Who can change costs:** the people who change the attribution settings
-(administrators, owners and Marketers). Everyone who sees amounts reads them.
+**Who can change costs:** people who see deal amounts and can also change the
+CRM settings (pipelines and attribution), usually administrators and owners.
+Everyone who sees amounts reads them; people who do not see amounts see no
+costs and no return.
 
-## Sourced and influenced
+## Sourced & influenced
 
 The deals of the period in four groups, with their win rate (won out of won and
 lost), pipeline and revenue:

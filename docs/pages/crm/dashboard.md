@@ -7,6 +7,8 @@ accounts engaged with you, which ones are new, which ones are going quiet, and
 what is coming up. A second view, **Deals**, shows where your deals stand: see
 [How to follow your deals](#how-to-follow-your-deals).
 
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#crm/accountdash){ .md-button }
+
 ![The Account Dashboard: the period at the top right, three figures (engaged accounts, newly engaged, going quiet) and the list of engaged accounts](../../img/screenshots/crm-home.png)
 
 ## Before you start
@@ -27,7 +29,7 @@ what is coming up. A second view, **Deals**, shows where your deals stand: see
    or **Custom dates**.
 4. For custom dates, set the first and the last day, then click **Apply**.
 
-Quarters and years follow your fiscal year, set in **CRM → Settings →
+Quarters and years follow your fiscal year, set in **Pipelines →
 Attribution** (see [Settings](attribution.md#settings)); January by default.
 
 ![The period menu: Last 3 months, This quarter, Last quarter, This year, Custom dates](../../img/screenshots/crm-dashboard-period.png){ width="25%" }
@@ -69,7 +71,8 @@ than before. It has one bar per month for the last 12 months.
 - Move the pointer over a bar to read both numbers.
 
 The chart is always the last 12 months, whatever the period chosen at the top.
-The last bar is the current month, which is not over yet.
+The last bar is the current month, which is not over yet: its details say
+*so far*.
 
 !!! info "A recent workspace"
     The months before your first engagement have no bar, and a line under the
@@ -96,8 +99,9 @@ attended. The **Purchases** column appears only when there are some.
 1. In **Search an account**, type at least two letters of the account's name.
    Capitals do not matter, and the letters can be in the middle of the name.
 2. In the choice next to it, pick **Mine**, **Unowned** or a colleague to keep
-   the accounts they own.
-3. Click **CSV** to download exactly the list you see, all its pages included.
+   the accounts they own. **All owners** shows them all again.
+3. Click **CSV** to download exactly the list you see, all its pages included
+   (up to 10,000 lines).
 
 The search looks in the whole list, not only in the page shown. The three
 figures at the top do not change: they stay those of the whole period.
@@ -180,8 +184,8 @@ To get the deals themselves in a file, use **Export** on the
 ## How to download a list
 
 Click **CSV** on a card. The file holds every line, not only those on the
-screen, with the period, the order and the **New only** filter you chose. It
-opens in Excel or Google Sheets.
+screen, up to 10,000, with the period, the order and the **New only** filter
+you chose. It opens in Excel or Google Sheets.
 
 ## Good to know
 

@@ -86,9 +86,11 @@ connected**.
 
 ## Log the people you met
 
-When your workspace has the CRM, the import page and the Card Scanner show a
-**Log an interaction** card. Use it after a trade show or a day of meetings, so
-each person's history says you met them, and when.
+When your workspace has the CRM and your role can open it, the import page and
+the Card Scanner show a **Log an interaction** card. Use it after a trade show
+or a day of meetings, so each person's history says you met them, and when.
+
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#crm/interactions){ .md-button }
 
 1. Turn on **Log an interaction for each contact**.
 2. Choose the **Type**: **Met at an event**, **Meeting** or **Call**.
@@ -99,10 +101,11 @@ each person's history says you met them, and when.
 Each contact then gets this interaction in its
 [activity log](activity-log.md), under your name: new contacts and those already
 in your audience alike. On an import, the text of the interaction is the
-import's **Title**, and it is linked to the campaign and tactic you chose under
-**Additional Details**, so an event gets the credit on the
-[deals](../crm/deals.md) it leads to. On the Card Scanner, your choice is kept
-for your next scans.
+import's **Title**, or the file name when there is no title. Where your
+workspace also has Marketing OS, the interaction is linked to the campaign and
+tactic you chose under **Additional Details**, so an event gets the credit on
+the [deals](../crm/deals.md) it leads to. On the Card Scanner, the switch and
+the type are kept for your next scans; the date starts at now each time.
 
 !!! info "A file imported twice is logged once"
     Importing the same file again, with the same type and date, adds no second
