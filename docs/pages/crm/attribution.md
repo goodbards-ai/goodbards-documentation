@@ -20,6 +20,8 @@ Open a deal, then the **Touchpoints** tab. The **Attribution** section sits
 above the list of touchpoints (see
 [See what led to a deal](deals.md#see-what-led-to-a-deal)).
 
+![The Attribution section of an open deal: Live, the label "No deal contact: the account's contacts", Sourced by Tropika Monthly with Change Primary Campaign, the W-shaped model, and four touches with their positions, share and amount](../../img/screenshots/crm-deal-attribution-live.png)
+
 At the top:
 
 - **Live** while the deal is open: the figure is computed when you open it,
@@ -33,8 +35,12 @@ At the top:
   touch was a call, meeting or email of your team, **No campaign** when the
   touches belong to no campaign, or **No touch**.
 
+![The same section on a won deal: Locked on Dec 17, 2026, the credit as it stood when the deal closed, Sourced by Tropika Rewards Appreciation Week](../../img/screenshots/crm-deal-attribution-locked.png)
+
 When the deal's type is left out of the attribution (renewals, by default), the
 section says so instead, and the deal has no figure. See [Settings](#settings).
+
+![The Attribution section of a renewal: "This deal's type is not attributed in this workspace"](../../img/screenshots/crm-deal-not-attributed.png)
 
 ## Which touches count
 
@@ -94,7 +100,10 @@ which stays with the deal for whoever reads the figure later.
   for this deal, and the other touches share its credit.
 
 **Changes by hand** lists them with who made them, when, and the note.
-**Withdraw** one to undo it; it stays in the list, marked as withdrawn. A
+**Withdraw** one to undo it; it stays in the list, marked as withdrawn.
+
+![Changes by hand: "Left out: Registered for an event, Sep 21, 2026", its note, who made it and who withdrew it, above the deal's touchpoints](../../img/screenshots/crm-deal-changes-by-hand.png)
+ A
 change on a won or lost deal applies to the figure it closed with, and the
 deal stays locked.
 
@@ -103,6 +112,10 @@ deal stays locked.
 In CRM, open **Pipelines**, then the **Attribution** tab at the top (the page
 reads *CRM › Settings › Attribution*). Only people who can change the CRM
 settings see **Pipelines** in the menu.
+
+![The Attribution tab of Pipelines: lookback 365 days, W-shaped shown first, fiscal year starting in January, and the contacts read](../../img/screenshots/crm-attribution-settings.png)
+
+![The rest of the tab: deal types attributed (all but Renewal) and touch types left out (none), with Save](../../img/screenshots/crm-attribution-settings-types.png)
 
 | Setting | What it does |
 |---|---|
@@ -125,6 +138,8 @@ or influenced), see [Reports](reports.md).
 - In the deals **List**, **Columns** → **Sourced by** adds the source of each
   deal: a campaign name, *Sales*, *No campaign*, *No touch*, or "—" for a deal
   whose type is not attributed.
+
+    ![The deals list with the Sourced by column: Tropika Monthly, Mid-Year Home Refresh Sale, Tropika Rewards Appreciation Week, and — for a renewal](../../img/screenshots/crm-deals-sourced-by.png)
 - The **Export** has two columns after the customer type: `sourcedBy` (a
   campaign name, `sales`, `no_campaign` or `no_touch`) and `attribution`
   (`counted`, `fallback` when the deal had no contact with touches and the

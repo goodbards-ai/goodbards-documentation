@@ -14,6 +14,8 @@ see the counts and the win rates.
 
 ## Choose what you look at
 
+![The Reports page: the Campaigns, Sourced & influenced, Event impact and Data quality tabs, the period, model, comparison and owner choices, and the Campaigns report with one line per campaign](../../img/screenshots/crm-reports-campaigns.png)
+
 The bar above the reports:
 
 | Choice | What it does |
@@ -50,8 +52,16 @@ One line per campaign that touched a deal of the period:
 the calls and meetings of your team. It is always the last line. Point at a
 campaign's name to see its tactics.
 
+With **Compare with** set, two more columns give the pipeline and the revenue
+under the second model, and under each figure its difference from the first:
+
+![The Campaigns report compared with First touch: Pipeline (First touch) and Revenue (First touch) columns, each figure with its difference, for example SGD 62,000.00 and +SGD 35,428.60 for Tropika Monthly](../../img/screenshots/crm-reports-compare.png)
+
 - **Group by → By channel** gives the same figures per channel (email, social,
   event, form, sales outbound…). A channel has no cost.
+
+    ![The report grouped by channel: Event, Email and Sales outbound, each with sourced, influenced and won deals, pipeline and revenue](../../img/screenshots/crm-reports-by-channel.png)
+
 - **Events only** counts the event touches alone: registrations, attendance and
   people met at an event.
 
@@ -64,6 +74,8 @@ return follows.
 2. Enter the **Day**, what it was **for** (optional), the **Amount** and the
    **Currency**.
 3. Click **Add**.
+
+![The Costs of Tropika Rewards Appreciation Week window: one line, Venue, SGD 2,000.00, with its day and who entered it, and the form to add another line: Day, What for, Amount, Currency](../../img/screenshots/crm-reports-costs.png){ width="60%" }
 
 The pencil changes a line, the bin deletes it. A report counts only the lines
 dated in its period and in its currency.
@@ -85,6 +97,8 @@ lost), pipeline and revenue:
 | **Sales** | Only calls, meetings and emails of your team. |
 | **No touch** | Nothing logged for its contacts. |
 
+![The Sourced & influenced tab: Marketing with 2 deals, 1 won, a 100% win rate, SGD 62,000.00 of pipeline and SGD 12,000.00 of revenue; the three other groups empty](../../img/screenshots/crm-reports-sourced.png)
+
 Click a number of deals to open those deals in the [deal list](deals.md). The
 list shows every currency and every owner: it can hold more deals than the
 report when you chose a currency or an owner.
@@ -96,6 +110,8 @@ touch and the others. For each side, the number of deals, how many were won,
 the win rate, the average won amount and the average number of days from the
 deal's creation to its win.
 
+![The Event impact tab: deals closed, won, win rate, average won amount and average days to win, with an event and without](../../img/screenshots/crm-reports-event-impact.png)
+
 !!! note "A comparison, not a proof"
     Deals that reach an event may already be the more promising ones. A higher
     win rate with an event says the two go together, not that the event alone
@@ -106,6 +122,8 @@ deal's creation to its win.
 How much of the period's attribution rests on complete data. Each line shows a
 count, its share, and a link that opens the [deal list](deals.md) on the deals
 concerned:
+
+![The Data quality tab: six lines, each with a bar, a count such as 1 / 6 and its share, and Open the deals or Open the campaigns](../../img/screenshots/crm-reports-data-quality.png)
 
 | Line | What it tells you |
 |---|---|

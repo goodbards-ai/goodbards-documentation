@@ -9,7 +9,7 @@ what is coming up. A second view, **Deals**, shows where your deals stand: see
 
 [:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#crm/accountdash){ .md-button }
 
-![The Account Dashboard: the period at the top right, three figures (engaged accounts, newly engaged, going quiet) and the list of engaged accounts](../../img/screenshots/crm-home.png)
+![The Account Dashboard: the Engagement and Deals views, the period at the top right, three figures (engaged accounts, newly engaged, going quiet) and the chart of engaged accounts per month](../../img/screenshots/crm-home.png)
 
 ## Before you start
 

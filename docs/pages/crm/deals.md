@@ -40,7 +40,7 @@ left, with one column per stage.
 Click **List**, next to **Board**, to see every deal of the pipeline, closed or
 not.
 
-![The deals list: search, stage, status, owner and close-date filters above a table of deals with company, stage, status, amount, close date and owners](../../img/screenshots/crm-deals-list.png)
+![The deals list: search, stage, status, owner, deal type and customer type filters, close and end dates, a custom field filter, Export and Columns, above a table of deals with company, stage, status, amount, close date, deal type and customer type](../../img/screenshots/crm-deals-list.png)
 
 - **Search** by deal name, company or external id.
 - **Filter** by stage, status, deal type, customer type, owner, close dates or
@@ -235,6 +235,8 @@ such as Feb 1 to Jan 31, renews for the same months.
 Work the renewal like any deal. While it is open, the first term reads
 **Renewal in progress**; once won, **Renewed**. The **Terms of the agreement**
 card, on both deals, lists every term with its dates and status.
+
+![The Terms of the agreement card: Term 1, Feb 1, 2027 to Jan 31, 2028, SGD 12,000.00, Renewal in progress; Term 2, the next year, Open](../../img/screenshots/crm-deal-terms.png)
 
 !!! note "One renewal per deal"
     **Renew** is offered once per term. To renew again next year, renew the

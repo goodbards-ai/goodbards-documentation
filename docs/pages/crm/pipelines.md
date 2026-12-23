@@ -38,7 +38,7 @@ The page has three tabs at the top:
 - **Attribution**, how the credit of a deal is shared, and your fiscal year.
   See [Attribution settings](attribution.md#settings).
 
-![The Pipelines page: the Sales tab, with its name, its default currency, SGD, and its renewal notice, 90 days](../../img/screenshots/crm-pipelines.png)
+![The Pipelines page: the Pipelines, Deal fields and Attribution tabs, then the Sales pipeline with its name, its default currency, SGD, its renewal notice, 90 days, and the optional second reminder](../../img/screenshots/crm-pipelines.png)
 
 ## Set up a pipeline
 

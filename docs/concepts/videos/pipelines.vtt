@@ -1,7 +1,7 @@
 WEBVTT
 
 1
-00:00:00.500 --> 00:00:04.666
+00:00:00.500 --> 00:00:04.664
 A pipeline is the steps a deal goes through, until it is won or lost.
 
 2
@@ -13,5 +13,9 @@ Open stages are work in progress. A won or a lost stage closes the deal.
 Rename a stage, add one, or change the order. It changes for the whole team.
 
 4
-00:00:18.100 --> 00:00:22.478
+00:00:18.100 --> 00:00:22.479
 Add a pipeline for each way you sell, like sponsorships, with its currency.
+
+5
+00:00:23.900 --> 00:00:28.324
+Each deal has a type, a new or existing customer, and your own fields.

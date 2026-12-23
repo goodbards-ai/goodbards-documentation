@@ -10,7 +10,7 @@ audience.
 was given the **CRM** access. A colleague with the **CRM: Sales** role sees CRM
 only.
 
-![The CRM home, the Account Dashboard: the period, three figures and the list of engaged accounts](../../img/screenshots/crm-home.png)
+![The CRM home, the Account Dashboard: the period, three figures and the chart of engaged accounts per month](../../img/screenshots/crm-home.png)
 
 ## Opening CRM
 

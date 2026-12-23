@@ -107,6 +107,8 @@ tactic you chose under **Additional Details**, so an event gets the credit on
 the [deals](../crm/deals.md) it leads to. On the Card Scanner, the switch and
 the type are kept for your next scans; the date starts at now each time.
 
+![The Log an interaction card on the Card Scanner, under the scanned card: the switch on, Met at an event, and the date and time](../../img/screenshots/contacts-scan-interaction.png){ width="50%" }
+
 !!! info "A file imported twice is logged once"
     Importing the same file again, with the same type and date, adds no second
     interaction. A row with its own `engagementDate` uses that date instead of
