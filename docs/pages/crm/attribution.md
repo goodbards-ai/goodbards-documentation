@@ -98,9 +98,14 @@ deal stays locked.
 | **Contacts read** | The deal's contacts (the company's when the deal has none), or always every contact of the company. |
 | **Deal types attributed** | New business, upsell / cross-sell and deals without a type by default. Renewals are left out: the customer is already won. |
 | **Touch types left out** | Touch types that never count, on any deal. |
+| **Fiscal year starts in** | The first month of your fiscal year; January by default. **This quarter**, **Last quarter** and **This year** follow it, on the CRM home and in [Reports](reports.md). |
 
 Saving says how many open deals are recomputed; they are, within minutes. Won
-and lost deals keep the figure they closed with.
+and lost deals keep the figure they closed with. Changing the fiscal year
+recomputes nothing.
+
+To add up the attribution of many deals (per campaign, per channel, sourced
+or influenced), see [Reports](reports.md).
 
 ## The deal list and the export
 

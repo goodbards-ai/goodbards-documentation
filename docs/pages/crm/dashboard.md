@@ -27,6 +27,9 @@ what is coming up. A second view, **Deals**, shows where your deals stand: see
    or **Custom dates**.
 4. For custom dates, set the first and the last day, then click **Apply**.
 
+Quarters and years follow your fiscal year, set in **CRM → Settings →
+Attribution** (see [Settings](attribution.md#settings)); January by default.
+
 ![The period menu: Last 3 months, This quarter, Last quarter, This year, Custom dates](../../img/screenshots/crm-dashboard-period.png){ width="25%" }
 
 The period is part of the page's address: reload it, bookmark it or send it to a

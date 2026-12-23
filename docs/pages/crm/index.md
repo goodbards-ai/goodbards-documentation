@@ -39,6 +39,7 @@ shares with Marketing OS.
 | **Accounts** | Your companies, each with the full history of everything its contacts did. See [Accounts](accounts.md). |
 | **Contacts** | The people you sell to, with the card scanner and the import history. The same contacts as in Marketing OS. See [Contacts](contacts.md). |
 | **Deals** | The business you are working on, on a board by stage or in a list. See [Deals](deals.md). |
+| **Reports** | What campaigns and events brought, and how complete the data behind it is. See [Reports](reports.md). |
 | **Pipelines** | The stages your deals move through. See [Pipelines](pipelines.md). |
 | **Actions** | What needs your attention today. See [Actions](../workspace/actions.md). |
 | **Calendar** | The marketing calendar, to see what is going out. See [Calendar](../workspace/calendar.md). |
