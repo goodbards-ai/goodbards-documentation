@@ -120,6 +120,16 @@ tactics. See [The campaign report](../marketing/campaigns.md#the-campaign-report
 
 ## Good to know
 
+!!! note "Why there is no reading time"
+    Some tools show how long an email stayed open ("glanced", "skimmed",
+    "read"). GoodBards does not, on purpose. The measure works by keeping an
+    image loading while the email is on screen, and most mail clients no longer
+    load images from the reader's device: Gmail fetches them once through its
+    own servers, and Apple Mail with Privacy Protection fetches them before the
+    email is even opened. A reading time would describe only the few readers
+    left, and would look like a fact about all of them. Opens by people, clicks
+    and **Clickers** are the figures you can act on.
+
 !!! info "Only subscribed contacts are emailed"
     Contacts who unsubscribed, bounced, or never gave consent are left out of
     the send automatically. See
