@@ -1356,6 +1356,8 @@
       
         
       
+        
+      
     
     
     
@@ -1580,6 +1582,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#import-a-file-from-another-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import a file from another tool
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Import a file from another tool">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#save-a-mapping-for-the-next-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save a mapping for the next file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-import-from-pipedrive" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1703,6 +1733,34 @@
     
   
     Activity log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="exporting-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exporting data
   
 
     
@@ -5689,6 +5747,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#import-a-file-from-another-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import a file from another tool
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Import a file from another tool">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#save-a-mapping-for-the-next-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save a mapping for the next file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-import-from-pipedrive" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5791,7 +5877,9 @@ Singapore's PDPA and similar laws, consent cannot be assumed.</p>
    tab, then choose <strong>Bulk Add Contacts → From a CSV file</strong>.</li>
 <li>Choose <strong>Download Template</strong> and put your contacts in it, one per row. The
    columns and the values they accept are explained in
-   <a href="contacts.html#prepare-your-csv-file">Contacts → Prepare your CSV file</a>.</li>
+   <a href="contacts.html#prepare-your-csv-file">Contacts → Prepare your CSV file</a>. A file
+   exported from another tool can be used as it is: see
+   <a href="#import-a-file-from-another-tool">Import a file from another tool</a>.</li>
 <li>
 <p>Upload the file, give the import a <strong>Title</strong>, and choose:</p>
 <ul>
@@ -5819,6 +5907,75 @@ Singapore's PDPA and similar laws, consent cannot be assumed.</p>
 <p class="admonition-title">Nothing is imported until you choose Start</p>
 <p>Uploading only creates the job, so you can check it before any contact is
 added.</p>
+</div>
+<h2 id="import-a-file-from-another-tool">Import a file from another tool<a class="headerlink" href="#import-a-file-from-another-tool" title="Permanent link">¶</a></h2>
+<p>A file exported from another tool has its own column names: "First Name",
+"E-mail", "Mobile". You do not need to rename them. When the columns of the
+file you upload are not those of the template, the <strong>Map the columns of your
+file</strong> window opens.</p>
+<ol>
+<li>
+<p>Each row is a column of your file, with its first values to recognise it.
+   GoodBards proposes a <strong>Field</strong> for the columns it recognises by their name.
+   Check them, and choose a field for the others.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/contacts-import-mapping.png" data-desc-position="bottom"><img alt="The Map the columns of your file window: First Name, Last Name, E-mail and Mobile already have a field; Born and Promo are set to Do not import" src="../../img/screenshots/contacts-import-mapping.png" width="65%"></a></p>
+</li>
+<li>
+<p>A column set to <strong>Do not import</strong> is left out. This is the starting choice
+   for a column GoodBards does not recognise.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/contacts-import-mapping-fields.png" data-desc-position="bottom"><img alt="The field list of a column: Do not import, New custom field, then the standard fields; the fields already used by another column are greyed" src="../../img/screenshots/contacts-import-mapping-fields.png" width="65%"></a></p>
+</li>
+<li>
+<p>To keep a column that has no field yet, choose <strong>New custom field…</strong> and
+   name it. The field is created for your contacts when the import starts.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/contacts-import-mapping-custom-field.png" data-desc-position="bottom"><img alt="The Promo column set to New custom field, named Promo code, and the Born column set to birthDate with its date format" src="../../img/screenshots/contacts-import-mapping-custom-field.png" width="65%"></a></p>
+</li>
+<li>
+<p>For a column of dates (<strong>birthDate</strong>, <strong>engagementDate</strong>), say how the dates
+   are written: <strong>25/12/2026 (day first)</strong>, <strong>12/25/2026 (month first)</strong> or
+   <strong>2026-12-25 (year first)</strong>. GoodBards chooses for you when the values
+   leave no doubt.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/contacts-import-mapping-date-format.png" data-desc-position="bottom"><img alt="The date format list under the birthDate field: day first, month first, year first" src="../../img/screenshots/contacts-import-mapping-date-format.png" width="65%"></a></p>
+</li>
+<li>
+<p>Choose <strong>Use this mapping</strong>. Under the file name, the import page says how
+   many columns are mapped; <strong>Map columns</strong> opens the window again.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/contacts-import-mapping-applied.png" data-desc-position="bottom"><img alt="The upload area after the mapping: the file name, 6 of 6 columns mapped, and the Map Columns button" src="../../img/screenshots/contacts-import-mapping-applied.png"></a></p>
+</li>
+</ol>
+<p>The window will not let you continue while no column goes to <strong>email</strong>, while
+two columns go to the same field, or while a date column has no format.</p>
+<h3 id="save-a-mapping-for-the-next-file">Save a mapping for the next file<a class="headerlink" href="#save-a-mapping-for-the-next-file" title="Permanent link">¶</a></h3>
+<p>The same export comes back every month. To choose the fields once:</p>
+<ol>
+<li>In the window, type a name next to <strong>Save mapping</strong>, for example
+   <code>Monthly CRM export</code>, and choose <strong>Save mapping</strong>.</li>
+<li>
+<p>The next time you upload a file with the same columns, the mapping is
+   applied by itself and the window says <strong>Mapping "Monthly CRM export"
+   applied</strong>. You can still change any column before you continue.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/contacts-import-mapping-saved.png" data-desc-position="bottom"><img alt="The mapping window with the saved mapping Monthly CRM export applied: its name in the list at the top, with the pencil and the bin" src="../../img/screenshots/contacts-import-mapping-saved.png" width="65%"></a>
+3. When the new file has a column the mapping does not know, the window names
+   it and proposes a field as usual. When the file lacks a column the mapping
+   expects, the mapping is not applied by itself: choose it under <strong>Use a
+   saved mapping</strong> and the window names the missing column.</p>
+</li>
+</ol>
+<p>Saved mappings are shared by everyone in your workspace who can import
+contacts. Next to <strong>Use a saved mapping</strong>, the pencil renames the chosen
+mapping and the bin deletes it. Saving under a name that already exists
+replaces that mapping.</p>
+<div class="admonition info">
+<p class="admonition-title">An import keeps the mapping it used</p>
+<p>Open an import job to see its <strong>Column mapping</strong>: each column of the file,
+the field it went to, and how its dates were read. Deleting a saved mapping
+does not change past imports.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/contacts-import-job-mapping.png" data-desc-position="bottom"><img alt="The Column mapping card of an import job: each column of the file with its field, and how the dates of birthDate were read" src="../../img/screenshots/contacts-import-job-mapping.png" width="50%"></a></p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">A date that cannot be read rejects its row</p>
+<p>With <strong>day first</strong> chosen, a row holding <code>12/25/2026</code> is rejected and listed
+in the job's logs; the other rows are imported.</p>
 </div>
 <h2 id="how-to-import-from-pipedrive">How to import from Pipedrive<a class="headerlink" href="#how-to-import-from-pipedrive" title="Permanent link">¶</a></h2>
 <p>Once Pipedrive is connected (see <a href="../settings/connectors/pipedrive.html">Pipedrive</a>),
@@ -5894,7 +6051,7 @@ group later.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-23
+    2026-12-25
   </span>
 
     
