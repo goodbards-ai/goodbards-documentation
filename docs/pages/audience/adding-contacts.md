@@ -43,7 +43,9 @@ consent and where they came from recorded.
    tab, then choose **Bulk Add Contacts → From a CSV file**.
 2. Choose **Download Template** and put your contacts in it, one per row. The
    columns and the values they accept are explained in
-   [Contacts → Prepare your CSV file](contacts.md#prepare-your-csv-file).
+   [Contacts → Prepare your CSV file](contacts.md#prepare-your-csv-file). A file
+   exported from another tool can be used as it is: see
+   [Import a file from another tool](#import-a-file-from-another-tool).
 3. Upload the file, give the import a **Title**, and choose:
     - **Choose Conflict Action**: what to do when an email address already exists
       (for example **Ignore** it).
@@ -66,6 +68,76 @@ consent and where they came from recorded.
 !!! info "Nothing is imported until you choose Start"
     Uploading only creates the job, so you can check it before any contact is
     added.
+
+## Import a file from another tool
+
+A file exported from another tool has its own column names: "First Name",
+"E-mail", "Mobile". You do not need to rename them. When the columns of the
+file you upload are not those of the template, the **Map the columns of your
+file** window opens.
+
+1. Each row is a column of your file, with its first values to recognise it.
+   GoodBards proposes a **Field** for the columns it recognises by their name.
+   Check them, and choose a field for the others.
+
+    ![The Map the columns of your file window: First Name, Last Name, E-mail and Mobile already have a field; Born and Promo are set to Do not import](../../img/screenshots/contacts-import-mapping.png){ width="65%" }
+
+2. A column set to **Do not import** is left out. This is the starting choice
+   for a column GoodBards does not recognise.
+
+    ![The field list of a column: Do not import, New custom field, then the standard fields; the fields already used by another column are greyed](../../img/screenshots/contacts-import-mapping-fields.png){ width="65%" }
+
+3. To keep a column that has no field yet, choose **New custom field…** and
+   name it. The field is created for your contacts when the import starts.
+
+    ![The Promo column set to New custom field, named Promo code, and the Born column set to birthDate with its date format](../../img/screenshots/contacts-import-mapping-custom-field.png){ width="65%" }
+
+4. For a column of dates (**birthDate**, **engagementDate**), say how the dates
+   are written: **25/12/2026 (day first)**, **12/25/2026 (month first)** or
+   **2026-12-25 (year first)**. GoodBards chooses for you when the values
+   leave no doubt.
+
+    ![The date format list under the birthDate field: day first, month first, year first](../../img/screenshots/contacts-import-mapping-date-format.png){ width="65%" }
+
+5. Choose **Use this mapping**. Under the file name, the import page says how
+   many columns are mapped; **Map columns** opens the window again.
+
+    ![The upload area after the mapping: the file name, 6 of 6 columns mapped, and the Map Columns button](../../img/screenshots/contacts-import-mapping-applied.png)
+
+The window will not let you continue while no column goes to **email**, while
+two columns go to the same field, or while a date column has no format.
+
+### Save a mapping for the next file
+
+The same export comes back every month. To choose the fields once:
+
+1. In the window, type a name next to **Save mapping**, for example
+   `Monthly CRM export`, and choose **Save mapping**.
+2. The next time you upload a file with the same columns, the mapping is
+   applied by itself and the window says **Mapping "Monthly CRM export"
+   applied**. You can still change any column before you continue.
+
+    ![The mapping window with the saved mapping Monthly CRM export applied: its name in the list at the top, with the pencil and the bin](../../img/screenshots/contacts-import-mapping-saved.png){ width="65%" }
+3. When the new file has a column the mapping does not know, the window names
+   it and proposes a field as usual. When the file lacks a column the mapping
+   expects, the mapping is not applied by itself: choose it under **Use a
+   saved mapping** and the window names the missing column.
+
+Saved mappings are shared by everyone in your workspace who can import
+contacts. Next to **Use a saved mapping**, the pencil renames the chosen
+mapping and the bin deletes it. Saving under a name that already exists
+replaces that mapping.
+
+!!! info "An import keeps the mapping it used"
+    Open an import job to see its **Column mapping**: each column of the file,
+    the field it went to, and how its dates were read. Deleting a saved mapping
+    does not change past imports.
+
+    ![The Column mapping card of an import job: each column of the file with its field, and how the dates of birthDate were read](../../img/screenshots/contacts-import-job-mapping.png){ width="50%" }
+
+!!! info "A date that cannot be read rejects its row"
+    With **day first** chosen, a row holding `12/25/2026` is rejected and listed
+    in the job's logs; the other rows are imported.
 
 ## How to import from Pipedrive
 

@@ -41,6 +41,7 @@ nav:
       - Lead scoring: pages/audience/lead-scoring.md
       - Companies: pages/audience/companies.md
       - Activity log: pages/audience/activity-log.md
+      - Exporting data: pages/audience/exporting-data.md
   - CRM:
       - pages/crm/index.md
       - Account Dashboard: pages/crm/dashboard.md
