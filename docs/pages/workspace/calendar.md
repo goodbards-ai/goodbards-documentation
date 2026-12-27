@@ -58,7 +58,9 @@ Choose **Create Event**, then pick its type:
 
 - **Event**: something to remember, such as a trade show or a sale weekend.
 - **Blackout**: a period when nothing should go out, such as a public holiday or
-  a crisis. It shows on the calendar so the team does not schedule into it.
+  a crisis. It shows on the calendar, the times recommended for a social post
+  skip it, and a post scheduled into it by hand gets a warning. See
+  [How the recommended times are chosen](../social-media/social-post.md#how-the-recommended-times-are-chosen).
 
 Give it a title, a colour, the start and end (or **All day**), and a
 description.
@@ -72,8 +74,12 @@ description.
 - **Check before you schedule.** A quick look at the week you are aiming for
   avoids stacking three emails on the same morning.
 
+- **Take a post off the schedule from here.** Open a scheduled social post and
+  choose **Unschedule**: it goes back to draft in its tactic and leaves the
+  calendar.
+
 !!! note "The calendar reflects, it does not control"
-    Move a post by editing the post, not by dragging it here.
+    Move a post by scheduling it again from its tactic, not by dragging it here.
 
 ---
 

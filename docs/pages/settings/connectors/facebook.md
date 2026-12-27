@@ -53,6 +53,11 @@ you can:
 
 ## Good to know
 
+- **Minimum time between two posts: 12 hours.** Recommended posting times keep
+  this gap, and a time picked inside it gets a warning. Change it for the
+  workspace in the card's **Settings** (0 = no minimum). See
+  [How the recommended times are chosen](../../social-media/social-post.md#how-the-recommended-times-are-chosen).
+
 !!! info "One Page per workspace"
     The Page you pick is used for publishing *and* for the automated reports.
     To change it, choose **Settings** on the card.

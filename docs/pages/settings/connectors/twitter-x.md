@@ -44,6 +44,10 @@ it you can:
 
 ## Good to know
 
+- **Minimum time between two posts: 2 hours.** Recommended posting times keep
+  this gap, and a time picked inside it gets a warning. Change it for the
+  workspace in the card's **Settings** (0 = no minimum). See
+  [How the recommended times are chosen](../../social-media/social-post.md#how-the-recommended-times-are-chosen).
 - **280 characters per post**, counted after links are shortened. Up to 4
   pictures.
 - **No videos.** Posts carry text and pictures only.

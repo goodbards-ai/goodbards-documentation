@@ -90,6 +90,11 @@ use **Check TikTok post**. Scheduled posts always go to the inbox.
 
 ## Good to know
 
+- **Minimum time between two posts: 6 hours.** Recommended posting times keep
+  this gap, and a time picked inside it gets a warning. Change it for the
+  workspace in the card's **Settings** (0 = no minimum). See
+  [How the recommended times are chosen](../../social-media/social-post.md#how-the-recommended-times-are-chosen).
+
 !!! note "A video draft arrives without its caption"
     TikTok does not take the text with a video draft. In the editor, choose
     **Copy caption** and paste it in TikTok when you post. Photo posts keep

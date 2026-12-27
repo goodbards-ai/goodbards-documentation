@@ -48,6 +48,10 @@ them beside the rest of your marketing:
 
 ## Good to know
 
+- **Minimum time between two posts: 24 hours.** Recommended posting times keep
+  this gap, and a time picked inside it gets a warning. Change it for the
+  workspace in the card's **Settings** (0 = no minimum). See
+  [How the recommended times are chosen](../../social-media/social-post.md#how-the-recommended-times-are-chosen).
 - **Last 90 days.** A report covers videos from the last 90 days, up to 200
   videos.
 - **Figures lag about two days.** Until YouTube's analytics catch up, GoodBards

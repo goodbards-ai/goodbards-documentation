@@ -49,6 +49,11 @@ can:
 
 ## Good to know
 
+- **Minimum time between two posts: 6 hours.** Recommended posting times keep
+  this gap, and a time picked inside it gets a warning. Change it for the
+  workspace in the card's **Settings** (0 = no minimum). See
+  [How the recommended times are chosen](../../social-media/social-post.md#how-the-recommended-times-are-chosen).
+
 !!! note "Every Instagram post needs a picture or a video"
     A text-only post fails. Add at least one picture or one video before you
     publish or schedule it.

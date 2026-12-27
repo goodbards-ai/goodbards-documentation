@@ -72,6 +72,10 @@ post is published. **Mention…** only appears once LinkedIn is connected.
 
 ## Good to know
 
+- **Minimum time between two posts: 24 hours.** Recommended posting times keep
+  this gap, and a time picked inside it gets a warning. Change it for the
+  workspace in the card's **Settings** (0 = no minimum). See
+  [How the recommended times are chosen](../../social-media/social-post.md#how-the-recommended-times-are-chosen).
 - **Your profile, plus one company page.** The page you pick in **Settings** is
   used for publishing *and* for the automated reports. Without one, GoodBards
   publishes and reports on your personal profile.

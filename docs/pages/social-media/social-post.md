@@ -158,9 +158,56 @@ whether a post is **Scheduled** or **Published**, and on which date.
    post.)*
 2. In the tactic, open the post's **⋮** menu:
     - **Publish**: choose the **Destination** and confirm.
-    - **Schedule**: choose a **Date & Time**, or use **AI Recommendations** for
-      the best slot, then **Confirm Schedule**.
-3. The card shows **Scheduled** or **Published** with the date.
+    - **Schedule**: pick one of the recommended times, or choose a **Date &
+      Time** yourself, then **Confirm Schedule**. See
+      [How the recommended times are chosen](#how-the-recommended-times-are-chosen).
+3. The card shows **Published** with the date, or **Scheduled** with the day and
+   the hour.
+
+## How the recommended times are chosen
+
+The **Schedule** window proposes four times, each with its reason.
+
+- **Every proposed time is free.** None falls on a
+  [blackout](../workspace/calendar.md#how-to-add-your-own-entry) of your
+  marketing calendar, and each keeps the minimum time from your other posts on
+  the same channel.
+- **Your own results come first.** Once enough of your posts on a channel have
+  been measured, the times follow the days and hours where your posts did best,
+  and the reason shows the figure (for example "1.4x your usual engagement").
+  Until then, the window says the times are general best times for the channel.
+- **The AI reads the post.** It picks among the free times and explains its
+  choice. For news or a dated offer it proposes the first free times instead of
+  the best ones; switch **As early as possible** on or off to correct it.
+
+**Minimum time between two posts.** By default: 24 hours on LinkedIn and
+YouTube, 12 on Facebook, 6 on Instagram and TikTok, 2 on X. Change it for your
+workspace in **Settings → Connections**, in the channel's **Settings**.
+
+### A time you choose yourself
+
+If the date is a blackout, or the time is too close to another post of the same
+channel, a **Check this time** warning names the blackout or the other post. It
+is a warning, not a block: choose **Schedule anyway** to keep your time.
+
+### Unschedule a post
+
+A scheduled post can be taken off the schedule. It goes back to **Draft** in its
+tactic, keeps its destination, and can be scheduled again. **Unschedule** is in
+three places:
+
+- the post's **⋮** menu in the campaign's tactic;
+- **View Tactics** on the post's card in **Social Post**;
+- the post's panel in the [Calendar](../workspace/calendar.md).
+
+A post that is published, or being sent, can no longer be unscheduled.
+
+### Scheduling through an AI agent
+
+An AI agent, or Claude connected to GoodBards, follows the same rules. Asked for
+a time on a blackout or too close to another post, it does not schedule: it
+gives the reason and proposes free times. Only you can keep such a time, in the
+**Schedule** window. An agent can also unschedule a post when you ask.
 
 A post with a video or a document takes longer: the file is sent to the network,
 which then processes it. The post shows **Sending** in the tactic, then
