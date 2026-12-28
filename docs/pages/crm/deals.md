@@ -170,7 +170,7 @@ The **Attachments** tab keeps what belongs to one deal: the offer you sent, the
 signed contract, a purchase order, the minutes of a meeting. It is one list,
 newest first, with who added each item and when.
 
-<!-- screenshot to add: crm-deal-attachments.png (the tab with a PDF, a Word file and a written document) -->
+![The deal's Attachments tab: 3 of 20, the Upload a file and Write a document buttons, and a list with a written document, a Word file and a PDF, each with who added it and when](../../img/screenshots/crm-deal-attachments.png)
 
 It is different from **Marketing content**: marketing content is the same for
 every deal in a stage, an attachment belongs to this deal.
@@ -192,7 +192,7 @@ every deal in a stage, an attachment belongs to this deal.
 1. Click **Write a document**.
 2. Give it a title, write the text, then **Save**.
 
-<!-- screenshot to add: crm-deal-attachment-document.png (the Write a document window with a title and formatted text) -->
+![The document window: a title, a toolbar for bold, italic, headings and lists, the text, and Save](../../img/screenshots/crm-deal-attachment-document.png)
 
 The editor has headings, bold, italic, lists and links. Click the document in
 the list to read or change it. The last save wins: there are no versions.
