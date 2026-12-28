@@ -86,6 +86,24 @@ Stages sit in three columns, by kind:
     - At least one open, one won and one lost stage.
     - At most 20 active stages.
 
+## Link a stage to a marketing stage
+
+Each **open** stage can point to one of the eight
+[marketing stages](../workspace/drive.md#marketing-stage). A deal in that stage
+then lists the marketing content made for it. See
+[Content for the stage of a deal](deals.md#content-for-the-stage-of-a-deal).
+
+- Under each open stage, choose its **Marketing stage**, or
+  **No marketing stage**.
+- The **Sales** pipeline starts with Lead → Awareness, Qualified → Engagement,
+  Proposal → Consideration and Negotiation → Purchase. Change them freely.
+- Won and lost stages have no marketing stage.
+- Several stages can point to the same marketing stage.
+
+When the links go backwards along the pipeline, for example Proposal on
+Awareness after Qualified on Engagement, the page shows a warning. Nothing is
+refused: keep the links if this is intended.
+
 ## Add a pipeline
 
 1. Click **New pipeline**.

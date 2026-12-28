@@ -31,7 +31,7 @@ than sitting on someone's laptop.
     | **Create Folder** | Creates a folder. |
     | **Upload → Image** | Adds pictures from your computer. |
     | **Upload → Video** | Adds a video, up to 2 GB. |
-    | **Upload → Document** | Adds a file from your computer, with a marketing stage and, if it should not be used after a date, an expiration date. The same dialog offers **Add Website** (GoodBards reads a web page so the AI can use it) and **Import WordPress** (your existing WordPress articles; connect WordPress first under **Connections**). |
+    | **Upload → Document** | Adds a file from your computer. Two switches are off until you need them: **Marketing stage** (see [Marketing stage](#marketing-stage)) and an expiration date, for a file that should not be used after a date. The same dialog offers **Add Website** (GoodBards reads a web page so the AI can use it) and **Import WordPress** (your existing WordPress articles; connect WordPress first under **Connections**). |
 
 ![The Assets folder: a blog draft and LinkedIn, Facebook and Instagram posts, with their type, author, date, size and AI switch](../../img/screenshots/content-repository.png)
 
@@ -79,6 +79,65 @@ A new account starts with three:
   shows thumbnails, which is quicker for images.
 - The refresh button reloads the folder if you have just uploaded something
   elsewhere.
+
+## Marketing stage
+
+Each article, post, document, image and video can say which stage of the
+customer journey it is made for: **Awareness**, **Engagement**,
+**Consideration**, **Purchase**, **Adoption**, **Retention**, **Expansion** or
+**Advocacy**. Two other values exist:
+
+- **Any stage**, for material used all along the journey, such as a company
+  presentation or a logo;
+- **Not set**, the value of new content until someone chooses a stage.
+
+A content item has one stage. In every form that creates or edits content, turn
+the **Marketing stage** switch on to choose it; leave it off and the content
+stays **Not set**.
+
+### See your content per stage
+
+At the top of the Content Repository, switch from **Folders** to **By stage**.
+
+- A tile per stage shows how many items it holds, with **Any stage** and
+  **Not set** counted apart. Click a tile to filter the list.
+- The list shows the content of every folder, with its type, folder, stage and
+  last change. Search by title or filter by type.
+- **To change the stage of several items**, tick them, choose a stage in
+  **Set stage**, then click **Apply**.
+
+### Let the AI propose the stages
+
+When some content is **Not set**, the **Propose stages** button appears.
+
+1. Click **Propose stages**. The AI reads the title and the start of up to 50
+   items that have no stage.
+2. Check the proposals and correct any line. A line left on **Not set** is not
+   changed.
+3. Click **Apply**. Nothing is saved before that.
+
+The button is not offered on the free plan. An image or a video is judged on
+its title and description only: give them a meaningful title first.
+
+With CRM, the stage is also what shows the right content on a deal. See
+[Content for the stage of a deal](../crm/deals.md#content-for-the-stage-of-a-deal).
+
+## How to share a PDF with a public link
+
+A PDF can be opened by anyone who has its link, without signing in, for
+example to let a prospect download a brochure.
+
+1. Open the **Actions** menu of the PDF.
+2. Choose **Enable public access**.
+3. Choose **Copy public URL**, then paste the link where you need it.
+
+**Disable public access** makes the file private again.
+
+!!! warning "A public link is open to everyone"
+    Anyone who receives the link can open the file and pass the link on. After
+    you disable public access, the link can keep working for up to one hour.
+
+Only PDF files can be made public this way.
 
 !!! tip "Give the AI your key documents"
     The **AI** switch on a file lets the AI agents read it as background. Turn

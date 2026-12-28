@@ -121,7 +121,7 @@ Click a deal to open its page.
 - **Terms of the agreement** lists each term of a renewed agreement. See
   [Renewals](#renewals).
 
-The page has seven tabs.
+The page has up to eight tabs.
 
 | Tab | What it holds |
 | --- | --- |
@@ -129,11 +129,39 @@ The page has seven tabs.
 | **Payments** | The instalments the customer pays, with their due dates. See [Payments and reminders](#payments-and-reminders). |
 | **Contacts** | The people involved, from the deal's company. Star one as the **main contact**, give each a role such as *Decision maker*. |
 | **Touchpoints** | Every interaction of the deal's contacts, oldest first. See [See what led to a deal](#see-what-led-to-a-deal). |
+| **Marketing content** | The marketing content made for the stage the deal is in. Shown only when that stage is linked to a marketing stage. See [Content for the stage of a deal](#content-for-the-stage-of-a-deal). |
 | **Activities** | Calls, meetings, emails and notes logged on the deal. They also show on the company and its contacts. |
 | **Tasks** | The tasks of the deal. |
 | **History** | Who changed what, and when: stages, amounts, dates, contacts, payments, custom fields. |
 
 ![The deal's Contacts tab: Hafiz Kumar, starred as main contact, Finance director, and Ethan Mendoza, Decision maker](../../img/screenshots/crm-deal-contacts.png)
+
+## Content for the stage of a deal
+
+The **Marketing content** tab answers "what can I send this customer now?". It lists the
+articles, documents, images and videos of the
+[Content Repository](../workspace/drive.md#marketing-stage) made for the
+marketing stage linked to the deal's sales stage, then the content marked
+**Any stage**.
+
+- **The list follows the deal.** Move the deal to another stage and the list
+  changes with it.
+- **Preview** opens the content without leaving the deal. It is read-only.
+- **Copy link** copies a link to the content:
+    - for a PDF or a video with public access, the public link, which anyone
+      can open;
+    - for everything else, a link that opens for a colleague who can see the
+      deal.
+- Social posts are not listed.
+
+The tab is not shown when the deal's stage has no marketing stage, as for a won
+or lost deal. To choose which marketing stage a sales stage points to, see
+[Link a stage to a marketing stage](pipelines.md#link-a-stage-to-a-marketing-stage).
+
+!!! tip "To send a file to a customer"
+    Make the PDF public in the Content Repository first: see
+    [How to share a PDF with a public link](../workspace/drive.md#how-to-share-a-pdf-with-a-public-link).
+    The deal's **Copy link** then gives the public link.
 
 ## See what led to a deal
 
