@@ -121,7 +121,7 @@ Click a deal to open its page.
 - **Terms of the agreement** lists each term of a renewed agreement. See
   [Renewals](#renewals).
 
-The page has up to eight tabs.
+The page has up to nine tabs.
 
 | Tab | What it holds |
 | --- | --- |
@@ -130,9 +130,10 @@ The page has up to eight tabs.
 | **Contacts** | The people involved, from the deal's company. Star one as the **main contact**, give each a role such as *Decision maker*. |
 | **Touchpoints** | Every interaction of the deal's contacts, oldest first. See [See what led to a deal](#see-what-led-to-a-deal). |
 | **Marketing content** | The marketing content made for the stage the deal is in. Shown only when that stage is linked to a marketing stage. See [Content for the stage of a deal](#content-for-the-stage-of-a-deal). |
+| **Attachments** | The files and written documents of this deal only: the offer, the signed contract, meeting minutes. Shown to people who see amounts. See [Attachments on a deal](#attachments-on-a-deal). |
 | **Activities** | Calls, meetings, emails and notes logged on the deal. They also show on the company and its contacts. |
 | **Tasks** | The tasks of the deal. |
-| **History** | Who changed what, and when: stages, amounts, dates, contacts, payments, custom fields. |
+| **History** | Who changed what, and when: stages, amounts, dates, contacts, payments, attachments, custom fields. |
 
 ![The deal's Contacts tab: Hafiz Kumar, starred as main contact, Finance director, and Ethan Mendoza, Decision maker](../../img/screenshots/crm-deal-contacts.png)
 
@@ -162,6 +163,61 @@ or lost deal. To choose which marketing stage a sales stage points to, see
     Make the PDF public in the Content Repository first: see
     [How to share a PDF with a public link](../workspace/drive.md#how-to-share-a-pdf-with-a-public-link).
     The deal's **Copy link** then gives the public link.
+
+## Attachments on a deal
+
+The **Attachments** tab keeps what belongs to one deal: the offer you sent, the
+signed contract, a purchase order, the minutes of a meeting. It is one list,
+newest first, with who added each item and when.
+
+<!-- screenshot to add: crm-deal-attachments.png (the tab with a PDF, a Word file and a written document) -->
+
+It is different from **Marketing content**: marketing content is the same for
+every deal in a stage, an attachment belongs to this deal.
+
+### Upload a file
+
+1. Open the deal, then the **Attachments** tab.
+2. Click **Upload a file** and choose the file.
+
+- Accepted: PDF, Word, Excel, PowerPoint and images (PNG, JPEG, GIF, WebP).
+- A file is 20 MB at most. A deal holds 20 attachments at most, files and
+  documents together.
+- Click a PDF or an image to see it without leaving the deal. Other files are
+  downloaded.
+- The pencil renames a file; it keeps its type.
+
+### Write a document
+
+1. Click **Write a document**.
+2. Give it a title, write the text, then **Save**.
+
+<!-- screenshot to add: crm-deal-attachment-document.png (the Write a document window with a title and formatted text) -->
+
+The editor has headings, bold, italic, lists and links. Click the document in
+the list to read or change it. The last save wins: there are no versions.
+
+!!! tip "Short note or document?"
+    A short note about a call belongs in the **Activities** tab. Use a written
+    document for something longer that you will come back to: meeting minutes,
+    a draft proposal.
+
+### Who sees the attachments
+
+An offer holds prices, so attachments follow the amounts: they are seen by
+people who can see the deal **and** have the permission **CRM — deal amounts**
+(see [Who sees the amounts](#who-sees-the-amounts)). A Marketer does not see
+the tab.
+
+- Attachments are **not** in the Content Repository and cannot be found there.
+- They have no public link.
+- They are not given to the AI as background.
+
+!!! warning "Deleting cannot be undone"
+    Anyone who can edit the deal can delete an attachment. Deleting a deal
+    deletes its attachments with it.
+
+Each addition, rename and deletion shows in the deal's **History** tab.
 
 ## See what led to a deal
 
@@ -442,7 +498,7 @@ with stage, amount and status. It shows up to 50 deals.
 ## Delete a deal
 
 Click **Delete** on the deal page. The deal goes with its contacts, its stage
-history, its change history and its tasks. Its activities stay on the company
+history, its change history, its tasks and its attachments. Its activities stay on the company
 and its contacts. This cannot be undone.
 
 - An **open** deal can be deleted by anyone who can edit deals.
@@ -451,8 +507,9 @@ and its contacts. This cannot be undone.
 ## Who sees the amounts
 
 Amounts need the permission **CRM — deal amounts**. Without it, a colleague
-sees the deals, but no amount, no total and no currency, and none of the
-[custom fields](#custom-fields) marked as an amount.
+sees the deals, but no amount, no total and no currency, none of the
+[custom fields](#custom-fields) marked as an amount, and no
+[attachment](#attachments-on-a-deal).
 
 | Role | Deals | Amounts |
 | --- | --- | --- |
