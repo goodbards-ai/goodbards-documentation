@@ -5695,6 +5695,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automations
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5887,6 +5909,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automations
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6007,7 +6051,15 @@ workspace: content sent from the wrong one goes to the wrong audience.</p>
 <tbody>
 <tr>
 <td><strong>Preferences</strong></td>
-<td>The workspace's name, timezone, engagement decay, badge format and email limit per contact (below; the limit is explained in <a href="../automations/settings.html#email-limit-per-contact">Flow settings</a>).</td>
+<td>The workspace's name, timezone and engagement decay (below).</td>
+</tr>
+<tr>
+<td><strong>Events</strong></td>
+<td>The attendee badge every event starts from, and the patterns of the day for time slots (below).</td>
+</tr>
+<tr>
+<td><strong>Automations</strong></td>
+<td>The email limit per contact (below; explained in <a href="../automations/settings.html#email-limit-per-contact">Flow settings</a>).</td>
 </tr>
 <tr>
 <td><strong>Security</strong></td>
@@ -6027,10 +6079,18 @@ workspace: content sent from the wrong one goes to the wrong audience.</p>
 <li><strong>Engagement Decay Velocity:</strong> how fast old engagement stops counting in the
   decay score, for example <em>8 weeks (Normal)</em>. Shorter suits fast buying cycles,
   longer suits long B2B ones. See <a href="../audience/lead-scoring.html">Lead scoring</a>.</li>
-<li><strong>Attendee Badge Format:</strong> the default label size for event badges, with a
-  preview and <strong>Print Test Badge</strong>. Badges under 80 mm wide print a compact
-  layout. Each event can override it. See
-  <a href="../events/check-in.html">Check-in and badges</a>.</li>
+</ul>
+<h3 id="events">Events<a class="headerlink" href="#events" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Attendee Badge Format:</strong> the badge design every event prints unless it
+  picks its own, with a preview and <strong>Print Test Badge</strong>. With no design, the
+  standard badge prints on the label size chosen here; badges under 80 mm wide
+  print a compact layout. See <a href="../events/check-in.html">Check-in and badges</a>.</li>
+<li><strong>Patterns of the day:</strong> the saved sets of time slots offered when you add
+  ticket types to an event. See <a href="../events/tickets-waitlist.html">Tickets and waitlist</a>.</li>
+</ul>
+<h3 id="automations">Automations<a class="headerlink" href="#automations" title="Permanent link">¶</a></h3>
+<ul>
 <li><strong>Email limit per contact:</strong> at most N marketing emails per contact in D
   days (3 in 7 by default), campaigns and automation flows together. Switch it
   off, or change the numbers and choose <strong>Save</strong>. Administrators only; others

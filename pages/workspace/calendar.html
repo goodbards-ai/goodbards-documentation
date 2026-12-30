@@ -951,6 +951,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#blackouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blackouts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Blackouts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-create-a-blackout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to create a blackout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-change-or-delete-a-blackout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to change or delete a blackout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-your-calendar-in-google-calendar-or-outlook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See your calendar in Google Calendar or Outlook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#good-to-know" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5864,6 +5914,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#blackouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blackouts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Blackouts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-create-a-blackout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to create a blackout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-change-or-delete-a-blackout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to change or delete a blackout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-your-calendar-in-google-calendar-or-outlook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        See your calendar in Google Calendar or Outlook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#good-to-know" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5935,15 +6035,119 @@ objective and campaign, and the content itself.</p>
 <h2 id="how-to-add-your-own-entry">How to add your own entry<a class="headerlink" href="#how-to-add-your-own-entry" title="Permanent link">¶</a></h2>
 <p>Choose <strong>Create Event</strong>, then pick its type:</p>
 <ul>
-<li><strong>Event</strong>: something to remember, such as a trade show or a sale weekend.</li>
-<li><strong>Blackout</strong>: a period when nothing should go out, such as a public holiday or
-  a crisis. It shows on the calendar, the times recommended for a social post
-  skip it, and a post scheduled into it by hand gets a warning. See
-  <a href="../social-media/social-post.html#how-the-recommended-times-are-chosen">How the recommended times are chosen</a>.</li>
+<li><strong>Event</strong>: something to remember, such as a trade show or a sale weekend.
+  Give it a title, a colour, the start and end (or <strong>All day</strong>), and a
+  description.</li>
+<li><strong>Blackout</strong>: time when nothing should go out, such as a public holiday, a
+  crisis, or every morning before nine. See <a href="#blackouts">Blackouts</a> below.</li>
 </ul>
-<p>Give it a title, a colour, the start and end (or <strong>All day</strong>), and a
-description.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/calendar-create.png" data-desc-position="bottom"><img alt="Create Event or Blackout: the type, colour, title, description, start and end, and All day" src="../../img/screenshots/calendar-create.png" width="40%"></a></p>
+<h2 id="blackouts">Blackouts<a class="headerlink" href="#blackouts" title="Permanent link">¶</a></h2>
+<p>A blackout closes time on your calendar. It has no colour of its own: the closed
+days or hours are shaded, with the blackout's name.</p>
+<p>What a blackout does:</p>
+<ul>
+<li>The times recommended for a social post skip it. See
+  <a href="../social-media/social-post.html#how-the-recommended-times-are-chosen">How the recommended times are chosen</a>.</li>
+<li>Scheduling a post or an email inside it by hand shows a <strong>Check this time</strong>
+  warning that names the blackout. You can still keep your time.</li>
+<li>An AI agent, or Claude connected to GoodBards, does not schedule inside it.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">A blackout never stops or moves a send</p>
+<p>What is already scheduled inside a blackout still goes out. When you save a
+blackout, GoodBards lists the posts and emails already scheduled inside it,
+with a link to each, so that you decide what to move.</p>
+</div>
+<h3 id="how-to-create-a-blackout">How to create a blackout<a class="headerlink" href="#how-to-create-a-blackout" title="Permanent link">¶</a></h3>
+<p><strong>Before you start:</strong> days and hours of a blackout are those of your workspace's
+time zone, not of your own profile. The window shows which zone that is.</p>
+<ol>
+<li>Choose <strong>Create Event</strong>, then <strong>Blackout</strong>. Or drag across several days on
+   the calendar (or across hours in the Week view): the window opens with them
+   filled in.</li>
+<li>Give it a name.</li>
+<li>Leave <strong>All day</strong> on to close full days. Switch it off to close some hours
+   only, and give the start and end time.</li>
+<li>Choose the days: a first day and a last day. The last day cannot be before
+   the first.</li>
+<li>To repeat it, choose <strong>Every week</strong> and tick the weekdays, or <strong>Every few
+   days</strong> and give the number of days. Add an end date, or leave it empty for
+   no end.</li>
+<li>Choose <strong>Create blackout</strong>. If posts or emails are already scheduled inside
+   it, they are listed: open each one to change its date, or leave it.</li>
+</ol>
+<p>Three examples:</p>
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Closed on 24, 25 and 26 December</td>
+<td>All day on, first day 24 Dec, last day 26 Dec</td>
+</tr>
+<tr>
+<td>No posts before 9:00 on weekdays</td>
+<td>All day off, 00:00 to 09:00, Every week, Monday to Friday</td>
+</tr>
+<tr>
+<td>Closed every Sunday until the end of March</td>
+<td>All day on, Every week, Sunday, ends on 31 March</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-to-change-or-delete-a-blackout">How to change or delete a blackout<a class="headerlink" href="#how-to-change-or-delete-a-blackout" title="Permanent link">¶</a></h3>
+<ol>
+<li>Choose the day on the calendar, then the blackout in the day's list.</li>
+<li>Choose <strong>Edit</strong> to change it, or <strong>Delete</strong>.</li>
+<li>For a blackout that repeats, <strong>Delete</strong> asks what to delete: <strong>This date
+   only</strong>, <strong>This date and the following ones</strong>, or <strong>The whole series</strong>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Not available</p>
+<p>Monthly or yearly repeats, lists of public holidays, and blackouts for one
+channel only are not available. A blackout applies to the whole workspace.</p>
+</div>
+<h2 id="see-your-calendar-in-google-calendar-or-outlook">See your calendar in Google Calendar or Outlook<a class="headerlink" href="#see-your-calendar-in-google-calendar-or-outlook" title="Permanent link">¶</a></h2>
+<p>The <strong>calendar link</strong> shows your marketing calendar inside Google Calendar,
+Outlook or Apple Calendar: campaigns, posts and emails, events, and blackouts
+with their repeats. It is read-only, and it carries titles and dates only: no
+contact, no content.</p>
+<p><strong>Before you start:</strong> only an administrator of the workspace can create the
+link.</p>
+<ol>
+<li>On the calendar, choose the <strong>Calendar link</strong> button (the link icon beside
+   <strong>Create Event</strong>).</li>
+<li>Choose <strong>Create link</strong>, then <strong>Copy</strong>.</li>
+<li>Paste it in your calendar application:<ul>
+<li><strong>Google Calendar</strong>: <strong>Other calendars</strong>, <strong>+</strong>, <strong>From URL</strong>.</li>
+<li><strong>Outlook</strong>: <strong>Add calendar</strong>, <strong>Subscribe from web</strong>.</li>
+</ul>
+</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">The link is shown once</p>
+<p>Copy it when it is created: GoodBards does not keep it and cannot show it
+again. Anyone who has the link can read the calendar without signing in, so
+share it with care.</p>
+</div>
+<ul>
+<li><strong>Replace link</strong> creates a new link and cuts off the old one: calendars
+  subscribed with the old link stop being updated. Use it when the link went to
+  somebody who should no longer see the calendar.</li>
+<li><strong>Remove link</strong> cuts the link off without creating a new one.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Changes take a few hours to appear</p>
+<p>Google Calendar and Outlook refresh a subscribed calendar every few hours,
+when they decide to. A post you just scheduled appears there at their next
+refresh, not at once. Nothing created in Google Calendar or Outlook comes
+back to GoodBards.</p>
+</div>
 <h2 id="good-to-know">Good to know<a class="headerlink" href="#good-to-know" title="Permanent link">¶</a></h2>
 <ul>
 <li><strong>Look for gaps as well as clashes.</strong> A month with nothing in it is as much a

@@ -2986,6 +2986,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sending-a-link-without-utm-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sending a link without UTM tags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#testing-as-a-contact" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6079,6 +6090,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sending-a-link-without-utm-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sending a link without UTM tags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#testing-as-a-contact" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6549,6 +6571,44 @@ tags to set on click.</p>
   Each counts on its own.</li>
 <li><strong>Names and tags apply to emails sent from now on.</strong> Emails already sent keep
   the links they went out with.</li>
+</ul>
+<h2 id="sending-a-link-without-utm-tags">Sending a link without UTM tags<a class="headerlink" href="#sending-a-link-without-utm-tags" title="Permanent link">¶</a></h2>
+<p>When a recipient clicks a link, GoodBards adds UTM tags to the address they
+land on (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>), so your
+web analytics can tell which email brought the visit. A link that already has
+its own <code>utm_</code> tags is left as you wrote it.</p>
+<p>Some sites refuse an address with anything added to it, for example a portal
+that expects an exact link. Switch the tags off for those.</p>
+<p>For one link:</p>
+<ol>
+<li>Open the email and choose <strong>Edit</strong> on the body.</li>
+<li>Select the link or button, then open <strong>Settings</strong> (the gear on the right).</li>
+<li>Under <strong>UTM tags</strong>, choose <strong>Don't add to this link</strong>. The recipient lands
+   on the address exactly as you typed it. <strong>Add to this link</strong> is the
+   default.</li>
+<li>Choose <strong>Save</strong>.</li>
+</ol>
+<p>For the whole email:</p>
+<ol>
+<li>Open the email and choose <strong>Edit</strong> on the body.</li>
+<li>In the editor's <strong>Edit</strong> menu, choose <strong>No UTM tags on links</strong>. A check
+   mark shows it is on.</li>
+<li>Choose <strong>Save</strong>.</li>
+</ol>
+<p>Good to know:</p>
+<ul>
+<li><strong>Clicks are still counted.</strong> Only the address the recipient lands on
+  changes. Your web analytics will no longer attribute that visit to the
+  email.</li>
+<li><strong>It goes by address.</strong> Switching one link off switches off every link and
+  QR code to the same address in that email.</li>
+<li><strong>The whole-email switch covers everything.</strong> The links of the email's
+  design (header, footer) and links you add later are included. While it is
+  on, a link's <strong>UTM tags</strong> shows <strong>Don't add to any link in this email</strong> and
+  cannot be changed.</li>
+<li><strong>The email needs at least one link in its body</strong> for the whole-email
+  switch.</li>
+<li><strong>It applies to emails sent from now on.</strong></li>
 </ul>
 <h2 id="testing-as-a-contact">Testing as a contact<a class="headerlink" href="#testing-as-a-contact" title="Permanent link">¶</a></h2>
 <p><strong>Send Test Email</strong> has an optional <strong>Test as contact</strong>. Choose a contact and
