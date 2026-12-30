@@ -149,8 +149,8 @@ marketing stage linked to the deal's sales stage, then the content marked
   changes with it.
 - **Preview** opens the content without leaving the deal. It is read-only.
 - **Copy link** copies a link to the content:
-    - for a PDF or a video with public access, the public link, which anyone
-      can open;
+    - for an image, a PDF or a video with public access, the public link,
+      which anyone can open;
     - for everything else, a link that opens for a colleague who can see the
       deal.
 - Social posts are not listed.

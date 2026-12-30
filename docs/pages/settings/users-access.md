@@ -68,7 +68,9 @@ selected.
 
 | Tab | What it holds |
 | --- | --- |
-| **Preferences** | The workspace's name, timezone, engagement decay, badge format and email limit per contact (below; the limit is explained in [Flow settings](../automations/settings.md#email-limit-per-contact)). |
+| **Preferences** | The workspace's name, timezone and engagement decay (below). |
+| **Events** | The attendee badge every event starts from, and the patterns of the day for time slots (below). |
+| **Automations** | The email limit per contact (below; explained in [Flow settings](../automations/settings.md#email-limit-per-contact)). |
 | **Security** | Users, roles, contact ownership and API keys. See [Users, roles & permissions](users-roles.md). |
 | **Sub Tenants** | The sub-workspaces described on this page. |
 
@@ -81,10 +83,18 @@ selected.
 - **Engagement Decay Velocity:** how fast old engagement stops counting in the
   decay score, for example *8 weeks (Normal)*. Shorter suits fast buying cycles,
   longer suits long B2B ones. See [Lead scoring](../audience/lead-scoring.md).
-- **Attendee Badge Format:** the default label size for event badges, with a
-  preview and **Print Test Badge**. Badges under 80 mm wide print a compact
-  layout. Each event can override it. See
-  [Check-in and badges](../events/check-in.md).
+
+### Events
+
+- **Attendee Badge Format:** the badge design every event prints unless it
+  picks its own, with a preview and **Print Test Badge**. With no design, the
+  standard badge prints on the label size chosen here; badges under 80 mm wide
+  print a compact layout. See [Check-in and badges](../events/check-in.md).
+- **Patterns of the day:** the saved sets of time slots offered when you add
+  ticket types to an event. See [Tickets and waitlist](../events/tickets-waitlist.md).
+
+### Automations
+
 - **Email limit per contact:** at most N marketing emails per contact in D
   days (3 in 7 by default), campaigns and automation flows together. Switch it
   off, or change the numbers and choose **Save**. Administrators only; others

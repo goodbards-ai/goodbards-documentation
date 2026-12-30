@@ -35,8 +35,9 @@ count with the rest.
    post for you; **Duplicate Existing** copies one of your posts. Both are
    covered in [Social Post](../social-media/social-post.md).)*
 5. Type a **Title**. It names the asset in your lists; it is not part of the
-   post. Leave **Marketing Stage** and **Folder** as they are unless you sort
-   your assets.
+   post. Leave the **Marketing Stage** switch off and **Folder** as it is
+   unless you sort your assets. See
+   [Marketing stage](../workspace/drive.md#marketing-stage).
 
     ![Configure your asset: Creation Method set to New Empty, the Title filled in, Marketing Stage, Folder and the Create button](../../img/screenshots/create-post-configure.png){ width="65%" }
 

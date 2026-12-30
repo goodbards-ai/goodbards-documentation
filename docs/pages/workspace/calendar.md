@@ -57,15 +57,101 @@ objective and campaign, and the content itself.
 Choose **Create Event**, then pick its type:
 
 - **Event**: something to remember, such as a trade show or a sale weekend.
-- **Blackout**: a period when nothing should go out, such as a public holiday or
-  a crisis. It shows on the calendar, the times recommended for a social post
-  skip it, and a post scheduled into it by hand gets a warning. See
-  [How the recommended times are chosen](../social-media/social-post.md#how-the-recommended-times-are-chosen).
-
-Give it a title, a colour, the start and end (or **All day**), and a
-description.
+  Give it a title, a colour, the start and end (or **All day**), and a
+  description.
+- **Blackout**: time when nothing should go out, such as a public holiday, a
+  crisis, or every morning before nine. See [Blackouts](#blackouts) below.
 
 ![Create Event or Blackout: the type, colour, title, description, start and end, and All day](../../img/screenshots/calendar-create.png){ width="40%" }
+
+## Blackouts
+
+A blackout closes time on your calendar. It has no colour of its own: the closed
+days or hours are shaded, with the blackout's name.
+
+What a blackout does:
+
+- The times recommended for a social post skip it. See
+  [How the recommended times are chosen](../social-media/social-post.md#how-the-recommended-times-are-chosen).
+- Scheduling a post or an email inside it by hand shows a **Check this time**
+  warning that names the blackout. You can still keep your time.
+- An AI agent, or Claude connected to GoodBards, does not schedule inside it.
+
+!!! warning "A blackout never stops or moves a send"
+    What is already scheduled inside a blackout still goes out. When you save a
+    blackout, GoodBards lists the posts and emails already scheduled inside it,
+    with a link to each, so that you decide what to move.
+
+### How to create a blackout
+
+**Before you start:** days and hours of a blackout are those of your workspace's
+time zone, not of your own profile. The window shows which zone that is.
+
+1. Choose **Create Event**, then **Blackout**. Or drag across several days on
+   the calendar (or across hours in the Week view): the window opens with them
+   filled in.
+2. Give it a name.
+3. Leave **All day** on to close full days. Switch it off to close some hours
+   only, and give the start and end time.
+4. Choose the days: a first day and a last day. The last day cannot be before
+   the first.
+5. To repeat it, choose **Every week** and tick the weekdays, or **Every few
+   days** and give the number of days. Add an end date, or leave it empty for
+   no end.
+6. Choose **Create blackout**. If posts or emails are already scheduled inside
+   it, they are listed: open each one to change its date, or leave it.
+
+Three examples:
+
+| You want | Set |
+|---|---|
+| Closed on 24, 25 and 26 December | All day on, first day 24 Dec, last day 26 Dec |
+| No posts before 9:00 on weekdays | All day off, 00:00 to 09:00, Every week, Monday to Friday |
+| Closed every Sunday until the end of March | All day on, Every week, Sunday, ends on 31 March |
+
+### How to change or delete a blackout
+
+1. Choose the day on the calendar, then the blackout in the day's list.
+2. Choose **Edit** to change it, or **Delete**.
+3. For a blackout that repeats, **Delete** asks what to delete: **This date
+   only**, **This date and the following ones**, or **The whole series**.
+
+!!! note "Not available"
+    Monthly or yearly repeats, lists of public holidays, and blackouts for one
+    channel only are not available. A blackout applies to the whole workspace.
+
+## See your calendar in Google Calendar or Outlook
+
+The **calendar link** shows your marketing calendar inside Google Calendar,
+Outlook or Apple Calendar: campaigns, posts and emails, events, and blackouts
+with their repeats. It is read-only, and it carries titles and dates only: no
+contact, no content.
+
+**Before you start:** only an administrator of the workspace can create the
+link.
+
+1. On the calendar, choose the **Calendar link** button (the link icon beside
+   **Create Event**).
+2. Choose **Create link**, then **Copy**.
+3. Paste it in your calendar application:
+    - **Google Calendar**: **Other calendars**, **+**, **From URL**.
+    - **Outlook**: **Add calendar**, **Subscribe from web**.
+
+!!! warning "The link is shown once"
+    Copy it when it is created: GoodBards does not keep it and cannot show it
+    again. Anyone who has the link can read the calendar without signing in, so
+    share it with care.
+
+- **Replace link** creates a new link and cuts off the old one: calendars
+  subscribed with the old link stop being updated. Use it when the link went to
+  somebody who should no longer see the calendar.
+- **Remove link** cuts the link off without creating a new one.
+
+!!! info "Changes take a few hours to appear"
+    Google Calendar and Outlook refresh a subscribed calendar every few hours,
+    when they decide to. A post you just scheduled appears there at their next
+    refresh, not at once. Nothing created in Google Calendar or Outlook comes
+    back to GoodBards.
 
 ## Good to know
 

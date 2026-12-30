@@ -115,7 +115,7 @@ do not.
   marketing email.
 - Tags, notes and tasks are never held.
 
-Administrators change the limit in **Tenant Settings → Preferences → Email
+Administrators change the limit in **Tenant Settings → Automations → Email
 limit per contact**, or switch it off.
 
 ---

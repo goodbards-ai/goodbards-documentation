@@ -345,6 +345,47 @@ Good to know:
 - **Names and tags apply to emails sent from now on.** Emails already sent keep
   the links they went out with.
 
+## Sending a link without UTM tags
+
+When a recipient clicks a link, GoodBards adds UTM tags to the address they
+land on (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`), so your
+web analytics can tell which email brought the visit. A link that already has
+its own `utm_` tags is left as you wrote it.
+
+Some sites refuse an address with anything added to it, for example a portal
+that expects an exact link. Switch the tags off for those.
+
+For one link:
+
+1. Open the email and choose **Edit** on the body.
+2. Select the link or button, then open **Settings** (the gear on the right).
+3. Under **UTM tags**, choose **Don't add to this link**. The recipient lands
+   on the address exactly as you typed it. **Add to this link** is the
+   default.
+4. Choose **Save**.
+
+For the whole email:
+
+1. Open the email and choose **Edit** on the body.
+2. In the editor's **Edit** menu, choose **No UTM tags on links**. A check
+   mark shows it is on.
+3. Choose **Save**.
+
+Good to know:
+
+- **Clicks are still counted.** Only the address the recipient lands on
+  changes. Your web analytics will no longer attribute that visit to the
+  email.
+- **It goes by address.** Switching one link off switches off every link and
+  QR code to the same address in that email.
+- **The whole-email switch covers everything.** The links of the email's
+  design (header, footer) and links you add later are included. While it is
+  on, a link's **UTM tags** shows **Don't add to any link in this email** and
+  cannot be changed.
+- **The email needs at least one link in its body** for the whole-email
+  switch.
+- **It applies to emails sent from now on.**
+
 ## Testing as a contact
 
 **Send Test Email** has an optional **Test as contact**. Choose a contact and

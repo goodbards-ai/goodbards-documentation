@@ -52,6 +52,50 @@ its **Actions** menu.
 
 ![The Badge block: the label format 100 × 62 mm, Print Test Badge, line 1 the attendee's name and line 2 a form field](../../img/screenshots/event-badge.png)
 
+## How to design your own badge
+
+The standard badge above suits most events. To choose the logo, move things
+around or add your own text, design a badge.
+
+1. On the **Attendance** tab, under **Badge**, choose **New badge**. Give it a
+   title and choose **Create**.
+2. Pick your printer and label. This sets the size of the badge; you can change
+   it later with the label button at the top left.
+3. The badge opens with a ready-made layout. Drag a block to move it, and drag
+   its corner to resize it. Blocks snap to a 1 mm grid; switch **Grid** off to
+   place them freely. The arrow keys move the selected block.
+4. On the left, add a **Text**, **Image**, **Line** or **Box**, or click a
+   field to print a guest's own details:
+
+    | Group | Fields |
+    | --- | --- |
+    | **Attendee** | First name, Last name, Job title, Company, Ticket type |
+    | **Event** | Event title, Event date, Event location |
+    | **Workspace** | Company name, Logo |
+
+5. For an image, choose the **Workspace logo**, any logo of your brand kit, or
+   a picture from the Drive. Move **Darkness** until it reads well, and choose
+   **Print check** to see the picture dot by dot, as the printer will draw it.
+6. Switch **Sample** to **Long names** to check that long names still fit, then
+   choose **Print test badge** and **Save**.
+7. Back on the event, pick your badge under **Badge design**.
+
+!!! tip "One badge for every event"
+    Under **Tenant Settings → Events → Attendee Badge Format**, pick a
+    badge as your default. Every event prints it unless the event picks its own.
+
+!!! info "Label printers print black only"
+    There is no grey and no colour: a logo with fine lines or small lettering
+    prints better large, or in a simpler version. Text always prints sharp.
+
+- A badge is kept in the Drive like any other asset. Deleting it returns the
+  events that used it to the workspace default, then to the standard badge.
+- A picture from the Drive must be public to be printed; you are asked to
+  confirm before it is made public.
+- When a guest's first and last names are not known separately, their full name
+  prints in place of the first name.
+- Duplicating an event keeps its badge.
+
 ## How to end the event
 
 1. Choose **Actions → End event**.

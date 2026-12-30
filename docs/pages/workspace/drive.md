@@ -137,7 +137,22 @@ example to let a prospect download a brochure.
     Anyone who receives the link can open the file and pass the link on. After
     you disable public access, the link can keep working for up to one hour.
 
-Only PDF files can be made public this way.
+Images can be made public the same way. Among documents, only PDF files can:
+Word, Excel and PowerPoint files stay private.
+
+## How to view an image
+
+Click an image to open it in its real size, with its details on the right
+(folder, dimensions, size, public URL). From there you can:
+
+- **Open in image editor** to crop, resize or add a logo.
+- **Edit details** to change its title, description or folder.
+- **Download** the original file.
+
+!!! note "The thumbnail is a reduced copy"
+    The small picture in the grid is a preview, reduced to load fast. It is
+    never the file itself: emails, posts and badges always use the original
+    image. Open the image to check its real quality.
 
 !!! tip "Give the AI your key documents"
     The **AI** switch on a file lets the AI agents read it as background. Turn

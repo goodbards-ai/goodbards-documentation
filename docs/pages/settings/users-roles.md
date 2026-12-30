@@ -146,6 +146,26 @@ own. Administrators and Marketers keep seeing everything.
 Owners are assigned on the contacts list: select contacts, then
 **Assign Owners**. See [Contacts](../audience/contacts.md).
 
+## Login reminder
+
+Turn on **Remind users who have not logged in** to send a reminder email to the
+users of your workspace who stop logging in. Choose after how many days without
+a login the first reminder goes out (7 by default, 1 to 90), then **Save**.
+
+| When | What the user receives |
+|---|---|
+| After the number of days you chose | A reminder with a **Log in** button, repeated at the same rhythm |
+| From 28 days without a login | A reminder once a month, three times at most |
+| As soon as they log in | Nothing more; the count starts again from that login |
+
+- A user who belongs to several workspaces gets **one** reminder, not one per
+  workspace. The workspace with the shortest delay decides.
+- If a reminder cannot be delivered because the address no longer exists, or
+  the user reports it as spam, **the account is blocked**. Contact support to
+  unblock it.
+- The reminder is off by default, except in free workspaces, where it starts
+  at 7 days. Only administrators can change it.
+
 ## Good to know
 
 - **Write includes read.** Someone with *write* on a module can also see it.
