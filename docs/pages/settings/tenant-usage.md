@@ -45,14 +45,16 @@ go you have plenty of room; at 80% with a week left, plan accordingly.
 | **AI Overview** | The summary described above. |
 | **AI Request Details** | Individual requests, useful for tracing a spike. |
 | **Guardrails** | Your plan's limits and how much of each you use: monthly AI credits, messages per conversation, storage, users, API keys, sub-workspaces, posts published, contacts, emails sent this month, chat agents and WhatsApp messages. |
-| **Models** | Which AI models were used, and how much. |
+
+The models of each plan and the credits they use are listed on
+[AI models](ai-models.md).
 
 !!! warning "Sending stops at the limit"
     Check **Guardrails** before a big campaign. When a limit is reached (for
     example emails or WhatsApp messages this month), the send stops. Each limit
     shows **Healthy**, **Warning** (80% used) or **Exceeded**.
 
-![The Guardrails tab: 12 guardrails, 10 healthy and 1 at risk or exceeded, then one card per limit, such as Chat Agents, Monthly Credits, WhatsApp Messages, Drive Storage, Rate Limit and Users, each with its use against the limit](../../img/screenshots/tenant-usage-guardrails.png)
+![The Guardrails tab: 13 guardrails, 9 healthy and 3 at risk or exceeded, then one card per limit, such as Monthly Credits, Drive Storage, Rate Limit, Users, API Keys and Sub-Tenants, each with its use against the limit](../../img/screenshots/tenant-usage-guardrails.png)
 
 ## Good to know
 

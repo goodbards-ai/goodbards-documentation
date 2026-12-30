@@ -34,7 +34,7 @@ One row per workspace, the parent first.
 | --- | --- |
 | **Workspace** | Its name. |
 | **Type** | **Parent**, or what a sub-workspace is to the parent: Internal, Partner, Client or External. |
-| **Products** | What the workspace has: Marketing OS with its plan (Lite, Pro, Enterprise), CRM, AI Harness. |
+| **Products** | What the workspace has: Marketing OS with its plan (Lite, Pro, Enterprise), CRM, AI Orchestration. |
 | **State** | **Active**, or **Frozen** when it has been stopped. |
 
 ## What the organization pays for
@@ -75,7 +75,7 @@ The top bar and the menu follow the new plan straight away.
 ## Adding a product
 
 When your organization pays by card, each workspace on Lite or above has an
-**Add a product** button: CRM or AI Harness.
+**Add a product** button: CRM or AI Orchestration.
 
 1. Click **Add a product** and choose the product.
 2. The window shows the amount charged today, for the rest of the current

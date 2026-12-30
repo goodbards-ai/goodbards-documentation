@@ -9,12 +9,13 @@ images and audio.
 
 ## Before you start
 
-Chat Agents, Workflow Agents, Research Assistant and Agent Parameters are
-included in the **Pro** and **Full** plans. Image Generation, Video Generation
-and Text to Speech are also in the **Lite** plan. A screen your plan does not
+Chat Agents are included in the **Pro** and **Full** plans. Image Generation,
+Video Generation and Text to Speech are also in the **Lite** plan. A screen your plan does not
 include shows a crown in the sidebar.
 
 ## The screens
+
+![The Marketing OS menu with Agentic AI open: Chat Agents, External Chatbot, Image Generation, Video Generation and Text to Speech](../../img/screenshots/agentic-ai-menu.png){ width="60%" }
 
 ### Chat Agents
 
@@ -23,17 +24,11 @@ work.
 
 See [Chat Agents](chat-agents.md).
 
-### Workflow Agents
+### External Chatbot
 
-Agents that carry out a multi-step task on your behalf.
+One of your agents on your own website, answering visitors.
 
-See [Workflow Agents](workflow-agents.md).
-
-### Research Assistant
-
-Ask for research on a market, competitor or topic.
-
-See [Research Assistant](research-assistant.md).
+See [External Chatbot](../tool-box/external-chatbot.md).
 
 ### Image Generation
 
@@ -53,13 +48,9 @@ Turn written copy into spoken audio.
 
 See [Text to Speech](text-to-speech.md).
 
-### Agent Parameters
+## Building agents: AI Orchestration
 
-The variables your agents' prompts can use, such as *Audience*,
-*CallToAction* or *Boilerplate100*. Many are filled in for you from your
-Brand & Context, such as your company boilerplate. The colour of each row shows
-whether it is a global, system or local variable; **New Variable** adds your
-own.
-
-!!! tip "You can leave Agent Parameters alone"
-    Most teams never need to change them.
+Workflows, Workflow Agents, Agent Parameters and the full agent
+editor (model, tools, memory) are in
+[AI Orchestration](../ai-orchestration/index.md), a product added to the
+workspace. Open it with the product switch in the top bar.

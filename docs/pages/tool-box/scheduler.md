@@ -21,7 +21,8 @@ in your Content Repository.
 
 ## How to schedule a task
 
-1. In the sidebar, choose **Tool Box → Scheduler**, then **New Task**.
+1. In the sidebar, choose **Tool Box → Scheduler**, then **New Task**. In
+   AI Orchestration, the same page is under **Scheduled Tasks**.
 2. Give the task a **Name** and, if you like, a **Description**, then pick the
    **Task type**:
 
@@ -48,6 +49,11 @@ its past runs, and **Edit** or **Delete** change or remove it.
 !!! warning "Deleting a task also deletes its history"
     The task and its run history are removed, and this cannot be undone. To
     pause a task instead, turn off **Enabled**.
+
+!!! tip "Schedule a workflow"
+    An active [workflow](../ai-orchestration/workflows.md) is listed among the
+    agents of an **Agent run** task. The prompt of the task is the message the
+    workflow receives, and **History** links to each run of the workflow.
 
 ## Email a report
 

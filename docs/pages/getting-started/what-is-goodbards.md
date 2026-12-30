@@ -25,7 +25,7 @@ they line up.
 | **Social Media Marketing** | Social Media | [Social Media](../social-media/index.md) |
 | **Event Management** | Marketing → Event Management | [Events](../events/index.md) |
 | **SEO and AI search** | Organic Visibility | [Organic Visibility](../website/index.md) |
-| **AI Chatbot and AI Agent** | Agentic AI, and Tool Box → External Chatbot | [Agentic AI](../agentic-ai/index.md) |
+| **AI Chatbot and AI Agent** | Agentic AI, with its External Chatbot | [Agentic AI](../agentic-ai/index.md) |
 
 !!! note "The docs follow the app, not the website"
     This documentation is organised the way the product's own sidebar is

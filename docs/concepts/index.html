@@ -3452,6 +3452,82 @@ clip("vision", {
 });
 })();
 (() => {
+// A person approves inside a workflow. Facts: docs ai-orchestration/workflows.md (Approval, Approve or reject).
+const S = [0, 5.8, 11.8, 16.8, 23];
+const STEPS = [["pencil", "Write the post", "The AI", C.sky], ["users", "Approval", "You", C.violet], ["doc", "Save the post", "The AI", C.sky]];
+const X = (i) => 420 + i * 540;
+const chain = (t) => during(t, 0, S[1], () => STEPS.map(([ic, title, note, fill], i) =>
+  (i ? draw(t, 0.4 + i * 0.7, `M${X(i - 1) + 225} 560H${X(i) - 225}`, 0.3) : "") + tall(X(i), 560, 440, 440, enter(t, 0.5 + i * 0.7), { ic, title, note, fill, size: 44 })).join(""));
+
+const waits = (t) => during(t, S[1] + 0.3, S[2], () => tall(480, 540, 460, 440, enter(t, S[1] + 0.4), { ic: "users", title: "Approval", note: "Step 2", fill: C.violet, size: 46 }) +
+  at(480, 840, enter(t, S[1] + 1), chip(0, 0, 520, "Waiting for approval", { fill: C.navy, color: "#fff", size: 40, h: 88 })) +
+  draw(t, S[1] + 1.6, bend(720, 540, 980, 540)) +
+  at(1380, 540, enter(t, S[1] + 2), box(-400, -200, 800, 400, 34, "#fff") + at(-300, -105, 1, badge("bell", 44, C.mint)) + start(-225, -90, "Action queue", 40, C.slate, 500) + start(-340, 20, "Approve the LinkedIn post", 48) + start(-340, 95, "From a workflow", 38, C.slate, 500)));
+
+const edit = (t) => during(t, S[2] + 0.3, S[3], () => at(960, 560, enter(t, S[2] + 0.4), box(-560, -280, 1120, 560, 36, "#fff") + start(-480, -180, "Text to review", 40, C.slate, 500) + text(-480, -110, 940, 3, 44) + text(-480, 50, 940, 2, 44)) +
+  at(1400, 400, enter(t, S[2] + 1.5), badge("pencil", 52, C.violet)));
+
+const answer = (t) => during(t, S[3] + 0.3, S[4], () => [["check", "Approve", "It goes on with your text", C.mint], ["x", "Reject", "It goes on with your reason", C.soft]].map(([ic, title, note, fill], i) =>
+  tall(520 + i * 880, 560, 720, 480, enter(t, S[3] + 0.4 + i * 1.5), { ic, title, note, fill, size: 48 })).join(""));
+
+const control = (t) => during(t, S[4] + 0.3, Infinity, () => at(560, 560, enter(t, S[4] + 0.4), box(-300, -260, 600, 520, 36, "#fff") + at(0, -70, 1, badge("bot", 96, C.violet)) + label(0, 110, "The AI", 54, C.ink) + label(0, 175, "Does the work", 40, C.slate, { weight: 500 })) +
+  draw(t, S[4] + 1, "M880 560H1040") +
+  at(1360, 560, enter(t, S[4] + 1.3), box(-300, -260, 600, 520, 36, C.navy) + at(0, -90, 3, person(C.mint)) + label(0, 110, "You", 54, "#fff") + label(0, 175, "Keep the last word", 40, C.silver, { weight: 500 })));
+
+clip("wfapprove", {
+  title: "You approve before it goes on",
+  duration: 27.6,
+  scenes: [
+    { at: S[0], end: 2.5, head: "Some work needs a person", say: "Some work needs a person. Add an approval step where you want to decide." },
+    { at: S[1], end: S[1] + 2.5, head: "The workflow waits for you", say: "The workflow stops there and waits. A task appears in your action queue." },
+    { at: S[2], end: S[2] + 2, head: "Read it, and edit it", say: "Read the text. You can edit it before you answer." },
+    { at: S[3], end: S[3] + 2.4, head: "Approve or reject", say: "Approve, and the workflow goes on with your text. Or reject, and say why." },
+    { at: S[4], end: S[4] + 1.8, head: "You keep the last word", say: "The AI does the work. You keep the last word." },
+  ],
+  draw: (t) => chain(t) + waits(t) + edit(t) + answer(t) + control(t),
+});
+})();
+(() => {
+// Run a workflow and follow it. Facts: docs ai-orchestration/workflows.md (Run a workflow, The run page, Follow a run, Run a workflow on a schedule, from the chat or from Claude).
+const S = [0, 5.6, 11.4, 17.2, 23.2];
+const form = (t) => during(t, 0, S[1], () => at(960, 570, enter(t, 0.3), box(-480, -330, 960, 660, 36, "#fff") + start(-410, -235, "Press Release", 52) + start(-410, -150, "Message", 36, C.slate, 500) +
+  `<rect x="-410" y="-125" width="820" height="150" rx="20" fill="${C.snow}" stroke="${C.line}" stroke-width="2"/>`) +
+  fade(t, 1.1, start(590, 520, "Our rooftop pool opens in March", 42)) +
+  at(960, 570, enter(t, 1.7), start(-410, 115, "Save it as a document", 40) + toggle(330, 100, 1)) +
+  at(960, 800, enter(t, 2.3) * press(t, 3.1), chip(0, 0, 300, "Run", { fill: C.navy, color: "#fff", size: 44, h: 92 })));
+
+const STEPS = [["doc", "Brief"], ["pencil", "Draft"], ["eye", "Review"], ["megaphone", "Final text"]];
+const X = (i) => 285 + i * 450;
+const lights = (t) => during(t, S[1] + 0.3, S[2], () => STEPS.map(([ic, title], i) =>
+  (i ? draw(t, S[1] + 0.4 + i * 0.25, `M${X(i - 1) + 185} 540H${X(i) - 185}`, 0.25) : "") +
+  tall(X(i), 540, 360, 400, enter(t, S[1] + 0.4 + i * 0.25), { ic, title, note: "", fill: p(t, S[1] + 1.6 + i * 0.5, 0.2) >= 1 ? C.mint : C.soft, size: 42 }) +
+  ok(X(i) + 130, 380, enter(t, S[1] + 1.6 + i * 0.5), 34)).join(""));
+
+const answer = (t) => during(t, S[2] + 0.3, S[3], () => at(960, 540, enter(t, S[2] + 0.4), box(-560, -300, 1120, 600, 36, "#fff") + start(-480, -200, "Harbour Hotel opens a rooftop pool", 46) + text(-480, -140, 940, 3, 40) + text(-480, 0, 940, 3, 40)) +
+  at(960, 760, enter(t, S[2] + 1.8), chip(0, 0, 640, "Open the saved document", { fill: C.mint, size: 40, h: 88 })));
+
+const RUNS = [["send", "From its page", "50 s"], ["chat", "From the chat", "33 s"], ["clock", "On a schedule", "31 s"]];
+const kept = (t) => during(t, S[3] + 0.3, S[4], () => RUNS.map(([ic, title, note], i) =>
+  wide(600, 330 + i * 230, 840, 180, enter(t, S[3] + 0.4 + i * 0.4), { ic, title, note: `Completed in ${note}`, fill: C.sky, size: 46 })).join("") +
+  [["What went in", C.soft], ["What came out", C.soft], ["AI credits used", C.violet]].map(([w, fill], i) => at(1480, 330 + i * 230, enter(t, S[3] + 1.8 + i * 0.3), chip(0, 0, 520, w, { fill, size: 40, h: 96 }))).join(""));
+
+const ways = (t) => during(t, S[4] + 0.3, Infinity, () => [["send", "Its own page", "Fill in the form", C.sky], ["chat", "The chat", "Just ask", C.violet], ["clock", "A schedule", "Every Monday", C.mint]].map(([ic, title, note, fill], i) =>
+  tall(420 + i * 540, 560, 480, 460, enter(t, S[4] + 0.4 + i * 0.5), { ic, title, note, fill, size: 46 })).join(""));
+
+clip("wfrun", {
+  title: "Run a workflow and follow it",
+  duration: 28.2,
+  scenes: [
+    { at: S[0], end: 3.5, head: "Fill in a short form", say: "To run a workflow, type your request and fill in a short form." },
+    { at: S[1], end: S[1] + 3.7, head: "Watch the steps light up", say: "Press Run. The steps light up one by one as the work is done." },
+    { at: S[2], end: S[2] + 2.4, head: "Read the answer", say: "The answer appears below, with a link to the document it saved." },
+    { at: S[3], end: S[3] + 3, head: "Look back at a run", say: "Each run keeps its steps: what went in, what came out, and what it used." },
+    { at: S[4], end: S[4] + 2.1, head: "Run it your way", say: "Run it from its page, from the chat, or on a schedule." },
+  ],
+  draw: (t) => form(t) + lights(t) + answer(t) + kept(t) + ways(t),
+});
+})();
+(() => {
 // What to write next. Facts: docs content-hub/research-plan.md, website/momentum.md (follow-up articles).
 const S = [0, 5.2, 11.2, 17, 23];
 const FROM = [["search", "What people search", "And cannot find with you", C.sky], ["chat", "What people ask", "Their real questions", C.violet], ["building", "What competitors cover", "And you do not", C.mint]];
@@ -3475,6 +3551,45 @@ clip("whatwrite", {
     { at: S[4], end: S[4] + 2, head: "From the topic to the page", say: "Then add it to your list, write it, and publish it on your website." },
   ],
   draw: (t) => blank(t) + sources(t) + topics(t) + own(t) + go(t),
+});
+})();
+(() => {
+// What a workflow is. Facts: docs ai-orchestration/workflows.md (The steps, Using an earlier result, Branch, At the same time, the samples, Save and activate).
+const S = [0, 5.6, 11.6, 17.4, 23.2];
+const STEPS = [["send", "Your request", "The start", C.violet], ["doc", "Write the brief", "Step 1", C.sky], ["pencil", "Write the draft", "Step 2", C.sky], ["check", "Press release", "The end", C.mint]];
+const X = (i) => 285 + i * 450;
+const chain = (t) => during(t, 0, S[1], () => STEPS.map(([ic, title, note, fill], i) =>
+  (i ? draw(t, 0.4 + i * 0.6, `M${X(i - 1) + 185} 560H${X(i) - 185}`, 0.3) : "") + tall(X(i), 560, 360, 420, enter(t, 0.5 + i * 0.6), { ic, title, note, fill, size: 38 })).join(""));
+
+const jobs = (t) => during(t, S[1] + 0.3, S[2], () => [["bot", "Agent", "Answers with its tools", C.violet], ["pencil", "Prompt", "A model writes", C.sky], ["users", "Approval", "A person decides", C.mint]].map(([ic, title, note, fill], i) =>
+  tall(420 + i * 540, 560, 480, 460, enter(t, S[1] + 0.4 + i * 0.6), { ic, title, note, fill, size: 46 })).join(""));
+
+// The brief feeds the draft, the brief and the draft feed the review.
+const READ = [["doc", "Brief", C.sky], ["pencil", "Draft", C.violet], ["eye", "Review", C.mint]];
+const reads = (t) => during(t, S[2] + 0.3, S[3], () => READ.map(([ic, title, fill], i) =>
+  wide(960, 330 + i * 230, 720, 170, enter(t, S[2] + 0.4 + i * 0.7), { ic, title, fill, size: 50 })).join("") +
+  draw(t, S[2] + 1.3, "M600 330C440 330 440 560 600 560", 0.4) + draw(t, S[2] + 2, "M600 560C440 560 440 790 600 790", 0.4) + draw(t, S[2] + 2.3, "M1320 330C1520 330 1520 790 1320 790", 0.4));
+
+const paths = (t) => during(t, S[3] + 0.3, S[4], () => wide(470, 560, 620, 190, enter(t, S[3] + 0.4), { ic: "workflow", title: "Is it ready?", note: "A branch", fill: C.violet, size: 48 }) +
+  draw(t, S[3] + 1, bend(780, 560, 1050, 380)) + draw(t, S[3] + 1, bend(780, 560, 1050, 740)) +
+  wide(1380, 380, 660, 190, enter(t, S[3] + 1.3), { ic: "check", title: "Yes", note: "Save the document", fill: C.mint, size: 48 }) +
+  wide(1380, 740, 660, 190, enter(t, S[3] + 1.7), { ic: "pencil", title: "No", note: "Write it again", fill: C.sky, size: 48 }));
+
+const samples = (t) => during(t, S[4] + 0.3, Infinity, () => [["search", "Deep Search"], ["target", "Marketing Plan"], ["megaphone", "Marketing Content"], ["doc", "Press Release"]].map(([ic, title], i) =>
+  tall(285 + i * 450, 500, 400, 380, enter(t, S[4] + 0.4 + i * 0.35), { ic, title, note: "Sample", fill: [C.sky, C.violet, C.mint, C.soft][i], size: 36 })).join("") +
+  at(960, 840, enter(t, S[4] + 2.1), chip(0, 0, 520, "Change a step, activate", { fill: C.navy, color: "#fff", size: 40, h: 88 })));
+
+clip("workflow", {
+  title: "What a workflow is",
+  duration: 28.6,
+  scenes: [
+    { at: S[0], end: 2.9, head: "Work cut into steps", say: "A workflow is a piece of work cut into steps, from start to end." },
+    { at: S[1], end: S[1] + 2.2, head: "Each step has one job", say: "An agent answers, a model writes, a person approves. Each step has one job." },
+    { at: S[2], end: S[2] + 2.8, head: "A step reads the ones before", say: "Each step can read what the earlier steps wrote, so the work builds up." },
+    { at: S[3], end: S[3] + 2.2, head: "One path or another", say: "A branch takes one path or another. Some steps can run at the same time." },
+    { at: S[4], end: S[4] + 2.6, head: "Start from a sample", say: "Start from a sample, change one step, and activate it for your team." },
+  ],
+  draw: (t) => chain(t) + jobs(t) + reads(t) + paths(t) + samples(t),
 });
 })();
 (() => {
@@ -3538,11 +3653,12 @@ const BLOCKS = [
     rows: 2, // the sale on the first row; payments, attribution and reports on the second (2026-12-23)
     clips: ["pipelines", "deals", "renewals", "payments", "attribution", "reports"] },
   { id: "ai", kind: "holder", name: "AI Automation", icon: "sparkles", rect: [SIDE, 449, 714, 371], color: "url(#g-iris)", hill: "#D3CAF9", accent: IRIS, clips: [] },
-  // Inside AI Automation: a deeper purple of its block, as the Marketing OS tiles are a deeper navy of theirs. AI Workflows will come next.
-  { id: "agents", kind: "tile", name: "AI Agents", icon: "bot", text: "Put AI to work: ready-made and custom agents, pictures and videos, and routines", rect: half(0, 449), color: "url(#g-iris-deep)", lights: ["violet", "mint"], accent: IRIS,
-    clips: ["agents", "ownagent", "studio", "routine", "assistant"] },
-  { id: "chatbot", kind: "tile", name: "Chatbot", icon: "chat", text: "An assistant on your website that answers your visitors", rect: half(1, 449), color: "url(#g-iris-deep)", lights: ["blue", "mint"], accent: IRIS,
-    clips: ["chatbot"] },
+  // Inside AI Automation: a deeper purple of its block, as the Marketing OS tiles are a deeper navy of theirs.
+  // The chatbot clip joined the agents on 2026-12-30, when the second tile became AI Workflows.
+  { id: "agents", kind: "tile", name: "AI Agents & Chatbot", icon: "bot", text: "Put AI to work: ready-made and custom agents, pictures, routines, and a chatbot on your website", rect: half(0, 449), color: "url(#g-iris-deep)", lights: ["violet", "mint"], accent: IRIS,
+    clips: ["agents", "ownagent", "studio", "routine", "assistant", "chatbot"] },
+  { id: "workflows", kind: "tile", name: "AI Workflows", icon: "workflow", text: "Work in steps: the AI writes, you approve, and each run is kept", rect: half(1, 449), color: "url(#g-iris-deep)", lights: ["blue", "mint"], accent: IRIS,
+    clips: ["workflow", "wfrun", "wfapprove"] },
   // The big picture: a button in the Marketing OS header that plays its one clip at once.
   { id: "vision", kind: "button", name: "The big picture", icon: "workflow", text: "One loop, from goal to campaign", rect: [OS[0] + OS[2] - 318, 84, 290, 60], color: C.mint, clips: ["vision"] },
   { id: "foundation", kind: "strip", name: "Foundation", icon: "layers", text: "What every product relies on", rect: [60, 850, 1800, 112], color: "url(#g-base)",

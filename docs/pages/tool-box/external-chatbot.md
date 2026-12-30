@@ -3,7 +3,7 @@
 Put a GoodBards agent on your own website, to answer visitors' questions around
 the clock.
 
-[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#chatbot/chatbot){ .md-button }
+[:material-play-circle-outline: See it in 30 seconds](../../concepts/index.html#agents/chatbot){ .md-button }
 
 ## What it's for
 
@@ -30,13 +30,36 @@ scripted FAQ.
 - Your website's exact address, for example `https://www.example.com`.
 - Someone who can add a snippet of code to your website.
 
+!!! note "Where it is, and who sees it"
+    The External Chatbot is in the **Agentic AI** menu, in the **Lite**, **Pro**
+    and **Full** plans. It was in Tool Box before, so a person still needs the
+    **Tool box** access to see it.
+
 ## How to configure the chatbot
 
-1. In the sidebar, choose **Tool Box → External Chatbot**.
+1. In the sidebar, choose **Agentic AI → External Chatbot**.
 2. On the **Settings** tab, choose which **Agent** answers visitors.
+
+    ![The Agent field open: the workspace's own agents, Customer care assistant and Product launch assistant, each with its picture and description](../../img/screenshots/external-chatbot-agent.png){ width="50%" }
+
 3. Write the **Welcome message** shown when the chat opens.
 4. Set the branding: icon, title, colours and sizes.
 5. Watch the **Preview** on the right update as you go.
+
+### Changing what the chatbot says
+
+The chatbot answers with the instructions of the agent you choose. To give it
+your own instructions:
+
+1. Under the **Agent** field, choose **Create an agent for the chatbot**.
+2. Give it a name, write its instructions (what to answer, in which tone, what
+   to refuse), switch **Answer from your knowledge base** on, and create it.
+3. Back on **Agentic AI → External Chatbot**, select that agent and save.
+
+Later, **Edit this agent's instructions** under the field opens the same form.
+A change can take up to 5 minutes to reach the widget. The **Agent** list shows
+the agent in use and the agents your workspace created; workspaces with
+[AI Orchestration](../ai-orchestration/index.md) see their full list.
 
 ![The External Chatbot Settings tab: the agent that answers, the welcome message, language and theme, the icon, title, sizes, colours and bubble message, and a live preview on the right](../../img/screenshots/external-chatbot.png)
 

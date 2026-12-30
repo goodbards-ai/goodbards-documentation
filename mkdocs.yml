@@ -51,6 +51,10 @@ nav:
       - Attribution: pages/crm/attribution.md
       - Reports: pages/crm/reports.md
       - Pipelines: pages/crm/pipelines.md
+  - AI Orchestration:
+      - pages/ai-orchestration/index.md
+      - Workflows: pages/ai-orchestration/workflows.md
+      - Workflow Agents: pages/agentic-ai/workflow-agents.md
   - Marketing:
       - Campaigns:
           - pages/marketing/index.md
@@ -112,15 +116,13 @@ nav:
       - Agentic AI:
           - pages/agentic-ai/index.md
           - Chat Agents: pages/agentic-ai/chat-agents.md
-          - Workflow Agents: pages/agentic-ai/workflow-agents.md
-          - Research Assistant: pages/agentic-ai/research-assistant.md
+          - External Chatbot: pages/tool-box/external-chatbot.md
           - Image Generation: pages/agentic-ai/image-generation.md
           - Video Generation: pages/agentic-ai/video-generation.md
           - Text to Speech: pages/agentic-ai/text-to-speech.md
       - Tool Box:
           - pages/tool-box/index.md
           - Web Scraping: pages/website/web-scraping.md
-          - External Chatbot: pages/tool-box/external-chatbot.md
           - QR Code Generator: pages/tool-box/qr-code-gen.md
           - URL Shortener: pages/tool-box/url-shortener.md
           - Scheduler: pages/tool-box/scheduler.md
@@ -157,6 +159,7 @@ nav:
           - WordPress.com: pages/settings/connectors/wordpress-com.md
           - Email sending: pages/settings/connectors/email-sending.md
       - AI Settings: pages/settings/ai-settings.md
+      - AI models: pages/settings/ai-models.md
       - Users, roles & permissions: pages/settings/users-roles.md
       - Sub-Workspaces: pages/settings/users-access.md
       - Usage & Billing: pages/settings/tenant-usage.md

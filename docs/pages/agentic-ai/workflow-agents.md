@@ -15,36 +15,24 @@ You start it and come back to the result.
 
 ## Before you start
 
-- **Your plan.** Workflow Agents are included in the **Pro** and **Full**
-  plans.
+- **AI Orchestration.** Workflow Agents are part of
+  [AI Orchestration](../ai-orchestration/index.md), a product added to the
+  workspace on any paid plan, or on its own.
 - **Credits.** Each step of a workflow uses credits, so a workflow costs more
   than a chat. See [Usage & Billing](../settings/tenant-usage.md).
 
 ## How to run a workflow
 
-1. In the sidebar, choose **Agentic AI → Workflow Agents**.
+1. Switch to **AI Orchestration** with the product switch in the top bar, then
+   choose **Workflow Agents** in the sidebar.
 2. Browse the workflows, or filter by category.
-3. Read the diagram to see what it will do.
-4. Choose **Start Workflow**.
+3. Choose **Start Workflow**.
 
-![The Workflow Agents screen, showing a flow diagram of a marketing research workflow and a Start Workflow button](../../img/screenshots/workflow-agents.png)
+![The Workflow Agents screen: one row for each active workflow, with Chat History and Start Workflow](../../img/screenshots/workflow-agents.png)
 
-## Reading the diagram
-
-Each workflow shows its steps as a flow chart, so you can see what happens before
-you start it. A company research workflow, for example, runs:
-
-**Start → Company Research → Competition Analysis → Competition Ranking → SWOT
-Analysis**
-
-Some workflows fan out and rejoin: they split a question into parts, work on
-each separately, then merge the findings. That is why they take longer than a
-single answer and produce a more thorough one.
-
-!!! tip "Read the diagram first"
-    The flow chart tells you what the agent will actually do. If the steps do not
-    match what you need, a different workflow, or a chat agent, may suit you
-    better.
+The list holds the workflows you activated in
+[Workflows](../ai-orchestration/workflows.md). To see the steps of one, open it
+there: the designer draws them.
 
 ## Categories
 

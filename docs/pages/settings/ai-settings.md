@@ -2,6 +2,11 @@
 
 Choose which AI models your team uses, and what the AI is allowed to do.
 
+!!! info "Part of AI Orchestration"
+    This page is in the **AI Orchestration** view, for workspaces that have the
+    product. Without it, GoodBards runs on its own default models, and you can
+    still pick a model each time you generate an image, a video or a voice.
+
 ## What it's for
 
 GoodBards can use different AI providers and models for different jobs. Most
@@ -14,11 +19,11 @@ higher-quality model for one kind of work.
 
 ## How to change a default model
 
-1. Open your account menu (your picture, top right), then choose **AI Settings**.
+1. Switch to the **AI Orchestration** view, then choose **AI Settings** in the menu.
 2. On the **Models** tab, find the type of generation you want to change.
 3. Pick a **Provider**, then a **Large Language Model (LLM)** from that provider.
 
-![AI Settings on the Models tab, showing provider and model selection for text, image, video and audio generation](../../img/screenshots/ai-settings.png)
+![AI Settings in the AI Orchestration menu, on the Models tab: provider and model for text, image, video and audio generation](../../img/screenshots/ai-settings.png)
 
 ## The four generation types
 
@@ -72,7 +77,10 @@ you give a skill to an agent in the agent's configuration.
 ## Good to know
 
 - **Models differ in cost as well as quality.** A more capable model consumes
-  credits faster. See [Usage & Billing](tenant-usage.md).
+  credits faster. See [AI models](ai-models.md) for the list and
+  [Usage & Billing](tenant-usage.md) for what you used.
+- **A new agent starts on the default text model.** You can change the model of
+  each agent in its own settings.
 - **Leave it alone if unsure.** The defaults are chosen to work well; this screen
   is for teams with a specific reason to change them.
 

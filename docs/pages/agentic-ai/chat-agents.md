@@ -7,13 +7,17 @@ kind of marketing work.
 
 ## What it's for
 
-A chat agent is an AI assistant you talk to in plain language. Rather than one
-general-purpose chatbot, GoodBards gives you several, each pointed at a different
-job: one that understands your brand narrative, one that reads your contact data,
-one that looks after retention.
+A chat agent is an AI assistant you talk to in plain language. Every workspace
+has **Good Bard**, the general assistant that knows your business: it draws on
+your Brand Kit, your knowledge base and your marketing data. Beside it, you can
+create agents of your own, each with its own instructions.
 
-Agents know your business. They can draw on your Brand Kit and, depending on the
-tools they are given, on your campaigns, contacts and analytics.
+!!! note "Two levels"
+    In Marketing OS you get Good Bard and the agents you create with a short
+    form. Workspaces with [AI Orchestration](../ai-orchestration/index.md) also
+    see the full catalogue of agents provided by GoodBards, and build agents
+    with a model, tools and memory of their choice. Parts of this page that
+    apply only to them are marked **AI Orchestration**.
 
 ## Before you start
 
@@ -26,10 +30,11 @@ tools they are given, on your campaigns, contacts and analytics.
 ## How to start a chat
 
 1. In the sidebar, choose **Agentic AI → Chat Agents**.
-2. Browse the agents, or use **Search agents…** to find one by name.
-3. Choose the agent that fits what you need, and start typing.
+2. Choose **Good Bard** or one of your own agents, and start typing. Use
+   **Search agents…** to find one by name.
+3. To move to another agent from a chat, click the agent's name at the top.
 
-![The Chat Agents screen, showing agent cards with their scope, category, description, features and tools](../../img/screenshots/chat-agents.png)
+![The Chat Agents screen: the card of Good Bard between two agents of the workspace, Customer care assistant and Product launch assistant, each with its picture, with Search agents and Create New Agent at the top](../../img/screenshots/chat-agents.png)
 
 ## Reading an agent card
 
@@ -56,12 +61,33 @@ has no agents in it.
 
 ## How to create your own agent
 
-1. On **Chat Agents**, choose **+ Create New Agent**. The **Tutorial** button
-   at the top walks you through the form.
-2. Fill in each part of the form (see the table below).
-3. Choose **Create Agent**. The agent appears for your account as **Local**.
+1. On **Chat Agents**, choose **+ Create New Agent**.
+2. Fill in the form:
 
-Your plan sets how many custom agents you may have.
+    | Field | What to write |
+    | --- | --- |
+    | **Change avatar** | A picture for the agent, shown on its card. Without one, the card shows the agent's initials. |
+    | **Name** | The name your team sees on the card. |
+    | **Description** | What the agent is for, in one line. |
+    | **Instructions** | What the agent does, for whom, in which tone, and what it must never do. |
+    | **Answer from your knowledge base** | On: the agent reads the files of your Content Repository that are in the knowledge base. |
+
+    ![The New agent form: a picture with Change avatar, then Name, Description, Instructions, the Answer from your knowledge base switch, Cancel and Create Agent](../../img/screenshots/chat-agents-new.png){ width="70%" }
+
+3. Choose **Create agent**. Its chat opens, and the agent appears on **Chat
+   Agents** as **Local**.
+
+To change it later, use the pencil on its card or at the top of its chat. Only
+administrators can create and edit agents. Your plan sets how many agents of
+your own you may have.
+
+You can also put one of your agents on your website: see
+[External Chatbot](../tool-box/external-chatbot.md).
+
+### The full editor (AI Orchestration)
+
+With AI Orchestration, **+ Create New Agent** opens the full editor, and the
+**Tutorial** button at the top walks you through it.
 
 | Part | What to set |
 | --- | --- |
@@ -72,10 +98,8 @@ Your plan sets how many custom agents you may have.
 | **Agent Skills** | Ready-made expertise, assigned once the agent exists. |
 | **Memory** | **Persistent Memory** lets the agent remember facts from past conversations; **Promote Facts to Tenant** shares important ones with all your agents. Leave the numbers at their defaults unless support asks you to change them. |
 
-To change an agent later, use the pencil on its card.
-
-!!! note "Global agents cannot be edited"
-    Agents provided by GoodBards are maintained for you and may gain
+!!! note "Agents provided by GoodBards cannot be edited"
+    Good Bard and the other Global agents are maintained for you and may gain
     capabilities over time. To change how one behaves, create your own.
 
 ## Good to know
