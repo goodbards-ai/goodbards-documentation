@@ -9,13 +9,13 @@
         <meta name="author" content="Cedrick Lunven">
       
       
-        <link rel="canonical" href="https://docs.goodbards.ai/pages/agentic-ai/research-assistant.html">
+        <link rel="canonical" href="https://docs.goodbards.ai/pages/ai-orchestration/workflows.html">
       
       
-        <link rel="prev" href="workflow-agents.html">
+        <link rel="prev" href="index.html">
       
       
-        <link rel="next" href="image-generation.html">
+        <link rel="next" href="../agentic-ai/workflow-agents.html">
       
       
         
@@ -26,7 +26,7 @@
     
     
       
-        <title>Research Assistant - GoodBards Documentation</title>
+        <title>Workflows - GoodBards Documentation</title>
       
     
     
@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#research-assistant" class="md-skip">
+        <a href="#workflows" class="md-skip">
           Skip to content
         </a>
       
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Research Assistant
+              Workflows
             
           </span>
         </div>
@@ -318,6 +318,30 @@
   
   
   
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  AI Orchestration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
   
     
     
@@ -382,8 +406,6 @@
   
   
   
-    
-  
   
     
     
@@ -391,13 +413,11 @@
   
   
   
-    
-  
   
     
     
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="index.html" class="md-tabs__link">
+      <li class="md-tabs__item">
+        <a href="../agentic-ai/index.html" class="md-tabs__link">
           
   
   
@@ -1903,6 +1923,529 @@
       
   
   
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Orchestration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI Orchestration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="workflows.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-find-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to find it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-a-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-designer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The designer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The designer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-run-starts-with" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a run starts with
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-an-earlier-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using an earlier result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-the-web-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search the web first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-the-same-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        At the same time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-from-the-deep-search-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the Deep Search sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-from-the-marketing-plan-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the Marketing Plan sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-from-the-marketing-content-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the Marketing Content sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-from-the-press-release-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the Press Release sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose-the-model-of-a-prompt-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the model of a Prompt step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save-as-asset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save as asset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Branch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-branch-the-ai-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A branch the AI decides
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approval
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-and-activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save and activate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-a-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run a workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run a workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-run-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The run page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#follow-a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow a run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#approve-or-reject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approve or reject
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-credits-of-a-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI credits of a workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-a-workflow-on-a-schedule-from-the-chat-or-from-claude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run a workflow on a schedule, from the chat or from Claude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-long-runs-are-kept-and-who-reads-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How long runs are kept, and who reads them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archive-a-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archive a workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflows-and-workflow-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflows and Workflow Agents
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agentic-ai/workflow-agents.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
   
   
     
@@ -1933,10 +2476,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -1954,8 +2497,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1995,7 +2538,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2017,14 +2560,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2146,10 +2689,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2">
         
           
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
             
   
   
@@ -2167,8 +2710,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2556,7 +3099,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2578,14 +3121,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2755,7 +3298,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4">
         
           
           <div class="md-nav__link md-nav__container">
@@ -2777,14 +3320,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3006,7 +3549,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3028,14 +3571,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3197,7 +3740,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3219,14 +3762,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3335,10 +3878,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7">
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -3356,8 +3899,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3401,7 +3944,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3423,14 +3966,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3600,7 +4143,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2">
         
           
           <div class="md-nav__link md-nav__container">
@@ -3622,14 +4165,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3828,10 +4371,8 @@
       
   
   
-    
   
   
-  
     
     
       
@@ -3843,22 +4384,19 @@
     
     
       
-        
-        
-      
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -3876,8 +4414,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3891,8 +4429,6 @@
                 
   
   
-    
-  
   
   
     
@@ -3912,29 +4448,24 @@
       
         
       
-        
-      
     
     
     
       
       
         
-          
-          
-        
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" checked="">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1">
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="index.html" class="md-nav__link ">
+            <a href="../agentic-ai/index.html" class="md-nav__link ">
               
   
   
@@ -3952,14 +4483,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="">
+              <label class="md-nav__link " for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_7_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3978,7 +4509,7 @@
   
   
     <li class="md-nav__item">
-      <a href="chat-agents.html" class="md-nav__link">
+      <a href="../agentic-ai/chat-agents.html" class="md-nav__link">
         
   
   
@@ -4006,14 +4537,14 @@
   
   
     <li class="md-nav__item">
-      <a href="workflow-agents.html" class="md-nav__link">
+      <a href="../tool-box/external-chatbot.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Workflow Agents
+    External Chatbot
   
 
     
@@ -4022,147 +4553,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Research Assistant
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="research-assistant.html" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Research Assistant
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#what-its-for" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What it's for
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#before-you-start" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Before you start
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-to-request-research" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How to request research
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-it-works" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How it works
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#chat-history" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Chat History
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#good-to-know" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Good to know
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -4175,7 +4565,7 @@
   
   
     <li class="md-nav__item">
-      <a href="image-generation.html" class="md-nav__link">
+      <a href="../agentic-ai/image-generation.html" class="md-nav__link">
         
   
   
@@ -4203,7 +4593,7 @@
   
   
     <li class="md-nav__item">
-      <a href="video-generation.html" class="md-nav__link">
+      <a href="../agentic-ai/video-generation.html" class="md-nav__link">
         
   
   
@@ -4231,7 +4621,7 @@
   
   
     <li class="md-nav__item">
-      <a href="text-to-speech.html" class="md-nav__link">
+      <a href="../agentic-ai/text-to-speech.html" class="md-nav__link">
         
   
   
@@ -4283,25 +4673,20 @@
       
         
       
-        
-      
     
     
     
       
       
         
-          
-          
-        
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2">
         
           
           <div class="md-nav__link md-nav__container">
@@ -4323,14 +4708,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7_2" id="__nav_7_2_label" tabindex="">
+              <label class="md-nav__link " for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4357,34 +4742,6 @@
     
   
     Web Scraping
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../tool-box/external-chatbot.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    External Chatbot
   
 
     
@@ -4562,6 +4919,8 @@
       
         
       
+        
+      
     
     
     
@@ -4575,7 +4934,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9">
         
           
           <div class="md-nav__link md-nav__container">
@@ -4597,14 +4956,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4852,7 +5211,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_8">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_8">
         
           
           <div class="md-nav__link md-nav__container">
@@ -4874,14 +5233,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_8" id="__nav_8_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_8" id="__nav_9_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -5524,6 +5883,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../settings/ai-models.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../settings/users-roles.html" class="md-nav__link">
         
   
@@ -5663,17 +6050,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#what-its-for" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What it's for
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#before-you-start" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5685,10 +6061,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-to-request-research" class="md-nav__link">
+  <a href="#where-to-find-it" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How to request research
+        Where to find it
       
     </span>
   </a>
@@ -5696,10 +6072,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-it-works" class="md-nav__link">
+  <a href="#create-a-workflow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How it works
+        Create a workflow
       
     </span>
   </a>
@@ -5707,10 +6083,187 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#chat-history" class="md-nav__link">
+  <a href="#the-designer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Chat History
+        The designer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The designer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-run-starts-with" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a run starts with
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-an-earlier-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using an earlier result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search-the-web-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search the web first
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#at-the-same-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        At the same time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-from-the-deep-search-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the Deep Search sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-from-the-marketing-plan-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the Marketing Plan sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-from-the-marketing-content-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the Marketing Content sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start-from-the-press-release-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the Press Release sample
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choose-the-model-of-a-prompt-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the model of a Prompt step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save-as-asset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save as asset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Branch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-branch-the-ai-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A branch the AI decides
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approval
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-and-activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save and activate
       
     </span>
   </a>
@@ -5718,10 +6271,115 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#good-to-know" class="md-nav__link">
+  <a href="#run-a-workflow" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Good to know
+        Run a workflow
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run a workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-run-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The run page
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#follow-a-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow a run
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#approve-or-reject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approve or reject
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-credits-of-a-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI credits of a workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-a-workflow-on-a-schedule-from-the-chat-or-from-claude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run a workflow on a schedule, from the chat or from Claude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-long-runs-are-kept-and-who-reads-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How long runs are kept, and who reads them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archive-a-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Archive a workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workflows-and-workflow-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Workflows and Workflow Agents
       
     </span>
   </a>
@@ -5745,80 +6403,535 @@
 
 
 
-<div><h1 id="research-assistant">Research Assistant<a class="headerlink" href="#research-assistant" title="Permanent link">¶</a></h1>
-<p>Ask a question about a market, competitor or topic, and get a researched answer
-back.</p>
-<h2 id="what-its-for">What it's for<a class="headerlink" href="#what-its-for" title="Permanent link">¶</a></h2>
-<p>Some questions need more than a quick answer, such as <em>what are the main loyalty
-programmes among Singapore F&amp;B chains, and how do they differ?</em> The Research
-Assistant works through questions like that properly rather than replying off the
-top of its head.</p>
-<p>Use it for market scans, competitor comparisons and background before a campaign.
-For quick drafting, a <a href="chat-agents.html">chat agent</a> is faster.</p>
+<div><h1 id="workflows">Workflows<a class="headerlink" href="#workflows" title="Permanent link">¶</a></h1>
+<p>A workflow is a sequence of steps that runs from start to end: an agent
+answers, a model writes, a person approves, and the run takes one path or
+another on what came before. You draw it in the designer, activate it, then run
+it and follow each step.</p>
+<p><strong>Who sees it:</strong> workspaces where AI Orchestration is switched on, and in them
+everyone who was given the <strong>AI studio</strong> access.</p>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">¶</a></h2>
 <ul>
-<li><strong>Your plan.</strong> Research Assistant is included in the <strong>Pro</strong> and <strong>Full</strong>
-  plans.</li>
-<li><strong>Credits.</strong> Research uses more credits than a simple chat, because it runs
-  several searches. See <a href="../settings/tenant-usage.html">Usage &amp; Billing</a>.</li>
+<li><strong>AI Orchestration is switched on</strong> for your workspace. If the product
+  switch of the top bar does not list it, ask your administrator.</li>
+<li><strong>AI credits.</strong> The Agent and Prompt steps spend the AI credits of the
+  workspace. See <a href="#ai-credits-of-a-workflow">AI credits of a workflow</a>.</li>
+<li><strong>An approver.</strong> A workflow with an Approval step waits for a person: the
+  one who starts the run answers in the action queue.</li>
 </ul>
-<h2 id="how-to-request-research">How to request research<a class="headerlink" href="#how-to-request-research" title="Permanent link">¶</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Start from a sample</p>
+<p>The quickest way to learn the designer is to create a workflow from a
+sample, run it once, then change one step.</p>
+</div>
+<h2 id="where-to-find-it">Where to find it<a class="headerlink" href="#where-to-find-it" title="Permanent link">¶</a></h2>
 <ol>
-<li>In the sidebar, choose <strong>Agentic AI → Research Assistant</strong>.</li>
-<li>Type your question in the box at the bottom.</li>
-<li>Send it, and wait: this takes longer than an ordinary chat reply.</li>
+<li>In the product switch of the top bar, choose <strong>AI Orchestration</strong>.</li>
+<li>In the menu, click <strong>Workflows</strong>.</li>
 </ol>
-<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/research-assistant.png" data-desc-position="bottom"><img alt="The Research Assistant explaining its four stages: Ask Your Question, Break It Down, Research in Depth, Get Your Results" src="../../img/screenshots/research-assistant.png" width="80%"></a></p>
-<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">¶</a></h2>
-<p>The assistant takes four steps, which is why it is slower and better than a
-single answer:</p>
+<p>The page has two views:</p>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>What happens</th>
+<th>View</th>
+<th>What it shows</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Ask Your Question</strong></td>
-<td>You describe what you want to know. Be specific.</td>
+<td><strong>Run</strong></td>
+<td>The active workflows as cards: icon, name, what each is for. Click a card to <a href="#run-a-workflow">run it</a>.</td>
 </tr>
 <tr>
-<td><strong>Break It Down</strong></td>
-<td>Your question is split into smaller subtopics to explore from several angles.</td>
-</tr>
-<tr>
-<td><strong>Research in Depth</strong></td>
-<td>Each subtopic is examined and the findings pulled together.</td>
-</tr>
-<tr>
-<td><strong>Get Your Results</strong></td>
-<td>You get a fuller, more rounded answer than a quick reply would give.</td>
+<td><strong>Manage</strong></td>
+<td>Every workflow with its status (<strong>Draft</strong>, <strong>Active</strong>, <strong>Archived</strong>), the active revision, the AI credits of the month and the last change. <strong>Show archived</strong> brings back the archived ones.</td>
 </tr>
 </tbody>
 </table>
-<div class="admonition tip">
-<p class="admonition-title">Specific questions get better research</p>
-<p><em>"Tell me about coffee"</em> produces something bland. <em>"How do specialty coffee
-brands in Singapore position themselves against chains, and what do they
-charge?"</em> gives the assistant something to work with.</p>
-</div>
-<h2 id="chat-history">Chat History<a class="headerlink" href="#chat-history" title="Permanent link">¶</a></h2>
-<p><strong>Chat History</strong>, at the top right, holds your previous research. Check it
-before asking again: you may already have researched the same ground.</p>
-<h2 id="good-to-know">Good to know<a class="headerlink" href="#good-to-know" title="Permanent link">¶</a></h2>
-<div class="admonition warning">
-<p class="admonition-title">Check facts before you publish them</p>
-<p>Prices, statistics and competitor claims especially. The research is a
-starting point for your judgement, not a source to quote as it is.</p>
-</div>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-list.png" data-desc-position="bottom"><img alt="The Workflows page in its Run view: one card for each active workflow, with the Run and Manage views and New Workflow" src="../../img/screenshots/workflows-list.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-manage.png" data-desc-position="bottom"><img alt="The Manage view: every workflow with its status, its active revision, the AI credits of the month and the last change" src="../../img/screenshots/workflows-manage.png"></a></p>
+<h2 id="create-a-workflow">Create a workflow<a class="headerlink" href="#create-a-workflow" title="Permanent link">¶</a></h2>
+<ol>
+<li>Click <strong>New workflow</strong>.</li>
+<li>Under <strong>Start from</strong>, keep <strong>An empty workflow</strong> or choose a sample: Deep
+   Search, Marketing Plan, Marketing Content or Press Release. A sample is
+   copied into your workspace: it is yours to change.</li>
+<li>Give it a <strong>Name</strong> and, if you wish, a <strong>Description</strong>.</li>
+<li>Click <strong>Create</strong>. The designer opens.</li>
+</ol>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-new.png" data-desc-position="bottom"><img alt="The New workflow dialog with the Start from list open: an empty workflow and the four samples" src="../../img/screenshots/workflows-new.png"></a></p>
+<h2 id="the-designer">The designer<a class="headerlink" href="#the-designer" title="Permanent link">¶</a></h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-designer.png" data-desc-position="bottom"><img alt="The designer of a workflow: the steps to add on the left, the workflow from Start to End in the middle, the settings of the selected step on the right" src="../../img/screenshots/workflows-designer.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Steps</strong> (left)</td>
+<td>The steps you can add. Drag one onto a <strong>+</strong> or a path, or click it to add it after the selected step.</td>
+</tr>
+<tr>
+<td><strong>Canvas</strong> (middle)</td>
+<td>The workflow, from <strong>Start</strong> down to <strong>End</strong>. Click a card to select it. A card can be moved; <strong>Tidy up</strong> puts every card back in place.</td>
+</tr>
+<tr>
+<td><strong>Settings</strong> (right)</td>
+<td>What the selected step does.</td>
+</tr>
+<tr>
+<td><strong>Views</strong></td>
+<td><strong>Designer</strong>, <strong>Runs</strong> and <strong>JSON</strong> (the same workflow as a document, for those who prefer to edit it as text).</td>
+</tr>
+</tbody>
+</table>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-json.png" data-desc-position="bottom"><img alt="The JSON view: the workflow as a document on the left, its drawing on the right" src="../../img/screenshots/workflows-json.png"></a></p>
+<h3 id="what-a-run-starts-with">What a run starts with<a class="headerlink" href="#what-a-run-starts-with" title="Permanent link">¶</a></h3>
+<p>Click the <strong>Start</strong> card. Every run has a <strong>message</strong>: what the person typed in
+the chat, or the message given with the run. Under <strong>Inputs</strong>, add one input
+for each other value a run needs, such as a topic or a language. An input has a
+label, a name used in the steps, a default value and can be required.</p>
+<p>An input can also be a <strong>Yes or no</strong> choice. The person who starts the run sees
+a switch, and a <strong>Branch</strong> step reads the answer as <code>yes</code> or <code>no</code>: this is how
+a run decides, for example, whether its result is saved as an asset.</p>
+<p>On the same card, <strong>Icon and colour</strong> sets how the workflow looks on its card
+in the <strong>Run</strong> view.</p>
+<h3 id="the-steps">The steps<a class="headerlink" href="#the-steps" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-step-prompt.png" data-desc-position="bottom"><img alt="A Prompt step selected in the designer: its name and icon, its instructions shown formatted, and the values that can be inserted" src="../../img/screenshots/workflows-step-prompt.png"></a></p>
+<p>Each step has a name and, next to it, a button to choose its <strong>icon</strong> and its
+<strong>colour</strong>. They change nothing in what the step does: they make a long
+workflow easier to read, in the designer and on the run page.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What it does</th>
+<th>AI credits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agent</strong></td>
+<td>One of the workspace's agents answers, with its own instructions, tools and knowledge.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Prompt</strong></td>
+<td>One question to a model, with the instructions you write in the step. No tools. The model is the workspace's default text model unless you choose another.</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Text</strong></td>
+<td>Puts values together into a text, written as it is.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Approval</strong></td>
+<td>Stops and asks a person to approve, edit or reject, in the action queue.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Save as asset</strong></td>
+<td>Saves a text as a document in the Drive of the person who started the run.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Branch</strong></td>
+<td>Takes one path or another, on a value from the inputs or an earlier step.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>At the same time</strong></td>
+<td>Runs 2 to 5 paths at the same time and goes on when all have finished.</td>
+<td>No (its steps do)</td>
+</tr>
+<tr>
+<td><strong>End</strong></td>
+<td>Ends the run and says what it answers. Always the last step.</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h3 id="using-an-earlier-result">Using an earlier result<a class="headerlink" href="#using-an-earlier-result" title="Permanent link">¶</a></h3>
+<p>Each step that produces something has a <strong>Result name</strong>. A later step reads it
+by inserting it in its text: under each text field, <strong>Insert:</strong> lists the
+values the step can use.</p>
+<table>
+<thead>
+<tr>
+<th>Written in a step</th>
+<th>What it is replaced with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{inputs.message}}</code></td>
+<td>The message of the run.</td>
+</tr>
+<tr>
+<td><code>{{inputs.topic}}</code></td>
+<td>The input named <em>topic</em>.</td>
+</tr>
+<tr>
+<td><code>{{steps.draft}}</code></td>
+<td>The result of the step whose result name is <em>draft</em>.</td>
+</tr>
+<tr>
+<td><code>{{steps.review.outcome}}</code></td>
+<td>For an approval named <em>review</em>: <code>approved</code>, <code>rejected</code> or <code>timed_out</code>.</td>
+</tr>
+<tr>
+<td><code>{{steps.review.text}}</code></td>
+<td>The text as it was approved, or the reason of a rejection.</td>
+</tr>
+<tr>
+<td><code>{{steps.questions.line2}}</code></td>
+<td>The second line of the result named <em>questions</em> (empty lines are not counted).</td>
+</tr>
+</tbody>
+</table>
+<p>A step can read what is certain to have run before it. After a branch, a result
+can be read only when every path produced it under the same result name.</p>
+<h3 id="search-the-web-first">Search the web first<a class="headerlink" href="#search-the-web-first" title="Permanent link">¶</a></h3>
+<p>A <strong>Prompt</strong> step can look something up on the web before it asks the model:
+fill <strong>Search the web first</strong> with what to search for, for example
+<code>{{inputs.message}}</code>. The results are added to the question. Left empty, the
+step does no search.</p>
+<h3 id="at-the-same-time">At the same time<a class="headerlink" href="#at-the-same-time" title="Permanent link">¶</a></h3>
+<p>The step <strong>At the same time</strong> opens 2 to 5 paths that run together. The steps
+after it start once every path has finished.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-parallel.png" data-desc-position="bottom"><img alt="The Marketing Plan sample in the designer: after the company research, three paths (Competitors, Audience, Market) run at the same time, then join" src="../../img/screenshots/workflows-parallel.png"></a></p>
 <ul>
-<li><strong>Responses take a while.</strong> The screen says so, and that is the trade-off for
-  depth. Ask, then come back to it.</li>
+<li>A path holds Agent, Prompt and Text steps.</li>
+<li>A step in a path reads what came before the paths and the earlier steps of
+  its own path. It does not read the path beside it.</li>
+<li>After the paths, every result can be read, so each needs its own result
+  name.</li>
+<li>When a step of one path fails, the run fails and the other paths stop.</li>
 </ul>
-<hr>
-<p><em>Still stuck? <a href="../contact.html">Contact support</a>.</em></p></div>
+<p>To give each path one part of an earlier result, ask the earlier step for one
+item per line and read <code>line1</code>, <code>line2</code>… in the paths.</p>
+<h3 id="start-from-the-deep-search-sample">Start from the Deep Search sample<a class="headerlink" href="#start-from-the-deep-search-sample" title="Permanent link">¶</a></h3>
+<p>In <strong>New workflow</strong>, choose <strong>Start from: Deep Search</strong>. The workflow is
+created with its steps: a first step turns the question into 5 questions, 5
+paths research one question each on the web at the same time, and a last step
+writes one report. It is yours to change: the instructions, the model of each
+step, the number of paths.</p>
+<p>The report opens with a direct answer, gives the source of each figure as a
+number in brackets, and ends with the list of links. The sources are the pages
+the web search returned: read the ones a decision depends on. The research
+steps use a small, fast model and the report a stronger one.</p>
+<p>The run form has a switch <strong>Save the report as an asset</strong>, on by default. When
+it is on, the report is saved in your Drive and the run shows a link to it.</p>
+<h3 id="start-from-the-marketing-plan-sample">Start from the Marketing Plan sample<a class="headerlink" href="#start-from-the-marketing-plan-sample" title="Permanent link">¶</a></h3>
+<p>In <strong>New workflow</strong>, choose <strong>Start from: Marketing Plan</strong>. In the message of
+the run, name the company and say what it wants to achieve, for example
+<em>"Acme, a maker of office chairs in Singapore. Goal: grow sales to companies
+in Southeast Asia over the next 12 months."</em></p>
+<p>The workflow researches the company and its two main competitors on the web,
+then the competitors, the audience and the market at the same time. It then
+writes the SWOT, the positioning, an action plan for 90 days and a summary, and
+puts them together as one document with its sources. A run takes about one
+minute.</p>
+<p>The plan rests on what the web search found and on what you typed: it does not
+read the company profile of the workspace. Read the sources a decision depends
+on. The switch <strong>Save the plan as an asset</strong>, on by default, saves the plan in
+your Drive.</p>
+<h3 id="start-from-the-marketing-content-sample">Start from the Marketing Content sample<a class="headerlink" href="#start-from-the-marketing-content-sample" title="Permanent link">¶</a></h3>
+<p>In <strong>New workflow</strong>, choose <strong>Start from: Marketing Content</strong>. In the message
+of the run, say what to write, for whom and why, for example <em>"A blog post for
+marketing managers of mid-size retailers about keeping one brand voice on five
+social networks, supporting our platform. Goal: lead generation."</em></p>
+<p>The workflow writes the purpose of the content, the pain points of the
+audience, an outline, a draft and a polished version, then the SEO elements
+(keywords, title, meta description, on-page recommendations). The document is
+the polished content followed by its SEO section. A run takes about one minute.</p>
+<p>Where a proof point or a figure is not in your message, the content carries a
+placeholder in brackets, such as <em>[customer result]</em>: replace each one before
+publishing. The switch <strong>Save the content as an asset</strong>, on by default, saves
+the document in your Drive.</p>
+<h3 id="start-from-the-press-release-sample">Start from the Press Release sample<a class="headerlink" href="#start-from-the-press-release-sample" title="Permanent link">¶</a></h3>
+<p>In <strong>New workflow</strong>, choose <strong>Start from: Press Release</strong>. In the message of
+the run, give the announcement: who, what, when and where. The run form also
+asks for the <strong>Spokesperson</strong> and the <strong>Media contact</strong>; both can stay empty.</p>
+<p>The workflow writes the brief, with two or three industry figures found on the
+web and their source, then the goals and the quote, a draft, a review, and the
+final release. The document is the release followed by the reviewer's notes. A
+run takes about half a minute.</p>
+<p>What you did not give (spokesperson, media contact, company boilerplate) is a
+placeholder in brackets in the release: replace each one, and check the quote
+and the figures with their sources before sending it. The switch <strong>Save the
+press release as an asset</strong>, on by default, saves the document in your Drive.</p>
+<h3 id="choose-the-model-of-a-prompt-step">Choose the model of a Prompt step<a class="headerlink" href="#choose-the-model-of-a-prompt-step" title="Permanent link">¶</a></h3>
+<p>Under <strong>Model</strong>, choose a provider, then one of its models. <strong>Workspace
+default</strong> uses the default text model of the workspace, set in AI Settings. A
+stronger model writes better and uses more AI credits: the run view shows the
+credits of each step.</p>
+<h3 id="save-as-asset">Save as asset<a class="headerlink" href="#save-as-asset" title="Permanent link">¶</a></h3>
+<p>The step saves a text as a document in <strong>My assets</strong> of the person who started
+the run. Give it a <strong>title</strong> and a <strong>content</strong>, usually the result of an
+earlier step, such as <code>{{steps.report}}</code>. Markdown is kept. The run view then
+shows a link that opens the document.</p>
+<p>To save only when asked, add a <strong>Yes or no</strong> input on the Start card, then put
+the step in the first path of a <strong>Branch</strong> whose condition is: the input <em>is</em>
+<code>yes</code>.</p>
+<h3 id="branch">Branch<a class="headerlink" href="#branch" title="Permanent link">¶</a></h3>
+<p>A branch has one or more conditions and an <strong>Otherwise</strong> path. Each condition
+tests a value: <em>contains</em>, <em>is</em>, <em>is not</em>, <em>is empty</em>, <em>is not empty</em>, <em>is
+greater than</em>, <em>is less than</em>. The first condition that holds takes its path.
+The steps placed after the branch run whatever the path.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-step-branch.png" data-desc-position="bottom"><img alt="A Branch step: the path Yes is taken when the input &quot;Save the press release as an asset&quot; is yes, with an Otherwise path named No" src="../../img/screenshots/workflows-step-branch.png"></a></p>
+<h4 id="a-branch-the-ai-decides">A branch the AI decides<a class="headerlink" href="#a-branch-the-ai-decides" title="Permanent link">¶</a></h4>
+<p>At the top of the step, choose <strong>The AI decides</strong> when the path depends on a
+judgement and not on a value: <em>is this draft ready to be published?</em>, <em>is this
+comment positive, neutral or negative?</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Question</strong></td>
+<td>What the AI is asked.</td>
+</tr>
+<tr>
+<td><strong>About this text</strong></td>
+<td>What the question is about, usually the result of an earlier step.</td>
+</tr>
+<tr>
+<td><strong>Answers</strong></td>
+<td>2 to 5 answers. Each answer is a path: the run takes the path of the answer the AI gives.</td>
+</tr>
+<tr>
+<td><strong>Otherwise path</strong></td>
+<td>Steps for the rare case where the AI gives no answer at all, a refusal for instance. Without this path, the run fails in that case.</td>
+</tr>
+<tr>
+<td><strong>Result name</strong></td>
+<td>Optional. Later steps read the answer given under this name.</td>
+</tr>
+</tbody>
+</table>
+<p>The AI always picks one of the answers, even when none fits well. When none
+may fit, add an answer for that case, such as <em>None of these</em>.</p>
+<p>The AI does not write a text: it chooses one of the answers and says how sure
+it is. A run shows both on the step, for instance <em>Needs work 87%</em>. The
+decision uses AI credits and counts in the monthly allowance of the workflow.</p>
+<p>Switching a branch from a condition to the AI keeps its paths and their steps.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The decision is made by the platform's decision model, reached through
+OpenRouter. It is not the text model chosen for the workspace or for a
+<strong>Prompt</strong> step.</p>
+</div>
+<h3 id="approval">Approval<a class="headerlink" href="#approval" title="Permanent link">¶</a></h3>
+<p>Fill in the <strong>Title of the task</strong>, <strong>What is asked</strong> and the <strong>Text to
+review</strong>, usually the result of an earlier step. <strong>Wait at most</strong> sets how long
+the workflow waits: from 1 hour to 14 days. After that the step ends as timed
+out and the workflow goes on.</p>
+<p>Put a <strong>Branch</strong> after the approval to do one thing when it was approved and
+another when it was rejected.</p>
+<h2 id="save-and-activate">Save and activate<a class="headerlink" href="#save-and-activate" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Save</strong> keeps the draft as it is, even unfinished.</li>
+<li><strong>Activate</strong> checks the workflow and makes it the active revision. The cards
+  in red must be completed first; each says what is missing.</li>
+<li>After a change, the designer shows <strong>Draft differs from the active
+  revision</strong>. Runs keep using the active revision until you click <strong>Activate
+  changes</strong>.</li>
+<li><strong>Deactivate</strong> stops the workflow: it no longer runs.</li>
+</ul>
+<p>A run that has started finishes on the revision it started with.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-activated.png" data-desc-position="bottom"><img alt="A workflow just activated: the status Active and Revision 1 at the top, with Deactivate and Run" src="../../img/screenshots/workflows-activated.png"></a></p>
+<h2 id="run-a-workflow">Run a workflow<a class="headerlink" href="#run-a-workflow" title="Permanent link">¶</a></h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-run.png" data-desc-position="bottom"><img alt="The run page of a workflow: the message and the inputs on the left, the steps of the workflow on the right, the latest runs below" src="../../img/screenshots/workflows-run.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The <strong>Run</strong> view</td>
+<td>Click the card of the workflow. Its run page opens: fill in the message and the inputs, then <strong>Run</strong>.</td>
+</tr>
+<tr>
+<td>The designer</td>
+<td>Click <strong>Run</strong>, fill in the message and the inputs, then <strong>Run</strong>.</td>
+</tr>
+<tr>
+<td>The chat</td>
+<td>Once activated, the workflow is listed among the agents under its name. What you type is the message, and the answer of the run comes back in the chat.</td>
+</tr>
+</tbody>
+</table>
+<p>The run is queued and starts within a few seconds.</p>
+<h3 id="the-run-page">The run page<a class="headerlink" href="#the-run-page" title="Permanent link">¶</a></h3>
+<p>The run page is made for the people who use a workflow, without the designer.
+It has its own address: copy it from the browser to send the workflow to a
+colleague of the workspace.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Form</strong> (left)</td>
+<td>The message and the inputs of the run, then <strong>Run</strong>.</td>
+</tr>
+<tr>
+<td><strong>Latest runs</strong> (left)</td>
+<td>The last five runs. Click one to see it again.</td>
+</tr>
+<tr>
+<td><strong>Canvas</strong> (right)</td>
+<td>The workflow as in the designer, from <strong>Start</strong> down to <strong>End</strong>, not editable. During a run each step shows whether it is running, done or failed, with its duration and AI credits; the steps the run did not reach are dimmed. Click a step to read what it wrote.</td>
+</tr>
+<tr>
+<td><strong>Answer</strong> (below)</td>
+<td>The answer of the run, formatted, with a link to the document when the run saved one.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Open in the designer</strong> goes to the workflow itself, to change it.</p>
+<h2 id="follow-a-run">Follow a run<a class="headerlink" href="#follow-a-run" title="Permanent link">¶</a></h2>
+<p>Open the <strong>Runs</strong> view. The list on the left shows each run with its status:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-runs.png" data-desc-position="bottom"><img alt="The Runs view: three completed runs started from a schedule, the chat and the Run button; the steps of the selected run in green; its working time, AI credits, saved asset and answer on the right" src="../../img/screenshots/workflows-runs.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Queued</strong></td>
+<td>Waiting to start.</td>
+</tr>
+<tr>
+<td><strong>Running</strong></td>
+<td>A step is being carried out.</td>
+</tr>
+<tr>
+<td><strong>Waiting for approval</strong></td>
+<td>A person has to answer in the action queue.</td>
+</tr>
+<tr>
+<td><strong>Completed</strong></td>
+<td>The run reached its end.</td>
+</tr>
+<tr>
+<td><strong>Failed</strong></td>
+<td>A step failed; the run shows the error.</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong></td>
+<td>Someone cancelled it.</td>
+</tr>
+</tbody>
+</table>
+<p>Click a run. The canvas shows it step by step: the steps done with their
+duration and AI credits, the step running or waiting, the path each branch
+took, and the steps the run did not reach, dimmed. Click a step to see what
+went in and what came out. The top of the run shows when it started, who
+started it and from where, its working time, its AI credits and its answer.</p>
+<p>A run keeps the workflow as it was when it ran: after you change and activate
+the workflow again, an older run is still drawn with the steps it had. On an
+approval step, the run says who answered and when.</p>
+<p><strong>Export</strong> downloads a finished run as a file: who started it, each step with
+what went in and came out, and the workflow as it ran.</p>
+<p><strong>Variables</strong> lists every input and every result written so far, each under
+the name a step uses to read it, such as <code>{{steps.draft}}</code>. Use it to see why a
+step answered what it answered.</p>
+<p><strong>Cancel the run</strong> stops a run that has not finished.</p>
+<h2 id="approve-or-reject">Approve or reject<a class="headerlink" href="#approve-or-reject" title="Permanent link">¶</a></h2>
+<p>When a run reaches an <strong>Approval</strong> step, a task appears in the action queue of
+the person who started the run. From the run, <strong>Open the task</strong> goes straight
+to it.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-run-waiting.png" data-desc-position="bottom"><img alt="A run waiting for an approval: the status Waiting for approval, the link Open the task, and the Approval step outlined in amber" src="../../img/screenshots/workflows-run-waiting.png"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-approval-task.png" data-desc-position="bottom"><img alt="The task in the action queue: the workflow it comes from, the text to review, Approve and continue, and Reject" src="../../img/screenshots/workflows-approval-task.png" width="60%"></a></p>
+<ol>
+<li>Read the text. You can edit it.</li>
+<li>Click <strong>Approve and continue</strong>: the workflow goes on with the text as you
+   left it.</li>
+<li>Or click <strong>Reject</strong> and say why. The workflow goes on too, with the outcome
+   <code>rejected</code> and your reason.</li>
+</ol>
+<h2 id="ai-credits-of-a-workflow">AI credits of a workflow<a class="headerlink" href="#ai-credits-of-a-workflow" title="Permanent link">¶</a></h2>
+<p>The <strong>Agent</strong> and <strong>Prompt</strong> steps spend AI credits of the workspace. The list
+of workflows shows what each one has spent this month, and a run shows the
+credits of each step.</p>
+<p>To cap what one workflow may spend:</p>
+<ol>
+<li>Open the workflow and click the <strong>Start</strong> card.</li>
+<li>Under <strong>AI credits</strong>, fill in the <strong>Monthly allowance</strong>.</li>
+<li>Click <strong>Save</strong>. The allowance applies at once; there is no need to activate
+   again.</li>
+</ol>
+<p>Once the allowance is used, the workflow starts no run, and a run in progress
+stops before its next AI step with a message that says so. It runs again on the
+first day of the next month, or as soon as you raise the allowance. Leave the
+field empty for no limit: the workflow is then only held by the AI credits of
+the workspace.</p>
+<h2 id="run-a-workflow-on-a-schedule-from-the-chat-or-from-claude">Run a workflow on a schedule, from the chat or from Claude<a class="headerlink" href="#run-a-workflow-on-a-schedule-from-the-chat-or-from-claude" title="Permanent link">¶</a></h2>
+<p>An active workflow can also be started without its run page:</p>
+<ul>
+<li>
+<p><strong>On a schedule.</strong> In <strong>Scheduled Tasks</strong>, create an <strong>Agent run</strong> task and
+  choose the workflow's agent. The run belongs to the person the task runs as:
+  they own the assets it saves and receive its approvals. The task's history
+  opens the runs of the workflow. See <a href="../tool-box/scheduler.html">Scheduled Tasks</a>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-schedule-task.png" data-desc-position="bottom"><img alt="A scheduled task of type Agent run: the workflow chosen as the agent, and the message each run receives as its prompt" src="../../img/screenshots/workflows-schedule-task.png" width="65%"></a></p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../img/screenshots/workflows-schedule-history.png" data-desc-position="bottom"><img alt="The run history of a scheduled task: one successful run with the start of its answer and a link to the run of the workflow" src="../../img/screenshots/workflows-schedule-history.png" width="50%"></a>
+- <strong>From the chat</strong>, in <a href="../agentic-ai/workflow-agents.html">Workflow Agents</a>.
+- <strong>From Claude or another MCP client</strong>, by asking it to call the agent.</p>
+</li>
+</ul>
+<p>In these three cases the workflow receives one text only: the task's prompt or
+the message typed. It arrives in <code>{{inputs.message}}</code>; the other inputs take
+their default value. A workflow meant to be started this way reads
+<code>{{inputs.message}}</code>, and its other inputs have a default or are optional.</p>
+<p>Each run shows where it came from: Run page, Chat, Schedule, MCP or API.</p>
+<h2 id="how-long-runs-are-kept-and-who-reads-them">How long runs are kept, and who reads them<a class="headerlink" href="#how-long-runs-are-kept-and-who-reads-them" title="Permanent link">¶</a></h2>
+<ul>
+<li>A run is kept 90 days after it ends, then deleted with its steps. A run that
+  waits for an approval is not deleted.</li>
+<li>What a run was given, its result and what each step read and wrote can hold
+  personal data. They are shown to the person who started the run and to the
+  users with the <strong>Access sensitive data</strong> permission. Other users see the
+  states, the timings, the errors and the AI credits.</li>
+</ul>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">¶</a></h2>
+<ul>
+<li>A run stops after 15 minutes of working time; the time spent waiting for an
+  approval does not count.</li>
+<li>A step stops after 3 minutes.</li>
+<li>At most 5 paths at the same time in one step.</li>
+<li>A workspace runs two workflows at the same time; the others wait in the queue.</li>
+</ul>
+<h2 id="archive-a-workflow">Archive a workflow<a class="headerlink" href="#archive-a-workflow" title="Permanent link">¶</a></h2>
+<p>In the list, open the menu of the workflow and choose <strong>Archive</strong>. It can no
+longer be run. Its runs are kept.</p>
+<h2 id="workflows-and-workflow-agents">Workflows and Workflow Agents<a class="headerlink" href="#workflows-and-workflow-agents" title="Permanent link">¶</a></h2>
+<p><strong>Workflows</strong> is where you build and run a workflow.
+<a href="../agentic-ai/workflow-agents.html">Workflow Agents</a> lists your active workflows
+so that you can chat with one as with an agent.</p>
+<p>The workflows that Good Bards used to deliver ready-made (Deep Search behind the
+Research Assistant, Marketing Content, Press Release) are now samples: choose
+one under <strong>New workflow → Start from</strong>, change it as you like and activate it.
+The Research Assistant page is gone; the Deep Search sample does the same work.</p></div>
 
 
 
@@ -5839,7 +6952,7 @@ starting point for your judgement, not a source to quote as it is.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-12-28
+    2026-12-30
   </span>
 
     
