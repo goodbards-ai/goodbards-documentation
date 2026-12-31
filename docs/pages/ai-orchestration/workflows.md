@@ -57,7 +57,7 @@ The page has two views:
 | **Steps** (left) | The steps you can add. Drag one onto a **+** or a path, or click it to add it after the selected step. |
 | **Canvas** (middle) | The workflow, from **Start** down to **End**. Click a card to select it. A card can be moved; **Tidy up** puts every card back in place. |
 | **Settings** (right) | What the selected step does. |
-| **Views** | **Designer**, **Runs** and **JSON** (the same workflow as a document, for those who prefer to edit it as text). |
+| **Views** | **Designer**, **AI** (see [Draft with AI](#draft-with-ai)), **Runs** and **JSON** (the same workflow as a document, for those who prefer to edit it as text). |
 
 ![The JSON view: the workflow as a document on the left, its drawing on the right](../../img/screenshots/workflows-json.png)
 
@@ -267,6 +267,42 @@ out and the workflow goes on.
 
 Put a **Branch** after the approval to do one thing when it was approved and
 another when it was rejected.
+
+## Draft with AI
+
+Instead of adding the steps one by one, describe the work and let the
+assistant propose the workflow.
+
+1. In the designer, open the **AI** view.
+2. Describe the work in your own words: what goes in, what the AI does step
+   by step, who approves, what comes out. Or click one of the examples.
+3. The assistant may ask up to three questions, each with a default. Answer
+   them, or write "use the defaults".
+4. The proposal is drawn on the right. Read the steps.
+
+    ![The AI view: the conversation with the assistant on the left, the proposed workflow drawn on the right with Discard and Apply to the designer](../../img/screenshots/workflows-ai.png)
+
+5. Click **Apply to the designer**, or **Discard** to keep what you had.
+6. Review the steps in the **Designer** view, then **Save**.
+
+To change a workflow you already have, open the **AI** view and say what to
+change, for example "add an approval before the end". The assistant returns
+the whole workflow with that change only.
+
+!!! note "Nothing is saved or activated by the assistant"
+    Apply loads the proposal in the designer. It replaces the steps that were
+    there, and nothing is stored until you click **Save**.
+
+!!! tip "Check what the assistant chose"
+    Look at the agent of each Agent step, at who approves, and at the inputs.
+    A red list under the proposal names what still stops the activation: fix
+    it in the designer, or ask the assistant to fix it.
+
+Each answer of the assistant takes about ten seconds and uses about 10,000 AI
+credits of the workspace.
+They are counted for the workspace, not in the monthly allowance of the
+workflow. The assistant knows the names of the agents of your workspace and
+nothing else about it: it reads no document and no contact.
 
 ## Save and activate
 
