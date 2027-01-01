@@ -47,6 +47,13 @@ attended. Use it to see who is ready for a sales conversation.
 
 See [Lead scoring](lead-scoring.md).
 
+### Website visitors
+
+The pages your contacts read on your own website, added to a contact the day
+they fill in a form, register for an event or subscribe. Pro and Full plans.
+
+See [Website visitors](website-visitors.md).
+
 ## Why this comes first
 
 Almost everything else depends on your audience. Emails need recipients, forms

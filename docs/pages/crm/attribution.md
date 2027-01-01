@@ -54,6 +54,12 @@ touch.
 is an event touch: it counts for marketing, like an event attended, and gets the
 campaign the import was linked to.
 
+**A visit of your website** by a contact you already know is a touch too, for
+workspaces with [Website visitors](../audience/website-visitors.md): one touch
+per day visited, whatever the number of pages, under the channel **Website**.
+It counts for marketing and has no campaign: it shows under "Without a
+campaign". It also moves the contact's and its company's last engagement date.
+
 - **Whose touches:** the contacts of the deal. When the deal has none, every
   contact of its company; the section says so. A workspace can choose to
   always read every contact of the company (see [Settings](#settings)).
